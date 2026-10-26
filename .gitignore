@@ -1,0 +1,17 @@
+# Local build output (tools/test.sh, tools/check-integration.sh, isolated schema work)
+build/
+
+# Unreal
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+*.sln
+.vs/
+.vscode/
+.idea/
+
+# Tooling
+__pycache__/
+*.pyc
+.venv/

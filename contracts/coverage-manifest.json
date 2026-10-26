@@ -1,0 +1,2674 @@
+{
+  "apiVersion": "v1",
+  "generatedFrom": "Platform.Api controllers",
+  "operationCount": 336,
+  "mappedCount": 273,
+  "classifiedCount": 57,
+  "socketRouteCount": 6,
+  "unmappedCount": 0,
+  "operations": [
+    {
+      "operationId": "Activity.GetGameAchievements",
+      "method": "GET",
+      "path": "/api/v1/activity/achievements",
+      "source": "ActivityController.cs",
+      "sdkOperation": "activity.getGameAchievements",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitActivityApi.cpp"
+    },
+    {
+      "operationId": "Activity.StartExternalLaunch",
+      "method": "POST",
+      "path": "/api/v1/activity/external-launches",
+      "source": "ActivityController.cs",
+      "sdkOperation": "activity.startExternalLaunch",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitActivityApi.cpp"
+    },
+    {
+      "operationId": "Activity.EndExternalLaunch",
+      "method": "POST",
+      "path": "/api/v1/activity/external-launches/{}/end",
+      "source": "ActivityController.cs",
+      "sdkOperation": "activity.endExternalLaunch",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitActivityApi.cpp"
+    },
+    {
+      "operationId": "Activity.GetExternalFriendsPlaytime",
+      "method": "GET",
+      "path": "/api/v1/activity/external/friends-playtime",
+      "source": "ActivityController.cs",
+      "sdkOperation": "activity.getExternalFriendsPlaytime",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitActivityApi.cpp"
+    },
+    {
+      "operationId": "Activity.GetExternalPlaytime",
+      "method": "GET",
+      "path": "/api/v1/activity/external/playtime",
+      "source": "ActivityController.cs",
+      "sdkOperation": "activity.getExternalPlaytime",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitActivityApi.cpp"
+    },
+    {
+      "operationId": "Activity.GetFriendActivity",
+      "method": "GET",
+      "path": "/api/v1/activity/friends",
+      "source": "ActivityController.cs",
+      "sdkOperation": "activity.getFriendActivity",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitActivityApi.cpp"
+    },
+    {
+      "operationId": "Activity.GetGameFeed",
+      "method": "GET",
+      "path": "/api/v1/activity/game-feed",
+      "source": "ActivityController.cs",
+      "sdkOperation": "activity.getGameFeed",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitActivityApi.cpp"
+    },
+    {
+      "operationId": "Activity.EndLaunch",
+      "method": "POST",
+      "path": "/api/v1/activity/launches/{}/end",
+      "source": "ActivityController.cs",
+      "sdkOperation": "activity.endLaunch",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitActivityApi.cpp"
+    },
+    {
+      "operationId": "Activity.GetPublicActivity",
+      "method": "GET",
+      "path": "/api/v1/activity/public",
+      "source": "ActivityController.cs",
+      "sdkOperation": "activity.getPublicActivity",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitActivityApi.cpp"
+    },
+    {
+      "operationId": "Activity.GetFriendsPlaytime",
+      "method": "GET",
+      "path": "/api/v1/activity/software/{}/friends-playtime",
+      "source": "ActivityController.cs",
+      "sdkOperation": "activity.getFriendsPlaytime",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitActivityApi.cpp"
+    },
+    {
+      "operationId": "Activity.GetPlaytime",
+      "method": "GET",
+      "path": "/api/v1/activity/software/{}/playtime",
+      "source": "ActivityController.cs",
+      "sdkOperation": "activity.getPlaytime",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitActivityApi.cpp"
+    },
+    {
+      "operationId": "Auth.CompleteGameSignIn",
+      "method": "POST",
+      "path": "/api/v1/auth/games/{}/complete",
+      "source": "AuthController.cs",
+      "sdkOperation": "auth.completeGameSignIn",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitAuthApi.cpp"
+    },
+    {
+      "operationId": "Auth.Logout",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "source": "AuthController.cs",
+      "sdkOperation": "auth.logout",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitAuthApi.cpp"
+    },
+    {
+      "operationId": "Auth.ConfirmIdentityLink",
+      "method": "POST",
+      "path": "/api/v1/auth/oauth/link/confirm",
+      "source": "AuthController.cs",
+      "sdkOperation": "auth.confirmIdentityLink",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitAuthApi.cpp"
+    },
+    {
+      "operationId": "Auth.OAuthProviders",
+      "method": "GET",
+      "path": "/api/v1/auth/oauth/providers",
+      "source": "AuthController.cs",
+      "sdkOperation": "auth.getOAuthProviders",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitAuthApi.cpp"
+    },
+    {
+      "operationId": "Auth.Challenge",
+      "method": "POST",
+      "path": "/api/v1/auth/public-key/challenge",
+      "source": "AuthController.cs",
+      "sdkOperation": "auth.requestChallenge",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitAuthApi.cpp"
+    },
+    {
+      "operationId": "Auth.Complete",
+      "method": "POST",
+      "path": "/api/v1/auth/public-key/complete",
+      "source": "AuthController.cs",
+      "sdkOperation": "auth.completePublicKeyAuthentication",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitAuthApi.cpp"
+    },
+    {
+      "operationId": "Auth.Register",
+      "method": "POST",
+      "path": "/api/v1/auth/public-key/register",
+      "source": "AuthController.cs",
+      "sdkOperation": "auth.beginPublicKeyRegistration",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitAuthApi.cpp"
+    },
+    {
+      "operationId": "Auth.RequestKeyRevocation",
+      "method": "POST",
+      "path": "/api/v1/auth/public-key/revoke-request",
+      "source": "AuthController.cs",
+      "sdkOperation": "auth.requestKeyRevocation",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitAuthApi.cpp"
+    },
+    {
+      "operationId": "Auth.ConfirmKeyRevocation",
+      "method": "POST",
+      "path": "/api/v1/auth/public-key/revoke/confirm",
+      "source": "AuthController.cs",
+      "sdkOperation": "auth.confirmKeyRevocation",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitAuthApi.cpp"
+    },
+    {
+      "operationId": "Auth.VerifyRegistration",
+      "method": "POST",
+      "path": "/api/v1/auth/public-key/verify",
+      "source": "AuthController.cs",
+      "sdkOperation": "auth.verifyPublicKeyRegistration",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitAuthApi.cpp"
+    },
+    {
+      "operationId": "Auth.Refresh",
+      "method": "POST",
+      "path": "/api/v1/auth/refresh",
+      "source": "AuthController.cs",
+      "sdkOperation": "auth.refresh",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitAuthApi.cpp"
+    },
+    {
+      "operationId": "Chat.GetConversations",
+      "method": "GET",
+      "path": "/api/v1/chat/conversations",
+      "source": "ChatController.cs",
+      "sdkOperation": "chat.getConversations",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitChatApi.cpp"
+    },
+    {
+      "operationId": "Chat.CreateConversation",
+      "method": "POST",
+      "path": "/api/v1/chat/conversations",
+      "source": "ChatController.cs",
+      "sdkOperation": "chat.createConversation",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitChatApi.cpp"
+    },
+    {
+      "operationId": "Chat.GetConversation",
+      "method": "GET",
+      "path": "/api/v1/chat/conversations/{}",
+      "source": "ChatController.cs",
+      "sdkOperation": "chat.getConversation",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitChatApi.cpp"
+    },
+    {
+      "operationId": "Chat.UpdateConversation",
+      "method": "PATCH",
+      "path": "/api/v1/chat/conversations/{}",
+      "source": "ChatController.cs",
+      "sdkOperation": "chat.renameConversation",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitChatApi.cpp"
+    },
+    {
+      "operationId": "Chat.InviteToConversation",
+      "method": "POST",
+      "path": "/api/v1/chat/conversations/{}/invites",
+      "source": "ChatController.cs",
+      "sdkOperation": "chat.invite",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitChatApi.cpp"
+    },
+    {
+      "operationId": "Chat.JoinRoom",
+      "method": "POST",
+      "path": "/api/v1/chat/conversations/{}/join",
+      "source": "ChatController.cs",
+      "sdkOperation": "chat.joinRoom",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitChatApi.cpp"
+    },
+    {
+      "operationId": "Chat.LeaveConversation",
+      "method": "POST",
+      "path": "/api/v1/chat/conversations/{}/leave",
+      "source": "ChatController.cs",
+      "sdkOperation": "chat.leaveConversation",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitChatApi.cpp"
+    },
+    {
+      "operationId": "Chat.GetMessages",
+      "method": "GET",
+      "path": "/api/v1/chat/conversations/{}/messages",
+      "source": "ChatController.cs",
+      "sdkOperation": "chat.getMessages",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitChatApi.cpp"
+    },
+    {
+      "operationId": "Chat.SendMessage",
+      "method": "POST",
+      "path": "/api/v1/chat/conversations/{}/messages",
+      "source": "ChatController.cs",
+      "sdkOperation": "chat.sendMessage",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitChatApi.cpp"
+    },
+    {
+      "operationId": "Chat.DeleteMessage",
+      "method": "DELETE",
+      "path": "/api/v1/chat/conversations/{}/messages/{}",
+      "source": "ChatController.cs",
+      "sdkOperation": "chat.deleteMessage",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitChatApi.cpp"
+    },
+    {
+      "operationId": "Chat.EditMessage",
+      "method": "PUT",
+      "path": "/api/v1/chat/conversations/{}/messages/{}",
+      "source": "ChatController.cs",
+      "sdkOperation": "chat.editMessage",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitChatApi.cpp"
+    },
+    {
+      "operationId": "Chat.AddParticipants",
+      "method": "POST",
+      "path": "/api/v1/chat/conversations/{}/participants",
+      "source": "ChatController.cs",
+      "sdkOperation": "chat.addParticipants",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitChatApi.cpp"
+    },
+    {
+      "operationId": "Chat.RemoveParticipant",
+      "method": "DELETE",
+      "path": "/api/v1/chat/conversations/{}/participants/{}",
+      "source": "ChatController.cs",
+      "sdkOperation": "chat.removeParticipant",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitChatApi.cpp"
+    },
+    {
+      "operationId": "Chat.MarkConversationRead",
+      "method": "POST",
+      "path": "/api/v1/chat/conversations/{}/read",
+      "source": "ChatController.cs",
+      "sdkOperation": "chat.markRead",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitChatApi.cpp"
+    },
+    {
+      "operationId": "Chat.GetInvites",
+      "method": "GET",
+      "path": "/api/v1/chat/invites",
+      "source": "ChatController.cs",
+      "sdkOperation": "chat.getInvites",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitChatApi.cpp"
+    },
+    {
+      "operationId": "Chat.AcceptInvite",
+      "method": "POST",
+      "path": "/api/v1/chat/invites/{}/accept",
+      "source": "ChatController.cs",
+      "sdkOperation": "chat.acceptInvite",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitChatApi.cpp"
+    },
+    {
+      "operationId": "Chat.DeclineInvite",
+      "method": "POST",
+      "path": "/api/v1/chat/invites/{}/decline",
+      "source": "ChatController.cs",
+      "sdkOperation": "chat.declineInvite",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitChatApi.cpp"
+    },
+    {
+      "operationId": "Chat.GetJoinableRooms",
+      "method": "GET",
+      "path": "/api/v1/chat/rooms/joinable",
+      "source": "ChatController.cs",
+      "sdkOperation": "chat.getJoinableRooms",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitChatApi.cpp"
+    },
+    {
+      "operationId": "Chat.GetUnread",
+      "method": "GET",
+      "path": "/api/v1/chat/unread",
+      "source": "ChatController.cs",
+      "sdkOperation": "chat.getUnread",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitChatApi.cpp"
+    },
+    {
+      "operationId": "EngineReleases.List",
+      "method": "GET",
+      "path": "/api/v1/engine/releases",
+      "source": "EngineReleasesController.cs",
+      "sdkOperation": "engine.listReleases",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitEngineReleasesApi.cpp"
+    },
+    {
+      "operationId": "EngineReleases.Get",
+      "method": "GET",
+      "path": "/api/v1/engine/releases/{}",
+      "source": "EngineReleasesController.cs",
+      "sdkOperation": "engine.getRelease",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitEngineReleasesApi.cpp"
+    },
+    {
+      "operationId": "ExternalSoftware.LaunchExternal",
+      "method": "POST",
+      "path": "/api/v1/external-software/{}/launch",
+      "source": "ExternalSoftwareController.cs",
+      "sdkOperation": "activity.launchExternal",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitActivityApi.cpp"
+    },
+    {
+      "operationId": "Games.GetGame",
+      "method": "GET",
+      "path": "/api/v1/games/{}",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.getInfo",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.GetAchievements",
+      "method": "GET",
+      "path": "/api/v1/games/{}/achievements",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.getAchievements",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.DeleteControls",
+      "method": "DELETE",
+      "path": "/api/v1/games/{}/controls",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.deleteControls",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.GetControls",
+      "method": "GET",
+      "path": "/api/v1/games/{}/controls",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.getControls",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.PutControls",
+      "method": "PUT",
+      "path": "/api/v1/games/{}/controls",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.putControls",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "GameDiagnostics.Get",
+      "method": "GET",
+      "path": "/api/v1/games/{}/diagnostics",
+      "source": "GameDiagnosticsController.cs",
+      "sdkOperation": "games.getDiagnostics",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.ListInvites",
+      "method": "GET",
+      "path": "/api/v1/games/{}/invites",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.getInvites",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.CreateInvite",
+      "method": "POST",
+      "path": "/api/v1/games/{}/invites",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.createInvite",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.AcceptInvite",
+      "method": "POST",
+      "path": "/api/v1/games/{}/invites/{}/accept",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.acceptInvite",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.DeclineInvite",
+      "method": "POST",
+      "path": "/api/v1/games/{}/invites/{}/decline",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.declineInvite",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.LaunchToken",
+      "method": "POST",
+      "path": "/api/v1/games/{}/launch-token",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.acquireLaunchToken",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.GetLeaderboards",
+      "method": "GET",
+      "path": "/api/v1/games/{}/leaderboards",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.getLeaderboards",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.GetLinkedAchievements",
+      "method": "GET",
+      "path": "/api/v1/games/{}/linked-achievements/{}",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.getLinkedAchievements",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.CancelMatchmaking",
+      "method": "DELETE",
+      "path": "/api/v1/games/{}/matchmaking",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.cancelMatchmaking",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.MatchmakingStatus",
+      "method": "GET",
+      "path": "/api/v1/games/{}/matchmaking",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.getMatchmaking",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.Enqueue",
+      "method": "POST",
+      "path": "/api/v1/games/{}/matchmaking",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.enqueueMatchmaking",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "GameModeration.Discovery",
+      "method": "GET",
+      "path": "/api/v1/games/{}/moderation",
+      "source": "GameModerationController.cs",
+      "sdkOperation": "moderation.getDiscovery",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "GameModeration.Check",
+      "method": "POST",
+      "path": "/api/v1/games/{}/moderation/check",
+      "source": "GameModerationController.cs",
+      "sdkOperation": "moderation.check",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "GameModeration.GetCheck",
+      "method": "GET",
+      "path": "/api/v1/games/{}/moderation/checks/{}",
+      "source": "GameModerationController.cs",
+      "sdkOperation": "moderation.getCheck",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "GameModeration.Lookup",
+      "method": "POST",
+      "path": "/api/v1/games/{}/moderation/decisions/lookup",
+      "source": "GameModerationController.cs",
+      "sdkOperation": "moderation.lookup",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "GameModeration.Flag",
+      "method": "POST",
+      "path": "/api/v1/games/{}/moderation/flags",
+      "source": "GameModerationController.cs",
+      "sdkOperation": "moderation.flag",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "GameModeration.Removed",
+      "method": "GET",
+      "path": "/api/v1/games/{}/moderation/removed",
+      "source": "GameModerationController.cs",
+      "sdkOperation": "moderation.getRemoved",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.Queues",
+      "method": "GET",
+      "path": "/api/v1/games/{}/queues",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.getQueues",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.MyReplays",
+      "method": "GET",
+      "path": "/api/v1/games/{}/replays/mine",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.getMyReplays",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.GetReplay",
+      "method": "GET",
+      "path": "/api/v1/games/{}/replays/{}",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.getReplay",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "GameReports.File",
+      "method": "POST",
+      "path": "/api/v1/games/{}/reports",
+      "source": "GameReportsController.cs",
+      "sdkOperation": "games.fileReport",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "GameReports.Mine",
+      "method": "GET",
+      "path": "/api/v1/games/{}/reports/mine",
+      "source": "GameReportsController.cs",
+      "sdkOperation": "games.getMyReports",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.GetServerSession",
+      "method": "GET",
+      "path": "/api/v1/games/{}/server/sessions/{}",
+      "source": "GamesController.cs",
+      "sdkOperation": "gameServer.getSession",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameServerApi.cpp"
+    },
+    {
+      "operationId": "Games.RefreshServerToken",
+      "method": "POST",
+      "path": "/api/v1/games/{}/server/token",
+      "source": "GamesController.cs",
+      "sdkOperation": "gameServer.authenticate",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameServerApi.cpp"
+    },
+    {
+      "operationId": "Games.CreateAiSession",
+      "method": "POST",
+      "path": "/api/v1/games/{}/sessions/ai",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.createAiSession",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.MySessions",
+      "method": "GET",
+      "path": "/api/v1/games/{}/sessions/mine",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.getMySessions",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.GetSession",
+      "method": "GET",
+      "path": "/api/v1/games/{}/sessions/{}",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.getSession",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.LeaveSession",
+      "method": "POST",
+      "path": "/api/v1/games/{}/sessions/{}/leave",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.leaveSession",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.GetSessionRecovery",
+      "method": "GET",
+      "path": "/api/v1/games/{}/sessions/{}/recovery",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.getSessionRecovery",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.DeleteSettings",
+      "method": "DELETE",
+      "path": "/api/v1/games/{}/settings",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.deleteSettings",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.GetSettings",
+      "method": "GET",
+      "path": "/api/v1/games/{}/settings",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.getSettings",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.PatchSettings",
+      "method": "PATCH",
+      "path": "/api/v1/games/{}/settings",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.patchSettings",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.PutSettings",
+      "method": "PUT",
+      "path": "/api/v1/games/{}/settings",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.putSettings",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.DeleteSetting",
+      "method": "DELETE",
+      "path": "/api/v1/games/{}/settings/{}",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.deleteSetting",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.GetSetting",
+      "method": "GET",
+      "path": "/api/v1/games/{}/settings/{}",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.getSetting",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "Games.PutSetting",
+      "method": "PUT",
+      "path": "/api/v1/games/{}/settings/{}",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.putSetting",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "GameWebhooks.List",
+      "method": "GET",
+      "path": "/api/v1/games/{}/webhooks",
+      "source": "GameWebhooksController.cs",
+      "sdkOperation": "games.getWebhooks",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "GameWebhooks.Create",
+      "method": "POST",
+      "path": "/api/v1/games/{}/webhooks",
+      "source": "GameWebhooksController.cs",
+      "sdkOperation": "games.createWebhook",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "GameWebhooks.Delete",
+      "method": "DELETE",
+      "path": "/api/v1/games/{}/webhooks/{}",
+      "source": "GameWebhooksController.cs",
+      "sdkOperation": "games.deleteWebhook",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "GameWebhooks.Resume",
+      "method": "POST",
+      "path": "/api/v1/games/{}/webhooks/{}/resume",
+      "source": "GameWebhooksController.cs",
+      "sdkOperation": "games.resumeWebhook",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.ListAll",
+      "method": "GET",
+      "path": "/api/v1/github-games",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.listAll",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.GetBannerArt",
+      "method": "GET",
+      "path": "/api/v1/github-games/{}/banner",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.getBannerArt",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.GetCoverArt",
+      "method": "GET",
+      "path": "/api/v1/github-games/{}/cover",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.getCoverArt",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.GetIcon",
+      "method": "GET",
+      "path": "/api/v1/github-games/{}/icon",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.getIcon",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.GetReleaseNotes",
+      "method": "GET",
+      "path": "/api/v1/github-games/{}/release-notes",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.getReleaseNotes",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "Leaderboards.GetLeaderboards",
+      "method": "GET",
+      "path": "/api/v1/leaderboards",
+      "source": "LeaderboardsController.cs",
+      "sdkOperation": "leaderboards.list",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitLeaderboardsApi.cpp"
+    },
+    {
+      "operationId": "Leaderboards.GetLeaderboard",
+      "method": "GET",
+      "path": "/api/v1/leaderboards/{}",
+      "source": "LeaderboardsController.cs",
+      "sdkOperation": "leaderboards.get",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitLeaderboardsApi.cpp"
+    },
+    {
+      "operationId": "Leaderboards.GetEntries",
+      "method": "GET",
+      "path": "/api/v1/leaderboards/{}/entries",
+      "source": "LeaderboardsController.cs",
+      "sdkOperation": "leaderboards.getEntries",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitLeaderboardsApi.cpp"
+    },
+    {
+      "operationId": "Leaderboards.SubmitScore",
+      "method": "POST",
+      "path": "/api/v1/leaderboards/{}/submit",
+      "source": "LeaderboardsController.cs",
+      "sdkOperation": "leaderboards.submitScore",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitLeaderboardsApi.cpp"
+    },
+    {
+      "operationId": "Me.GetProfile",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "source": "MeController.cs",
+      "sdkOperation": "me.getProfile",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitMeApi.cpp"
+    },
+    {
+      "operationId": "Me.UpdateProfile",
+      "method": "PATCH",
+      "path": "/api/v1/me",
+      "source": "MeController.cs",
+      "sdkOperation": "me.updateProfile",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitMeApi.cpp"
+    },
+    {
+      "operationId": "MeAchievements.GetMyAchievements",
+      "method": "GET",
+      "path": "/api/v1/me/achievements",
+      "source": "MeAchievementsController.cs",
+      "sdkOperation": "achievements.getMine",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitAchievementsApi.cpp"
+    },
+    {
+      "operationId": "MeAchievements.Unlock",
+      "method": "POST",
+      "path": "/api/v1/me/achievements/unlock",
+      "source": "MeAchievementsController.cs",
+      "sdkOperation": "achievements.unlock",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitAchievementsApi.cpp"
+    },
+    {
+      "operationId": "MeActivity.GetMyActivity",
+      "method": "GET",
+      "path": "/api/v1/me/activity",
+      "source": "MeActivityController.cs",
+      "sdkOperation": "activity.getMyActivity",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitActivityApi.cpp"
+    },
+    {
+      "operationId": "Me.GetAvatar",
+      "method": "GET",
+      "path": "/api/v1/me/avatar",
+      "source": "MeController.cs",
+      "sdkOperation": "me.getAvatar",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitMeApi.cpp"
+    },
+    {
+      "operationId": "Me.UpdateAvatar",
+      "method": "PUT",
+      "path": "/api/v1/me/avatar",
+      "source": "MeController.cs",
+      "sdkOperation": "me.updateAvatar",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitMeApi.cpp"
+    },
+    {
+      "operationId": "CloudSaves.Delete",
+      "method": "DELETE",
+      "path": "/api/v1/me/cloud-saves/{}",
+      "source": "CloudSavesController.cs",
+      "sdkOperation": "cloudSaves.delete",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitCloudSavesApi.cpp"
+    },
+    {
+      "operationId": "CloudSaves.Download",
+      "method": "GET",
+      "path": "/api/v1/me/cloud-saves/{}",
+      "source": "CloudSavesController.cs",
+      "sdkOperation": "cloudSaves.download",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitCloudSavesApi.cpp"
+    },
+    {
+      "operationId": "CloudSaves.Upload",
+      "method": "PUT",
+      "path": "/api/v1/me/cloud-saves/{}",
+      "source": "CloudSavesController.cs",
+      "sdkOperation": "cloudSaves.upload",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitCloudSavesApi.cpp"
+    },
+    {
+      "operationId": "CloudSaves.Info",
+      "method": "GET",
+      "path": "/api/v1/me/cloud-saves/{}/info",
+      "source": "CloudSavesController.cs",
+      "sdkOperation": "cloudSaves.getInfo",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitCloudSavesApi.cpp"
+    },
+    {
+      "operationId": "MeEntitlements.GetEntitlements",
+      "method": "GET",
+      "path": "/api/v1/me/entitlements",
+      "source": "MeEntitlementsController.cs",
+      "sdkOperation": "entitlements.list",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitEntitlementsApi.cpp"
+    },
+    {
+      "operationId": "ExternalSoftware.GetLinks",
+      "method": "GET",
+      "path": "/api/v1/me/external-libraries",
+      "source": "ExternalSoftwareController.cs",
+      "sdkOperation": "activity.getExternalLibraries",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitActivityApi.cpp"
+    },
+    {
+      "operationId": "ExternalSoftware.Link",
+      "method": "POST",
+      "path": "/api/v1/me/external-libraries/link",
+      "source": "ExternalSoftwareController.cs",
+      "sdkOperation": "activity.linkExternalLibrary",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitActivityApi.cpp"
+    },
+    {
+      "operationId": "ExternalSoftware.Unlink",
+      "method": "DELETE",
+      "path": "/api/v1/me/external-libraries/{}",
+      "source": "ExternalSoftwareController.cs",
+      "sdkOperation": "activity.unlinkExternalLibrary",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitActivityApi.cpp"
+    },
+    {
+      "operationId": "ExternalSoftware.GetOwnedSoftware",
+      "method": "GET",
+      "path": "/api/v1/me/external-software",
+      "source": "ExternalSoftwareController.cs",
+      "sdkOperation": "activity.getExternalSoftware",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitActivityApi.cpp"
+    },
+    {
+      "operationId": "Friends.GetFriendRequests",
+      "method": "GET",
+      "path": "/api/v1/me/friend-requests",
+      "source": "FriendsController.cs",
+      "sdkOperation": "friends.getRequests",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitFriendsApi.cpp"
+    },
+    {
+      "operationId": "Friends.SendFriendRequest",
+      "method": "POST",
+      "path": "/api/v1/me/friend-requests",
+      "source": "FriendsController.cs",
+      "sdkOperation": "friends.sendRequest",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitFriendsApi.cpp"
+    },
+    {
+      "operationId": "Friends.AcceptFriendRequest",
+      "method": "POST",
+      "path": "/api/v1/me/friend-requests/{}/accept",
+      "source": "FriendsController.cs",
+      "sdkOperation": "friends.acceptRequest",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitFriendsApi.cpp"
+    },
+    {
+      "operationId": "Friends.DeclineFriendRequest",
+      "method": "POST",
+      "path": "/api/v1/me/friend-requests/{}/decline",
+      "source": "FriendsController.cs",
+      "sdkOperation": "friends.declineRequest",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitFriendsApi.cpp"
+    },
+    {
+      "operationId": "Friends.GetFriends",
+      "method": "GET",
+      "path": "/api/v1/me/friends",
+      "source": "FriendsController.cs",
+      "sdkOperation": "friends.getFriends",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitFriendsApi.cpp"
+    },
+    {
+      "operationId": "Friends.RemoveFriend",
+      "method": "DELETE",
+      "path": "/api/v1/me/friends/{}",
+      "source": "FriendsController.cs",
+      "sdkOperation": "friends.removeFriend",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitFriendsApi.cpp"
+    },
+    {
+      "operationId": "Games.MyGameInvites",
+      "method": "GET",
+      "path": "/api/v1/me/game-invites",
+      "source": "GamesController.cs",
+      "sdkOperation": "games.getPendingInvites",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.GetGitHubLink",
+      "method": "GET",
+      "path": "/api/v1/me/github",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.getGitHubLink",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.ListMine",
+      "method": "GET",
+      "path": "/api/v1/me/github-games",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.listMine",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.Submit",
+      "method": "POST",
+      "path": "/api/v1/me/github-games",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.submit",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.ListRemoved",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/removed",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.listRemoved",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.IncomingTransfers",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/transfers/incoming",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.getIncomingTransfers",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.OutgoingTransfers",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/transfers/outgoing",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.getOutgoingTransfers",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.AcceptTransfer",
+      "method": "POST",
+      "path": "/api/v1/me/github-games/transfers/{}/accept",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.acceptTransfer",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.CancelTransfer",
+      "method": "POST",
+      "path": "/api/v1/me/github-games/transfers/{}/cancel",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.cancelTransfer",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.DeclineTransfer",
+      "method": "POST",
+      "path": "/api/v1/me/github-games/transfers/{}/decline",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.declineTransfer",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.CreateFromFolder",
+      "method": "POST",
+      "path": "/api/v1/me/github-games/upload",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.createFromFolder",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.Delete",
+      "method": "DELETE",
+      "path": "/api/v1/me/github-games/{}",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.delete",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.ListOwnedAchievements",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/achievements",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.getAchievements",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.CreateOwnedAchievement",
+      "method": "POST",
+      "path": "/api/v1/me/github-games/{}/achievements",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.createAchievement",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.DeleteOwnedAchievement",
+      "method": "DELETE",
+      "path": "/api/v1/me/github-games/{}/achievements/{}",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.deleteAchievement",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.UpdateOwnedAchievement",
+      "method": "PUT",
+      "path": "/api/v1/me/github-games/{}/achievements/{}",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.updateAchievement",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameAnalytics.Catalog",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics",
+      "source": "GameAnalyticsController.cs",
+      "sdkOperation": "analytics.getCatalog",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameAnalytics.Achievements",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/achievements",
+      "source": "GameAnalyticsController.cs",
+      "sdkOperation": "analytics.getAchievements",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameAnalytics.Languages",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/languages",
+      "source": "GameAnalyticsController.cs",
+      "sdkOperation": "analytics.getLanguages",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameAnalytics.Matches",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/matches",
+      "source": "GameAnalyticsController.cs",
+      "sdkOperation": "analytics.getMatches",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameAnalytics.Matchmaking",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/matchmaking",
+      "source": "GameAnalyticsController.cs",
+      "sdkOperation": "analytics.getMatchmaking",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameAnalytics.Overview",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/overview",
+      "source": "GameAnalyticsController.cs",
+      "sdkOperation": "analytics.getOverview",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameAnalytics.Players",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/players",
+      "source": "GameAnalyticsController.cs",
+      "sdkOperation": "analytics.getPlayers",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameAnalytics.Playtime",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/playtime",
+      "source": "GameAnalyticsController.cs",
+      "sdkOperation": "analytics.getPlaytime",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameAnalytics.Ratings",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/ratings",
+      "source": "GameAnalyticsController.cs",
+      "sdkOperation": "analytics.getRatings",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameAnalytics.Retention",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/retention",
+      "source": "GameAnalyticsController.cs",
+      "sdkOperation": "analytics.getRetention",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameAnalytics.Stability",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/stability",
+      "source": "GameAnalyticsController.cs",
+      "sdkOperation": "analytics.getStability",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.UploadBundle",
+      "method": "POST",
+      "path": "/api/v1/me/github-games/{}/bundle",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.uploadBundle",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.Claim",
+      "method": "POST",
+      "path": "/api/v1/me/github-games/{}/claim",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.claim",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameReports.ListCrashes",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/container/crashes",
+      "source": "GameReportsController.cs",
+      "sdkOperation": "browserGames.getContainerCrashes",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameReports.GetCrash",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/container/crashes/{}",
+      "source": "GameReportsController.cs",
+      "sdkOperation": "browserGames.getContainerCrash",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameReports.ContainerLogs",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/container/logs",
+      "source": "GameReportsController.cs",
+      "sdkOperation": "browserGames.getContainerLogs",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.ClearCoverArt",
+      "method": "DELETE",
+      "path": "/api/v1/me/github-games/{}/cover",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.clearCoverArt",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.SetCoverArt",
+      "method": "PUT",
+      "path": "/api/v1/me/github-games/{}/cover",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.setCoverArt",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.GetDeployment",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/deployment",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.getDeployment",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.SetDeployment",
+      "method": "PUT",
+      "path": "/api/v1/me/github-games/{}/deployment",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.setDeployment",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.SetDisabled",
+      "method": "PUT",
+      "path": "/api/v1/me/github-games/{}/disabled",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.setDisabled",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.SetHosting",
+      "method": "PUT",
+      "path": "/api/v1/me/github-games/{}/hosting",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.setHosting",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.ListOwnedLeaderboards",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/leaderboards",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.getLeaderboards",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.CreateOwnedLeaderboard",
+      "method": "POST",
+      "path": "/api/v1/me/github-games/{}/leaderboards",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.createLeaderboard",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.DeleteOwnedLeaderboard",
+      "method": "DELETE",
+      "path": "/api/v1/me/github-games/{}/leaderboards/{}",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.deleteLeaderboard",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.UpdateOwnedLeaderboard",
+      "method": "PUT",
+      "path": "/api/v1/me/github-games/{}/leaderboards/{}",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.updateLeaderboard",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGameRemoteObjects.Limits",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/limits",
+      "source": "GitHubGameRemoteObjectsController.cs",
+      "sdkOperation": "browserGames.getLimits",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameModeration.ListFlags",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/moderation/flags",
+      "source": "GameModerationController.cs",
+      "sdkOperation": "moderationOwner.getFlags",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameModeration.GetFlag",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/moderation/flags/{}",
+      "source": "GameModerationController.cs",
+      "sdkOperation": "moderationOwner.getFlag",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameModeration.TriageFlag",
+      "method": "PATCH",
+      "path": "/api/v1/me/github-games/{}/moderation/flags/{}",
+      "source": "GameModerationController.cs",
+      "sdkOperation": "moderationOwner.triageFlag",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameModeration.GetFlagEvidence",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/moderation/flags/{}/evidence",
+      "source": "GameModerationController.cs",
+      "sdkOperation": "moderationOwner.getFlagEvidence",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameModeration.GetPolicy",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/moderation/policy",
+      "source": "GameModerationController.cs",
+      "sdkOperation": "moderationOwner.getPolicy",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameModeration.SetPolicy",
+      "method": "PUT",
+      "path": "/api/v1/me/github-games/{}/moderation/policy",
+      "source": "GameModerationController.cs",
+      "sdkOperation": "moderationOwner.setPolicy",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameModeration.ListReviews",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/moderation/reviews",
+      "source": "GameModerationController.cs",
+      "sdkOperation": "moderationOwner.getReviews",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameModeration.GetReview",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/moderation/reviews/{}",
+      "source": "GameModerationController.cs",
+      "sdkOperation": "moderationOwner.getReview",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameModeration.DecideReview",
+      "method": "PATCH",
+      "path": "/api/v1/me/github-games/{}/moderation/reviews/{}",
+      "source": "GameModerationController.cs",
+      "sdkOperation": "moderationOwner.decideReview",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameModeration.GetReviewContent",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/moderation/reviews/{}/content",
+      "source": "GameModerationController.cs",
+      "sdkOperation": "moderationOwner.getReviewContent",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.CreateOwnerPass",
+      "method": "POST",
+      "path": "/api/v1/me/github-games/{}/owner-pass",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.createOwnerPass",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.ResetPlayerElo",
+      "method": "DELETE",
+      "path": "/api/v1/me/github-games/{}/players/{}/elo",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.resetPlayerElo",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGameRemoteObjects.Missing",
+      "method": "POST",
+      "path": "/api/v1/me/github-games/{}/remote-objects/missing",
+      "source": "GitHubGameRemoteObjectsController.cs",
+      "sdkOperation": "browserGames.findMissingRemoteObjects",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGameRemoteObjects.Prune",
+      "method": "POST",
+      "path": "/api/v1/me/github-games/{}/remote-objects/prune",
+      "source": "GitHubGameRemoteObjectsController.cs",
+      "sdkOperation": "browserGames.pruneRemoteObjects",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGameRemoteObjects.Put",
+      "method": "PUT",
+      "path": "/api/v1/me/github-games/{}/remote-objects/{}",
+      "source": "GitHubGameRemoteObjectsController.cs",
+      "sdkOperation": "browserGames.putRemoteObject",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameReports.ListReports",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/reports",
+      "source": "GameReportsController.cs",
+      "sdkOperation": "browserGames.getReports",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameReports.DeleteReport",
+      "method": "DELETE",
+      "path": "/api/v1/me/github-games/{}/reports/{}",
+      "source": "GameReportsController.cs",
+      "sdkOperation": "browserGames.deleteReport",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameReports.GetReport",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/reports/{}",
+      "source": "GameReportsController.cs",
+      "sdkOperation": "browserGames.getReport",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameReports.SetStatus",
+      "method": "PATCH",
+      "path": "/api/v1/me/github-games/{}/reports/{}",
+      "source": "GameReportsController.cs",
+      "sdkOperation": "browserGames.setReportStatus",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameReports.GetAttachment",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/reports/{}/attachments/{}",
+      "source": "GameReportsController.cs",
+      "sdkOperation": "browserGames.getReportAttachment",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.Restore",
+      "method": "POST",
+      "path": "/api/v1/me/github-games/{}/restore",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.restore",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.GetSessions",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/sessions",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.getSessions",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.EndSession",
+      "method": "DELETE",
+      "path": "/api/v1/me/github-games/{}/sessions/{}",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.endSession",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.GetStats",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/stats",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.getStats",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.Transfer",
+      "method": "POST",
+      "path": "/api/v1/me/github-games/{}/transfer",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.transfer",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGames.ChangeUrl",
+      "method": "PUT",
+      "path": "/api/v1/me/github-games/{}/url",
+      "source": "GitHubGamesController.cs",
+      "sdkOperation": "browserGames.changeUrl",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "Presence.Heartbeat",
+      "method": "POST",
+      "path": "/api/v1/me/heartbeat",
+      "source": "PresenceController.cs",
+      "sdkOperation": "me.heartbeat",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitMeApi.cpp"
+    },
+    {
+      "operationId": "Me.GetIdentities",
+      "method": "GET",
+      "path": "/api/v1/me/identities",
+      "source": "MeController.cs",
+      "sdkOperation": "me.getIdentities",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitMeApi.cpp"
+    },
+    {
+      "operationId": "Me.AddIdentity",
+      "method": "POST",
+      "path": "/api/v1/me/identities",
+      "source": "MeController.cs",
+      "sdkOperation": "me.addIdentity",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitMeApi.cpp"
+    },
+    {
+      "operationId": "Me.RemoveIdentity",
+      "method": "DELETE",
+      "path": "/api/v1/me/identities/{}",
+      "source": "MeController.cs",
+      "sdkOperation": "me.removeIdentity",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitMeApi.cpp"
+    },
+    {
+      "operationId": "Me.GetLanguage",
+      "method": "GET",
+      "path": "/api/v1/me/language",
+      "source": "MeController.cs",
+      "sdkOperation": "me.getLanguage",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitMeApi.cpp"
+    },
+    {
+      "operationId": "Me.GetPrivacy",
+      "method": "GET",
+      "path": "/api/v1/me/privacy",
+      "source": "MeController.cs",
+      "sdkOperation": "me.getPrivacy",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitMeApi.cpp"
+    },
+    {
+      "operationId": "Me.UpdatePrivacy",
+      "method": "PUT",
+      "path": "/api/v1/me/privacy",
+      "source": "MeController.cs",
+      "sdkOperation": "me.updatePrivacy",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitMeApi.cpp"
+    },
+    {
+      "operationId": "MePublicKeys.GetPublicKeys",
+      "method": "GET",
+      "path": "/api/v1/me/public-keys",
+      "source": "MePublicKeysController.cs",
+      "sdkOperation": "me.getPublicKeys",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitMeApi.cpp"
+    },
+    {
+      "operationId": "MePublicKeys.AddPublicKey",
+      "method": "POST",
+      "path": "/api/v1/me/public-keys",
+      "source": "MePublicKeysController.cs",
+      "sdkOperation": "me.addPublicKey",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitMeApi.cpp"
+    },
+    {
+      "operationId": "MePublicKeys.RevokeAllPublicKeys",
+      "method": "DELETE",
+      "path": "/api/v1/me/public-keys/all",
+      "source": "MePublicKeysController.cs",
+      "sdkOperation": "me.revokeAllPublicKeys",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitMeApi.cpp"
+    },
+    {
+      "operationId": "MePublicKeys.RevokeCurrentPublicKey",
+      "method": "DELETE",
+      "path": "/api/v1/me/public-keys/current",
+      "source": "MePublicKeysController.cs",
+      "sdkOperation": "me.revokeCurrentPublicKey",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitMeApi.cpp"
+    },
+    {
+      "operationId": "MePublicKeys.RevokePublicKey",
+      "method": "DELETE",
+      "path": "/api/v1/me/public-keys/{}",
+      "source": "MePublicKeysController.cs",
+      "sdkOperation": "me.revokePublicKey",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitMeApi.cpp"
+    },
+    {
+      "operationId": "Ratings.Rate",
+      "method": "PUT",
+      "path": "/api/v1/me/ratings",
+      "source": "RatingsController.cs",
+      "sdkOperation": "ratings.rate",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRatingsApi.cpp"
+    },
+    {
+      "operationId": "Me.AcceptTerms",
+      "method": "POST",
+      "path": "/api/v1/me/terms/accept",
+      "source": "MeController.cs",
+      "sdkOperation": "me.acceptTerms",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitMeApi.cpp"
+    },
+    {
+      "operationId": "Wishlist.List",
+      "method": "GET",
+      "path": "/api/v1/me/wishlist",
+      "source": "WishlistController.cs",
+      "sdkOperation": "wishlist.list",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitWishlistApi.cpp"
+    },
+    {
+      "operationId": "Wishlist.Remove",
+      "method": "DELETE",
+      "path": "/api/v1/me/wishlist/{}",
+      "source": "WishlistController.cs",
+      "sdkOperation": "wishlist.remove",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitWishlistApi.cpp"
+    },
+    {
+      "operationId": "Wishlist.Add",
+      "method": "PUT",
+      "path": "/api/v1/me/wishlist/{}",
+      "source": "WishlistController.cs",
+      "sdkOperation": "wishlist.add",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitWishlistApi.cpp"
+    },
+    {
+      "operationId": "Publisher.GetMyPublishers",
+      "method": "GET",
+      "path": "/api/v1/publisher",
+      "source": "PublisherController.cs",
+      "sdkOperation": "publishers.getMine",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPublishersApi.cpp"
+    },
+    {
+      "operationId": "Publisher.CreatePublisher",
+      "method": "POST",
+      "path": "/api/v1/publisher",
+      "source": "PublisherController.cs",
+      "sdkOperation": "publishers.create",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPublishersApi.cpp"
+    },
+    {
+      "operationId": "PublisherAchievements.Delete",
+      "method": "DELETE",
+      "path": "/api/v1/publisher/achievements/{}",
+      "source": "PublisherAchievementsController.cs",
+      "sdkOperation": "publishers.deleteAchievement",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPublishersApi.cpp"
+    },
+    {
+      "operationId": "PublisherAchievements.GetById",
+      "method": "GET",
+      "path": "/api/v1/publisher/achievements/{}",
+      "source": "PublisherAchievementsController.cs",
+      "sdkOperation": "publishers.getAchievement",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPublishersApi.cpp"
+    },
+    {
+      "operationId": "PublisherAchievements.Update",
+      "method": "PUT",
+      "path": "/api/v1/publisher/achievements/{}",
+      "source": "PublisherAchievementsController.cs",
+      "sdkOperation": "publishers.updateAchievement",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPublishersApi.cpp"
+    },
+    {
+      "operationId": "Publisher.GetDownloadAnalytics",
+      "method": "GET",
+      "path": "/api/v1/publisher/analytics/downloads",
+      "source": "PublisherController.cs",
+      "sdkOperation": "publishers.getDownloadAnalytics",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPublishersApi.cpp"
+    },
+    {
+      "operationId": "Publisher.GetLaunchAnalytics",
+      "method": "GET",
+      "path": "/api/v1/publisher/analytics/launches",
+      "source": "PublisherController.cs",
+      "sdkOperation": "publishers.getLaunchAnalytics",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPublishersApi.cpp"
+    },
+    {
+      "operationId": "PublisherEntitlements.Grant",
+      "method": "POST",
+      "path": "/api/v1/publisher/entitlements/grant",
+      "source": "PublisherEntitlementsController.cs",
+      "sdkOperation": "publishers.grantEntitlement",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPublishersApi.cpp"
+    },
+    {
+      "operationId": "PublisherEntitlements.Revoke",
+      "method": "POST",
+      "path": "/api/v1/publisher/entitlements/revoke",
+      "source": "PublisherEntitlementsController.cs",
+      "sdkOperation": "publishers.revokeEntitlement",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPublishersApi.cpp"
+    },
+    {
+      "operationId": "PublisherLeaderboards.Create",
+      "method": "POST",
+      "path": "/api/v1/publisher/leaderboards",
+      "source": "PublisherLeaderboardsController.cs",
+      "sdkOperation": "publishers.createLeaderboard",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPublishersApi.cpp"
+    },
+    {
+      "operationId": "PublisherLeaderboards.Delete",
+      "method": "DELETE",
+      "path": "/api/v1/publisher/leaderboards/{}",
+      "source": "PublisherLeaderboardsController.cs",
+      "sdkOperation": "publishers.deleteLeaderboard",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPublishersApi.cpp"
+    },
+    {
+      "operationId": "PublisherLeaderboards.GetById",
+      "method": "GET",
+      "path": "/api/v1/publisher/leaderboards/{}",
+      "source": "PublisherLeaderboardsController.cs",
+      "sdkOperation": "publishers.getLeaderboard",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPublishersApi.cpp"
+    },
+    {
+      "operationId": "PublisherLeaderboards.Update",
+      "method": "PUT",
+      "path": "/api/v1/publisher/leaderboards/{}",
+      "source": "PublisherLeaderboardsController.cs",
+      "sdkOperation": "publishers.updateLeaderboard",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPublishersApi.cpp"
+    },
+    {
+      "operationId": "Publisher.CreateOrUpdateTitle",
+      "method": "POST",
+      "path": "/api/v1/publisher/software",
+      "source": "PublisherController.cs",
+      "sdkOperation": "publishers.createOrUpdateTitle",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPublishersApi.cpp"
+    },
+    {
+      "operationId": "Publisher.FinalizeBuild",
+      "method": "POST",
+      "path": "/api/v1/publisher/software/build/finalize",
+      "source": "PublisherController.cs",
+      "sdkOperation": "publishers.finalizeBuild",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPublishersApi.cpp"
+    },
+    {
+      "operationId": "Publisher.GenerateUploadUrl",
+      "method": "POST",
+      "path": "/api/v1/publisher/software/upload",
+      "source": "PublisherController.cs",
+      "sdkOperation": "publishers.generateUploadTargets",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPublishersApi.cpp"
+    },
+    {
+      "operationId": "PublisherAchievements.List",
+      "method": "GET",
+      "path": "/api/v1/publisher/titles/{}/achievements",
+      "source": "PublisherAchievementsController.cs",
+      "sdkOperation": "publishers.listAchievements",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPublishersApi.cpp"
+    },
+    {
+      "operationId": "PublisherAchievements.Create",
+      "method": "POST",
+      "path": "/api/v1/publisher/titles/{}/achievements",
+      "source": "PublisherAchievementsController.cs",
+      "sdkOperation": "publishers.createAchievement",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPublishersApi.cpp"
+    },
+    {
+      "operationId": "Publisher.AddMember",
+      "method": "POST",
+      "path": "/api/v1/publisher/{}/members",
+      "source": "PublisherController.cs",
+      "sdkOperation": "publishers.addMember",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPublishersApi.cpp"
+    },
+    {
+      "operationId": "Publisher.RemoveMember",
+      "method": "DELETE",
+      "path": "/api/v1/publisher/{}/members/{}",
+      "source": "PublisherController.cs",
+      "sdkOperation": "publishers.removeMember",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPublishersApi.cpp"
+    },
+    {
+      "operationId": "Publisher.GetMember",
+      "method": "GET",
+      "path": "/api/v1/publisher/{}/members/{}",
+      "source": "PublisherController.cs",
+      "sdkOperation": "publishers.getMember",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPublishersApi.cpp"
+    },
+    {
+      "operationId": "Ratings.Query",
+      "method": "POST",
+      "path": "/api/v1/ratings/query",
+      "source": "RatingsController.cs",
+      "sdkOperation": "ratings.query",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRatingsApi.cpp"
+    },
+    {
+      "operationId": "Ratings.Reviews",
+      "method": "GET",
+      "path": "/api/v1/ratings/reviews",
+      "source": "RatingsController.cs",
+      "sdkOperation": "ratings.getReviews",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRatingsApi.cpp"
+    },
+    {
+      "operationId": "RealtimeTickets.Issue",
+      "method": "POST",
+      "path": "/api/v1/realtime/connection-tickets",
+      "source": "RealtimeTicketsController.cs",
+      "sdkOperation": "auth.issueConnectionTicket",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Sockets/StarhermitConnection.cpp"
+    },
+    {
+      "operationId": "Realtime.BrowseRooms",
+      "method": "GET",
+      "path": "/api/v1/realtime/rooms",
+      "source": "RealtimeController.cs",
+      "sdkOperation": "realtime.browseRooms",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRealtimeRoomsApi.cpp"
+    },
+    {
+      "operationId": "Realtime.CreateRoom",
+      "method": "POST",
+      "path": "/api/v1/realtime/rooms",
+      "source": "RealtimeController.cs",
+      "sdkOperation": "realtime.createRoom",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRealtimeRoomsApi.cpp"
+    },
+    {
+      "operationId": "Realtime.ListInvites",
+      "method": "GET",
+      "path": "/api/v1/realtime/rooms/invites",
+      "source": "RealtimeController.cs",
+      "sdkOperation": "realtime.getInvites",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRealtimeRoomsApi.cpp"
+    },
+    {
+      "operationId": "Realtime.AcceptInvite",
+      "method": "POST",
+      "path": "/api/v1/realtime/rooms/invites/{}/accept",
+      "source": "RealtimeController.cs",
+      "sdkOperation": "realtime.acceptInvite",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRealtimeRoomsApi.cpp"
+    },
+    {
+      "operationId": "Realtime.DeclineInvite",
+      "method": "POST",
+      "path": "/api/v1/realtime/rooms/invites/{}/decline",
+      "source": "RealtimeController.cs",
+      "sdkOperation": "realtime.declineInvite",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRealtimeRoomsApi.cpp"
+    },
+    {
+      "operationId": "Realtime.JoinByCode",
+      "method": "POST",
+      "path": "/api/v1/realtime/rooms/join-by-code",
+      "source": "RealtimeController.cs",
+      "sdkOperation": "realtime.joinByCode",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRealtimeRoomsApi.cpp"
+    },
+    {
+      "operationId": "Realtime.JoinedRooms",
+      "method": "GET",
+      "path": "/api/v1/realtime/rooms/joined",
+      "source": "RealtimeController.cs",
+      "sdkOperation": "realtime.getJoinedRooms",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRealtimeRoomsApi.cpp"
+    },
+    {
+      "operationId": "Realtime.MyActiveRoom",
+      "method": "GET",
+      "path": "/api/v1/realtime/rooms/mine",
+      "source": "RealtimeController.cs",
+      "sdkOperation": "realtime.getMyRoom",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRealtimeRoomsApi.cpp"
+    },
+    {
+      "operationId": "Realtime.QuickJoin",
+      "method": "POST",
+      "path": "/api/v1/realtime/rooms/quick-join",
+      "source": "RealtimeController.cs",
+      "sdkOperation": "realtime.quickJoin",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRealtimeRoomsApi.cpp"
+    },
+    {
+      "operationId": "Realtime.GetRoom",
+      "method": "GET",
+      "path": "/api/v1/realtime/rooms/{}",
+      "source": "RealtimeController.cs",
+      "sdkOperation": "realtime.getRoom",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRealtimeRoomsApi.cpp"
+    },
+    {
+      "operationId": "Realtime.UpdateRoom",
+      "method": "PATCH",
+      "path": "/api/v1/realtime/rooms/{}",
+      "source": "RealtimeController.cs",
+      "sdkOperation": "realtime.updateRoom",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRealtimeRoomsApi.cpp"
+    },
+    {
+      "operationId": "Realtime.CreateInvite",
+      "method": "POST",
+      "path": "/api/v1/realtime/rooms/{}/invites",
+      "source": "RealtimeController.cs",
+      "sdkOperation": "realtime.createInvite",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRealtimeRoomsApi.cpp"
+    },
+    {
+      "operationId": "Realtime.LeaveRoom",
+      "method": "POST",
+      "path": "/api/v1/realtime/rooms/{}/leave",
+      "source": "RealtimeController.cs",
+      "sdkOperation": "realtime.leaveRoom",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRealtimeRoomsApi.cpp"
+    },
+    {
+      "operationId": "Realtime.Matchmake",
+      "method": "POST",
+      "path": "/api/v1/realtime/rooms/{}/matchmake",
+      "source": "RealtimeController.cs",
+      "sdkOperation": "realtime.matchmakeRoom",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRealtimeRoomsApi.cpp"
+    },
+    {
+      "operationId": "Realtime.OpenRoom",
+      "method": "POST",
+      "path": "/api/v1/realtime/rooms/{}/open",
+      "source": "RealtimeController.cs",
+      "sdkOperation": "realtime.openRoom",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRealtimeRoomsApi.cpp"
+    },
+    {
+      "operationId": "Realtime.SubmitResult",
+      "method": "POST",
+      "path": "/api/v1/realtime/rooms/{}/result",
+      "source": "RealtimeController.cs",
+      "sdkOperation": "realtime.submitResult",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRealtimeRoomsApi.cpp"
+    },
+    {
+      "operationId": "Realtime.SetSeats",
+      "method": "POST",
+      "path": "/api/v1/realtime/rooms/{}/seats",
+      "source": "RealtimeController.cs",
+      "sdkOperation": "realtime.setSeats",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRealtimeRoomsApi.cpp"
+    },
+    {
+      "operationId": "Realtime.StartRoom",
+      "method": "POST",
+      "path": "/api/v1/realtime/rooms/{}/start",
+      "source": "RealtimeController.cs",
+      "sdkOperation": "realtime.startRoom",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRealtimeRoomsApi.cpp"
+    },
+    {
+      "operationId": "Relay.ListSessions",
+      "method": "GET",
+      "path": "/api/v1/relay",
+      "source": "RelayController.cs",
+      "sdkOperation": "relay.listSessions",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRelayApi.cpp"
+    },
+    {
+      "operationId": "Relay.CreateSession",
+      "method": "POST",
+      "path": "/api/v1/relay",
+      "source": "RelayController.cs",
+      "sdkOperation": "relay.createSession",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRelayApi.cpp"
+    },
+    {
+      "operationId": "Relay.GetSession",
+      "method": "GET",
+      "path": "/api/v1/relay/{}",
+      "source": "RelayController.cs",
+      "sdkOperation": "relay.getSession",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRelayApi.cpp"
+    },
+    {
+      "operationId": "Relay.CloseSession",
+      "method": "POST",
+      "path": "/api/v1/relay/{}/close",
+      "source": "RelayController.cs",
+      "sdkOperation": "relay.closeSession",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRelayApi.cpp"
+    },
+    {
+      "operationId": "Relay.JoinSession",
+      "method": "POST",
+      "path": "/api/v1/relay/{}/join",
+      "source": "RelayController.cs",
+      "sdkOperation": "relay.joinSession",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRelayApi.cpp"
+    },
+    {
+      "operationId": "Software.GetTitles",
+      "method": "GET",
+      "path": "/api/v1/software",
+      "source": "SoftwareController.cs",
+      "sdkOperation": "software.getTitles",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitSoftwareApi.cpp"
+    },
+    {
+      "operationId": "Software.GetTitle",
+      "method": "GET",
+      "path": "/api/v1/software/{}",
+      "source": "SoftwareController.cs",
+      "sdkOperation": "software.getTitle",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitSoftwareApi.cpp"
+    },
+    {
+      "operationId": "SoftwareAchievements.GetAchievements",
+      "method": "GET",
+      "path": "/api/v1/software/{}/achievements",
+      "source": "SoftwareAchievementsController.cs",
+      "sdkOperation": "software.getTitleAchievements",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitAchievementsApi.cpp"
+    },
+    {
+      "operationId": "Software.GetBuilds",
+      "method": "GET",
+      "path": "/api/v1/software/{}/builds",
+      "source": "SoftwareController.cs",
+      "sdkOperation": "software.getBuilds",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitSoftwareApi.cpp"
+    },
+    {
+      "operationId": "Software.ClaimFree",
+      "method": "POST",
+      "path": "/api/v1/software/{}/claim",
+      "source": "SoftwareController.cs",
+      "sdkOperation": "software.claimFree",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitSoftwareApi.cpp"
+    },
+    {
+      "operationId": "SoftwareDownload.DownloadSoftware",
+      "method": "POST",
+      "path": "/api/v1/software/{}/download",
+      "source": "SoftwareDownloadController.cs",
+      "sdkOperation": "software.requestDownload",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitSoftwareApi.cpp"
+    },
+    {
+      "operationId": "Software.Launch",
+      "method": "POST",
+      "path": "/api/v1/software/{}/launch",
+      "source": "SoftwareController.cs",
+      "sdkOperation": "software.startLaunch",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitSoftwareApi.cpp"
+    },
+    {
+      "operationId": "Terms.Get",
+      "method": "GET",
+      "path": "/api/v1/terms",
+      "source": "TermsController.cs",
+      "sdkOperation": "terms.get",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitMeApi.cpp"
+    },
+    {
+      "operationId": "Time.GetLocalServerTime",
+      "method": "GET",
+      "path": "/api/v1/time",
+      "source": "TimeController.cs",
+      "sdkOperation": "time.get",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitTimeApi.cpp"
+    },
+    {
+      "operationId": "Me.GetUserAvatar",
+      "method": "GET",
+      "path": "/api/v1/users/{}/avatar",
+      "source": "MeController.cs",
+      "sdkOperation": "me.getUserAvatar",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitMeApi.cpp"
+    },
+    {
+      "operationId": "Me.GetUserProfile",
+      "method": "GET",
+      "path": "/api/v1/users/{}/profile",
+      "source": "MeController.cs",
+      "sdkOperation": "me.getUserProfile",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitMeApi.cpp"
+    },
+    {
+      "operationId": "Voice.ListRooms",
+      "method": "GET",
+      "path": "/api/v1/voice/rooms",
+      "source": "VoiceController.cs",
+      "sdkOperation": "voice.listRooms",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitVoiceApi.cpp"
+    },
+    {
+      "operationId": "Voice.CreateRoom",
+      "method": "POST",
+      "path": "/api/v1/voice/rooms",
+      "source": "VoiceController.cs",
+      "sdkOperation": "voice.createRoom",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitVoiceApi.cpp"
+    },
+    {
+      "operationId": "Voice.JoinOrCreateRoom",
+      "method": "POST",
+      "path": "/api/v1/voice/rooms/join-or-create",
+      "source": "VoiceController.cs",
+      "sdkOperation": "voice.joinOrCreateRoom",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitVoiceApi.cpp"
+    },
+    {
+      "operationId": "Voice.GetRoom",
+      "method": "GET",
+      "path": "/api/v1/voice/rooms/{}",
+      "source": "VoiceController.cs",
+      "sdkOperation": "voice.getRoom",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitVoiceApi.cpp"
+    },
+    {
+      "operationId": "Voice.CloseRoom",
+      "method": "POST",
+      "path": "/api/v1/voice/rooms/{}/close",
+      "source": "VoiceController.cs",
+      "sdkOperation": "voice.closeRoom",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitVoiceApi.cpp"
+    },
+    {
+      "operationId": "Voice.JoinRoom",
+      "method": "POST",
+      "path": "/api/v1/voice/rooms/{}/join",
+      "source": "VoiceController.cs",
+      "sdkOperation": "voice.joinRoom",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Sockets/StarhermitVoiceConnection.cpp"
+    },
+    {
+      "operationId": "Voice.LeaveRoom",
+      "method": "POST",
+      "path": "/api/v1/voice/rooms/{}/leave",
+      "source": "VoiceController.cs",
+      "sdkOperation": "voice.leaveRoom",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitVoiceApi.cpp"
+    },
+    {
+      "operationId": "Voice.SetMute",
+      "method": "POST",
+      "path": "/api/v1/voice/rooms/{}/mute",
+      "source": "VoiceController.cs",
+      "sdkOperation": "voice.setMute",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitVoiceApi.cpp"
+    },
+    {
+      "operationId": "Voice.SetServerMute",
+      "method": "POST",
+      "path": "/api/v1/voice/rooms/{}/participants/{}/server-mute",
+      "source": "VoiceController.cs",
+      "sdkOperation": "voice.setServerMute",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitVoiceApi.cpp"
+    }
+  ],
+  "classified": [
+    {
+      "operationId": "Auth.GameSignIn",
+      "method": "GET",
+      "path": "/api/v1/auth/games/{}/sign-in",
+      "source": "AuthController.cs",
+      "classification": "An HTML sign-in chooser a browser game opens in a page of its own. A client building its own buttons reads Auth().GetOAuthProviders."
+    },
+    {
+      "operationId": "Auth.ConfirmIdentityLinkPage",
+      "method": "GET",
+      "path": "/api/v1/auth/oauth/link/confirm",
+      "source": "AuthController.cs",
+      "classification": "Opened from the identity-link email: a confirm page that changes nothing. Redeemed by Auth().ConfirmIdentityLink (POST)."
+    },
+    {
+      "operationId": "Auth.OAuthAuthorize",
+      "method": "GET",
+      "path": "/api/v1/auth/oauth/{}/authorize",
+      "source": "AuthController.cs",
+      "classification": "Opened in a browser rather than called: the SDK builds this URL with Auth().BuildAuthorizeUrl."
+    },
+    {
+      "operationId": "Auth.OAuthCallback",
+      "method": "GET",
+      "path": "/api/v1/auth/oauth/{}/callback",
+      "source": "AuthController.cs",
+      "classification": "Followed by the browser during OAuth, never called by the SDK; its result arrives through the OAuth browser adapter."
+    },
+    {
+      "operationId": "Auth.ConfirmKeyRevocationPage",
+      "method": "GET",
+      "path": "/api/v1/auth/public-key/revoke/confirm",
+      "source": "AuthController.cs",
+      "classification": "Opened from the revocation email: a confirm page that changes nothing. Redeemed by Auth().ConfirmKeyRevocation (POST)."
+    },
+    {
+      "operationId": "Auth.VerifyRegistrationPage",
+      "method": "GET",
+      "path": "/api/v1/auth/public-key/verify",
+      "source": "AuthController.cs",
+      "classification": "Opened from the verification email: a confirm page that changes nothing. Redeemed by Auth().VerifyPublicKeyRegistration (POST)."
+    },
+    {
+      "operationId": "GameHostAssets.CachePolicy",
+      "method": "GET",
+      "path": "/api/v1/game-host/{}/cache-policy",
+      "source": "GameHostAssetsController.cs",
+      "classification": "Called by the game host's nginx (auth_request) to obtain a hosted file's cache header, not by a game client."
+    },
+    {
+      "operationId": "GameHostAssets.CorsPreflight",
+      "method": "GET",
+      "path": "/api/v1/game-host/{}/cors-preflight",
+      "source": "GameHostAssetsController.cs",
+      "classification": "Called by the game host's nginx to answer a CORS preflight for a hosted game's files, not by a game client."
+    },
+    {
+      "operationId": "GameHostAssets.Get",
+      "method": "GET",
+      "path": "/api/v1/game-host/{}/fallback/{}",
+      "source": "GameHostAssetsController.cs",
+      "classification": "Served to the browser that hosts a platform-hosted game, not called by a game client."
+    },
+    {
+      "operationId": "GameHostAssets.OwnerPass",
+      "method": "GET",
+      "path": "/api/v1/game-host/{}/owner-pass",
+      "source": "GameHostAssetsController.cs",
+      "classification": "Proxied by the game host from a disabled game's origin to exchange an owner-pass handoff for a cookie. A client gets the handoff link from BrowserGames().CreateOwnerPass."
+    },
+    {
+      "operationId": "GameHostAssets.RemoteObject",
+      "method": "GET",
+      "path": "/api/v1/game-host/{}/remote-object",
+      "source": "GameHostAssetsController.cs",
+      "classification": "Called by the game host's nginx (auth_request) before serving a platform-hosted remote object, not by a game client."
+    },
+    {
+      "operationId": "GameAnalytics.Ingest",
+      "method": "POST",
+      "path": "/api/v1/games/{}/analytics/events",
+      "source": "GameAnalyticsController.cs",
+      "classification": "Not built: custom event ingestion answers 501 not_implemented until the events, funnels and export reports exist. Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "Generation.Player",
+      "method": "GET",
+      "path": "/api/v1/games/{}/generation",
+      "source": "GenerationController.cs",
+      "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "Generation.Player",
+      "method": "POST",
+      "path": "/api/v1/games/{}/generation/jobs",
+      "source": "GenerationController.cs",
+      "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "Generation.Player",
+      "method": "DELETE",
+      "path": "/api/v1/games/{}/generation/jobs/{}",
+      "source": "GenerationController.cs",
+      "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "Generation.Player",
+      "method": "GET",
+      "path": "/api/v1/games/{}/generation/jobs/{}",
+      "source": "GenerationController.cs",
+      "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "Generation.Player",
+      "method": "POST",
+      "path": "/api/v1/games/{}/generation/quotes",
+      "source": "GenerationController.cs",
+      "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "Generation.Public",
+      "method": "GET",
+      "path": "/api/v1/generation/connections/{}/callback",
+      "source": "GenerationController.cs",
+      "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "Generation.Public",
+      "method": "GET",
+      "path": "/api/v1/generation/providers",
+      "source": "GenerationController.cs",
+      "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "Generation.Public",
+      "method": "GET",
+      "path": "/api/v1/generation/providers/{}/offerings/{}",
+      "source": "GenerationController.cs",
+      "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "Generation.Account",
+      "method": "GET",
+      "path": "/api/v1/me/generation/access",
+      "source": "GenerationController.cs",
+      "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "Generation.Account",
+      "method": "POST",
+      "path": "/api/v1/me/generation/access",
+      "source": "GenerationController.cs",
+      "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "Generation.Account",
+      "method": "DELETE",
+      "path": "/api/v1/me/generation/access/{}",
+      "source": "GenerationController.cs",
+      "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "Generation.Account",
+      "method": "POST",
+      "path": "/api/v1/me/generation/checkout",
+      "source": "GenerationController.cs",
+      "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "Generation.Account",
+      "method": "GET",
+      "path": "/api/v1/me/generation/connections",
+      "source": "GenerationController.cs",
+      "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "Generation.Account",
+      "method": "POST",
+      "path": "/api/v1/me/generation/connections",
+      "source": "GenerationController.cs",
+      "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "Generation.Account",
+      "method": "DELETE",
+      "path": "/api/v1/me/generation/connections/{}",
+      "source": "GenerationController.cs",
+      "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "Generation.Account",
+      "method": "GET",
+      "path": "/api/v1/me/generation/entitlements",
+      "source": "GenerationController.cs",
+      "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "Generation.Account",
+      "method": "DELETE",
+      "path": "/api/v1/me/generation/subscriptions/{}",
+      "source": "GenerationController.cs",
+      "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "Generation.Account",
+      "method": "GET",
+      "path": "/api/v1/me/generation/usage",
+      "source": "GenerationController.cs",
+      "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "GameAnalytics.Benchmarks",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/benchmarks",
+      "source": "GameAnalyticsController.cs",
+      "classification": "Not built: the owner check, then 501 not_implemented (GameAnalyticsController). BrowserGames().GetAnalyticsCatalog reports when it ships. Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "GameAnalytics.Events",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/events",
+      "source": "GameAnalyticsController.cs",
+      "classification": "Not built: the owner check, then 501 not_implemented (GameAnalyticsController). BrowserGames().GetAnalyticsCatalog reports when it ships. Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "GameAnalytics.Events",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/events/{}",
+      "source": "GameAnalyticsController.cs",
+      "classification": "Not built: the owner check, then 501 not_implemented (GameAnalyticsController). BrowserGames().GetAnalyticsCatalog reports when it ships. Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "GameAnalytics.Export",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/export",
+      "source": "GameAnalyticsController.cs",
+      "classification": "Not built: the owner check, then 501 not_implemented (GameAnalyticsController). BrowserGames().GetAnalyticsCatalog reports when it ships. Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "GameAnalytics.Funnels",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/funnels",
+      "source": "GameAnalyticsController.cs",
+      "classification": "Not built: the owner check, then 501 not_implemented (GameAnalyticsController). BrowserGames().GetAnalyticsCatalog reports when it ships. Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "GameAnalytics.Funnels",
+      "method": "POST",
+      "path": "/api/v1/me/github-games/{}/analytics/funnels",
+      "source": "GameAnalyticsController.cs",
+      "classification": "Not built: the owner check, then 501 not_implemented (GameAnalyticsController). BrowserGames().GetAnalyticsCatalog reports when it ships. Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "GameAnalytics.Funnels",
+      "method": "DELETE",
+      "path": "/api/v1/me/github-games/{}/analytics/funnels/{}",
+      "source": "GameAnalyticsController.cs",
+      "classification": "Not built: the owner check, then 501 not_implemented (GameAnalyticsController). BrowserGames().GetAnalyticsCatalog reports when it ships. Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "GameAnalytics.Funnels",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/funnels/{}",
+      "source": "GameAnalyticsController.cs",
+      "classification": "Not built: the owner check, then 501 not_implemented (GameAnalyticsController). BrowserGames().GetAnalyticsCatalog reports when it ships. Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "GameAnalytics.Funnels",
+      "method": "PUT",
+      "path": "/api/v1/me/github-games/{}/analytics/funnels/{}",
+      "source": "GameAnalyticsController.cs",
+      "classification": "Not built: the owner check, then 501 not_implemented (GameAnalyticsController). BrowserGames().GetAnalyticsCatalog reports when it ships. Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "GameAnalytics.Monetization",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/monetization",
+      "source": "GameAnalyticsController.cs",
+      "classification": "Not built: the owner check, then 501 not_implemented (GameAnalyticsController). BrowserGames().GetAnalyticsCatalog reports when it ships. Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "GameAnalytics.Performance",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/performance",
+      "source": "GameAnalyticsController.cs",
+      "classification": "Not built: the owner check, then 501 not_implemented (GameAnalyticsController). BrowserGames().GetAnalyticsCatalog reports when it ships. Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "GameAnalytics.Platforms",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/platforms",
+      "source": "GameAnalyticsController.cs",
+      "classification": "Not built: the owner check, then 501 not_implemented (GameAnalyticsController). BrowserGames().GetAnalyticsCatalog reports when it ships. Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "GameAnalytics.Refunds",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/refunds",
+      "source": "GameAnalyticsController.cs",
+      "classification": "Not built: the owner check, then 501 not_implemented (GameAnalyticsController). BrowserGames().GetAnalyticsCatalog reports when it ships. Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "GameAnalytics.Regions",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/regions",
+      "source": "GameAnalyticsController.cs",
+      "classification": "Not built: the owner check, then 501 not_implemented (GameAnalyticsController). BrowserGames().GetAnalyticsCatalog reports when it ships. Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "GameAnalytics.Sales",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/sales",
+      "source": "GameAnalyticsController.cs",
+      "classification": "Not built: the owner check, then 501 not_implemented (GameAnalyticsController). BrowserGames().GetAnalyticsCatalog reports when it ships. Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "GameAnalytics.Traffic",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/traffic",
+      "source": "GameAnalyticsController.cs",
+      "classification": "Not built: the owner check, then 501 not_implemented (GameAnalyticsController). BrowserGames().GetAnalyticsCatalog reports when it ships. Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "GameAnalytics.Wishlists",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/wishlists",
+      "source": "GameAnalyticsController.cs",
+      "classification": "Not built: the owner check, then 501 not_implemented (GameAnalyticsController). BrowserGames().GetAnalyticsCatalog reports when it ships. Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "Generation.Owner",
+      "method": "PUT",
+      "path": "/api/v1/me/github-games/{}/generation/releases/{}/tasks",
+      "source": "GenerationController.cs",
+      "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "Generation.Owner",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/generation/settings",
+      "source": "GenerationController.cs",
+      "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "Generation.Owner",
+      "method": "PUT",
+      "path": "/api/v1/me/github-games/{}/generation/settings",
+      "source": "GenerationController.cs",
+      "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "Generation.Owner",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/generation/tasks",
+      "source": "GenerationController.cs",
+      "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "Generation.Owner",
+      "method": "DELETE",
+      "path": "/api/v1/me/github-games/{}/generation/tasks/{}",
+      "source": "GenerationController.cs",
+      "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "Generation.Owner",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/generation/tasks/{}",
+      "source": "GenerationController.cs",
+      "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "Generation.Owner",
+      "method": "PUT",
+      "path": "/api/v1/me/github-games/{}/generation/tasks/{}",
+      "source": "GenerationController.cs",
+      "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "Generation.Owner",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/generation/usage",
+      "source": "GenerationController.cs",
+      "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "EmailWebhook.Resend",
+      "method": "POST",
+      "path": "/api/v1/webhooks/email/resend",
+      "source": "EmailWebhookController.cs",
+      "classification": "Server-to-server: the deployment's email provider posts delivery events here. A game client has no part in it."
+    },
+    {
+      "operationId": "Generation.Public",
+      "method": "POST",
+      "path": "/api/v1/webhooks/generation/payments/{}",
+      "source": "GenerationController.cs",
+      "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    }
+  ],
+  "unmapped": [],
+  "orphans": [],
+  "sockets": [
+    {
+      "protocol": "chat",
+      "path": "/ws/v1/chat",
+      "sdk": "FStarhermitChatConnection"
+    },
+    {
+      "protocol": "voice",
+      "path": "/ws/v1/voice",
+      "sdk": "FStarhermitVoiceConnection"
+    },
+    {
+      "protocol": "games",
+      "path": "/ws/v1/games",
+      "sdk": "FStarhermitGameConnection"
+    },
+    {
+      "protocol": "realtime",
+      "path": "/ws/v1/realtime",
+      "sdk": "FStarhermitRealtimeConnection"
+    },
+    {
+      "protocol": "relay",
+      "path": "/ws/v1/relay",
+      "sdk": "FStarhermitRelayConnection"
+    },
+    {
+      "protocol": "game-upload",
+      "path": "/ws/v1/game-upload",
+      "sdk": "FStarhermitGameUploadConnection"
+    }
+  ],
+  "socketRoutes": [
+    {
+      "operationId": "ChatWs.Get",
+      "method": "GET",
+      "path": "/ws/v1/chat",
+      "source": "ChatWsController.cs",
+      "connection": "FStarhermitChatConnection"
+    },
+    {
+      "operationId": "GameUploadWs.Get",
+      "method": "GET",
+      "path": "/ws/v1/game-upload",
+      "source": "GameUploadWsController.cs",
+      "connection": "FStarhermitGameUploadConnection"
+    },
+    {
+      "operationId": "GamesWs.Get",
+      "method": "GET",
+      "path": "/ws/v1/games",
+      "source": "GamesWsController.cs",
+      "connection": "FStarhermitGameConnection"
+    },
+    {
+      "operationId": "RealtimeWs.Get",
+      "method": "GET",
+      "path": "/ws/v1/realtime",
+      "source": "RealtimeWsController.cs",
+      "connection": "FStarhermitRealtimeConnection"
+    },
+    {
+      "operationId": "RelayWs.Get",
+      "method": "GET",
+      "path": "/ws/v1/relay",
+      "source": "RelayWsController.cs",
+      "connection": "FStarhermitRelayConnection"
+    },
+    {
+      "operationId": "VoiceWs.Get",
+      "method": "GET",
+      "path": "/ws/v1/voice",
+      "source": "VoiceWsController.cs",
+      "connection": "FStarhermitVoiceConnection"
+    }
+  ]
+}

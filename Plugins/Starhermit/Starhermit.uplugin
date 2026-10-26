@@ -1,0 +1,23 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1.0",
+	"FriendlyName": "Starhermit",
+	"Description": "Typed, asynchronous access to the Starhermit REST v1 and WebSocket v1 APIs: sign-in, profiles, social, chat, voice (protocol v2), catalog, cloud saves, achievements, leaderboards, authoritative games, realtime rooms, relays and publishing.",
+	"Category": "Online Platform",
+	"CreatedBy": "Starhermit",
+	"CreatedByURL": "https://starhermit.com",
+	"DocsURL": "https://wiki.starhermit.com/",
+	"SupportURL": "",
+	"EngineVersion": "5.0.0",
+	"CanContainContent": false,
+	"IsBetaVersion": true,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "Starhermit",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	]
+}
