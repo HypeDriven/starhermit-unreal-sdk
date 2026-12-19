@@ -154,7 +154,12 @@ void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAccountPubl
 	StarhermitReadJson(Json[TEXT("isRevoked")], Out.bIsRevoked);
 	StarhermitReadJson(Json[TEXT("revokedAt")], Out.RevokedAt);
 	StarhermitReadJson(Json[TEXT("lastUsedAt")], Out.LastUsedAt);
+	StarhermitReadJson(Json[TEXT("lastUsedIp")], Out.LastUsedIp);
+	StarhermitReadJson(Json[TEXT("lastUsedUserAgent")], Out.LastUsedUserAgent);
+	StarhermitReadJson(Json[TEXT("lastUsedLocation")], Out.LastUsedLocation);
 	StarhermitReadJson(Json[TEXT("metadata")], Out.Metadata);
+	StarhermitReadJson(Json[TEXT("origin")], Out.Origin);
+	StarhermitReadJson(Json[TEXT("approvedByKeyId")], Out.ApprovedByKeyId);
 }
 
 void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAccountPublicKeyRegistration& Out)
@@ -460,6 +465,14 @@ void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsDi
 	StarhermitReadJson(Json[TEXT("max")], Out.Max);
 }
 
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsItemSales& Out)
+{
+	StarhermitReadJson(Json[TEXT("itemKey")], Out.ItemKey);
+	StarhermitReadJson(Json[TEXT("units")], Out.Units);
+	StarhermitReadJson(Json[TEXT("gross")], Out.Gross);
+	StarhermitReadJson(Json[TEXT("net")], Out.Net);
+}
+
 void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsLanguages& Out)
 {
 	StarhermitReadJson(Json[TEXT("from")], Out.From);
@@ -514,6 +527,32 @@ void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsMa
 	StarhermitReadJson(Json[TEXT("queues")], Out.Queues);
 }
 
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsMonetization& Out)
+{
+	StarhermitReadJson(Json[TEXT("from")], Out.From);
+	StarhermitReadJson(Json[TEXT("to")], Out.To);
+	StarhermitReadJson(Json[TEXT("currency")], Out.Currency);
+	StarhermitReadJson(Json[TEXT("purchases")], Out.Purchases);
+	StarhermitReadJson(Json[TEXT("payingPlayers")], Out.PayingPlayers);
+	StarhermitReadJson(Json[TEXT("activePlayers")], Out.ActivePlayers);
+	StarhermitReadJson(Json[TEXT("conversion")], Out.Conversion);
+	StarhermitReadJson(Json[TEXT("gross")], Out.Gross);
+	StarhermitReadJson(Json[TEXT("fee")], Out.Fee);
+	StarhermitReadJson(Json[TEXT("net")], Out.Net);
+	StarhermitReadJson(Json[TEXT("revenuePerPayingPlayer")], Out.RevenuePerPayingPlayer);
+	StarhermitReadJson(Json[TEXT("items")], Out.Items);
+	StarhermitReadJson(Json[TEXT("days")], Out.Days);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsMoneyDay& Out)
+{
+	StarhermitReadJson(Json[TEXT("day")], Out.Day);
+	StarhermitReadJson(Json[TEXT("units")], Out.Units);
+	StarhermitReadJson(Json[TEXT("gross")], Out.Gross);
+	StarhermitReadJson(Json[TEXT("fee")], Out.Fee);
+	StarhermitReadJson(Json[TEXT("net")], Out.Net);
+}
+
 void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsOverview& Out)
 {
 	StarhermitReadJson(Json[TEXT("from")], Out.From);
@@ -538,6 +577,103 @@ void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsOv
 	StarhermitReadJson(Json[TEXT("crashReports")], Out.CrashReports);
 	StarhermitReadJson(Json[TEXT("bugReports")], Out.BugReports);
 	StarhermitReadJson(Json[TEXT("serverCrashes")], Out.ServerCrashes);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsPerformance& Out)
+{
+	StarhermitReadJson(Json[TEXT("gameUpdatedAt")], Out.GameUpdatedAt);
+	StarhermitReadJson(Json[TEXT("totals")], Out.Totals);
+	StarhermitReadJson(Json[TEXT("byRuntime")], Out.ByRuntime);
+	StarhermitReadJson(Json[TEXT("byGpu")], Out.ByGpu);
+	StarhermitReadJson(Json[TEXT("byDisplay")], Out.ByDisplay);
+	StarhermitReadJson(Json[TEXT("slowest")], Out.Slowest);
+	StarhermitReadJson(Json[TEXT("scriptHeavy")], Out.ScriptHeavy);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsPerformanceDisplay& Out)
+{
+	StarhermitReadJson(Json[TEXT("displayClass")], Out.DisplayClass);
+	StarhermitReadJson(Json[TEXT("environments")], Out.Environments);
+	StarhermitReadJson(Json[TEXT("samples")], Out.Samples);
+	StarhermitReadJson(Json[TEXT("samplesSinceUpdate")], Out.SamplesSinceUpdate);
+	StarhermitReadJson(Json[TEXT("frameAvgMs")], Out.FrameAvgMs);
+	StarhermitReadJson(Json[TEXT("frameP95Ms")], Out.FrameP95Ms);
+	StarhermitReadJson(Json[TEXT("scriptAvgMs")], Out.ScriptAvgMs);
+	StarhermitReadJson(Json[TEXT("scriptP95Ms")], Out.ScriptP95Ms);
+	StarhermitReadJson(Json[TEXT("renderP95Ms")], Out.RenderP95Ms);
+	StarhermitReadJson(Json[TEXT("cpuLoad")], Out.CpuLoad);
+	StarhermitReadJson(Json[TEXT("gpuLoad")], Out.GpuLoad);
+	StarhermitReadJson(Json[TEXT("cappedShare")], Out.CappedShare);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsPerformanceGpu& Out)
+{
+	StarhermitReadJson(Json[TEXT("gpu")], Out.Gpu);
+	StarhermitReadJson(Json[TEXT("runtime")], Out.Runtime);
+	StarhermitReadJson(Json[TEXT("environments")], Out.Environments);
+	StarhermitReadJson(Json[TEXT("samples")], Out.Samples);
+	StarhermitReadJson(Json[TEXT("samplesSinceUpdate")], Out.SamplesSinceUpdate);
+	StarhermitReadJson(Json[TEXT("frameAvgMs")], Out.FrameAvgMs);
+	StarhermitReadJson(Json[TEXT("frameP95Ms")], Out.FrameP95Ms);
+	StarhermitReadJson(Json[TEXT("scriptAvgMs")], Out.ScriptAvgMs);
+	StarhermitReadJson(Json[TEXT("scriptP95Ms")], Out.ScriptP95Ms);
+	StarhermitReadJson(Json[TEXT("renderP95Ms")], Out.RenderP95Ms);
+	StarhermitReadJson(Json[TEXT("cpuLoad")], Out.CpuLoad);
+	StarhermitReadJson(Json[TEXT("gpuLoad")], Out.GpuLoad);
+	StarhermitReadJson(Json[TEXT("cappedShare")], Out.CappedShare);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsPerformanceProfile& Out)
+{
+	StarhermitReadJson(Json[TEXT("profileId")], Out.ProfileId);
+	StarhermitReadJson(Json[TEXT("runtime")], Out.Runtime);
+	StarhermitReadJson(Json[TEXT("cpu")], Out.Cpu);
+	StarhermitReadJson(Json[TEXT("cpuCores")], Out.CpuCores);
+	StarhermitReadJson(Json[TEXT("gpu")], Out.Gpu);
+	StarhermitReadJson(Json[TEXT("memoryGb")], Out.MemoryGb);
+	StarhermitReadJson(Json[TEXT("browser")], Out.Browser);
+	StarhermitReadJson(Json[TEXT("displayClass")], Out.DisplayClass);
+	StarhermitReadJson(Json[TEXT("refreshHz")], Out.RefreshHz);
+	StarhermitReadJson(Json[TEXT("graphicsApi")], Out.GraphicsApi);
+	StarhermitReadJson(Json[TEXT("engineVersion")], Out.EngineVersion);
+	StarhermitReadJson(Json[TEXT("settings")], Out.Settings);
+	StarhermitReadJson(Json[TEXT("samples")], Out.Samples);
+	StarhermitReadJson(Json[TEXT("frameAvgMs")], Out.FrameAvgMs);
+	StarhermitReadJson(Json[TEXT("frameP95Ms")], Out.FrameP95Ms);
+	StarhermitReadJson(Json[TEXT("scriptAvgMs")], Out.ScriptAvgMs);
+	StarhermitReadJson(Json[TEXT("scriptP95Ms")], Out.ScriptP95Ms);
+	StarhermitReadJson(Json[TEXT("renderP95Ms")], Out.RenderP95Ms);
+	StarhermitReadJson(Json[TEXT("heldCapFps")], Out.HeldCapFps);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsPerformanceRuntime& Out)
+{
+	StarhermitReadJson(Json[TEXT("runtime")], Out.Runtime);
+	StarhermitReadJson(Json[TEXT("environments")], Out.Environments);
+	StarhermitReadJson(Json[TEXT("samples")], Out.Samples);
+	StarhermitReadJson(Json[TEXT("samplesSinceUpdate")], Out.SamplesSinceUpdate);
+	StarhermitReadJson(Json[TEXT("frameAvgMs")], Out.FrameAvgMs);
+	StarhermitReadJson(Json[TEXT("frameP95Ms")], Out.FrameP95Ms);
+	StarhermitReadJson(Json[TEXT("scriptAvgMs")], Out.ScriptAvgMs);
+	StarhermitReadJson(Json[TEXT("scriptP95Ms")], Out.ScriptP95Ms);
+	StarhermitReadJson(Json[TEXT("renderP95Ms")], Out.RenderP95Ms);
+	StarhermitReadJson(Json[TEXT("cpuLoad")], Out.CpuLoad);
+	StarhermitReadJson(Json[TEXT("gpuLoad")], Out.GpuLoad);
+	StarhermitReadJson(Json[TEXT("cappedShare")], Out.CappedShare);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsPerformanceTotals& Out)
+{
+	StarhermitReadJson(Json[TEXT("profiles")], Out.Profiles);
+	StarhermitReadJson(Json[TEXT("environments")], Out.Environments);
+	StarhermitReadJson(Json[TEXT("samples")], Out.Samples);
+	StarhermitReadJson(Json[TEXT("samplesSinceUpdate")], Out.SamplesSinceUpdate);
+	StarhermitReadJson(Json[TEXT("frameAvgMs")], Out.FrameAvgMs);
+	StarhermitReadJson(Json[TEXT("frameP95Ms")], Out.FrameP95Ms);
+	StarhermitReadJson(Json[TEXT("scriptAvgMs")], Out.ScriptAvgMs);
+	StarhermitReadJson(Json[TEXT("scriptP95Ms")], Out.ScriptP95Ms);
+	StarhermitReadJson(Json[TEXT("renderP95Ms")], Out.RenderP95Ms);
+	StarhermitReadJson(Json[TEXT("cappedShare")], Out.CappedShare);
 }
 
 void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsPlayers& Out)
@@ -636,6 +772,19 @@ void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsRe
 	StarhermitReadJson(Json[TEXT("days")], Out.Days);
 }
 
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsSales& Out)
+{
+	StarhermitReadJson(Json[TEXT("from")], Out.From);
+	StarhermitReadJson(Json[TEXT("to")], Out.To);
+	StarhermitReadJson(Json[TEXT("currency")], Out.Currency);
+	StarhermitReadJson(Json[TEXT("currentPrice")], Out.CurrentPrice);
+	StarhermitReadJson(Json[TEXT("units")], Out.Units);
+	StarhermitReadJson(Json[TEXT("gross")], Out.Gross);
+	StarhermitReadJson(Json[TEXT("fee")], Out.Fee);
+	StarhermitReadJson(Json[TEXT("net")], Out.Net);
+	StarhermitReadJson(Json[TEXT("days")], Out.Days);
+}
+
 void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsStability& Out)
 {
 	StarhermitReadJson(Json[TEXT("from")], Out.From);
@@ -667,6 +816,45 @@ void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsSt
 {
 	StarhermitReadJson(Json[TEXT("stars")], Out.Stars);
 	StarhermitReadJson(Json[TEXT("count")], Out.Count);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAotBuild& Out)
+{
+	StarhermitReadJson(Json[TEXT("compilerVersion")], Out.CompilerVersion);
+	StarhermitReadJson(Json[TEXT("target")], Out.Target);
+	StarhermitReadJson(Json[TEXT("state")], Out.State);
+	StarhermitReadJson(Json[TEXT("attempts")], Out.Attempts);
+	StarhermitReadJson(Json[TEXT("maxAttempts")], Out.MaxAttempts);
+	StarhermitReadJson(Json[TEXT("lastError")], Out.LastError);
+	StarhermitReadJson(Json[TEXT("builtAt")], Out.BuiltAt);
+	StarhermitReadJson(Json[TEXT("moduleKey")], Out.ModuleKey);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAotModule& Out)
+{
+	StarhermitReadJson(Json[TEXT("path")], Out.Path);
+	StarhermitReadJson(Json[TEXT("wasmSha256")], Out.WasmSha256);
+	StarhermitReadJson(Json[TEXT("builds")], Out.Builds);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAotStagedUpdate& Out)
+{
+	StarhermitReadJson(Json[TEXT("state")], Out.State);
+	StarhermitReadJson(Json[TEXT("kind")], Out.Kind);
+	StarhermitReadJson(Json[TEXT("commitSha")], Out.CommitSha);
+	StarhermitReadJson(Json[TEXT("engineVersion")], Out.EngineVersion);
+	StarhermitReadJson(Json[TEXT("createdAt")], Out.CreatedAt);
+	StarhermitReadJson(Json[TEXT("promoteBy")], Out.PromoteBy);
+	StarhermitReadJson(Json[TEXT("unfinished")], Out.Unfinished);
+	StarhermitReadJson(Json[TEXT("lastError")], Out.LastError);
+	StarhermitReadJson(Json[TEXT("modules")], Out.Modules);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAotStatus& Out)
+{
+	StarhermitReadJson(Json[TEXT("enabled")], Out.bEnabled);
+	StarhermitReadJson(Json[TEXT("modules")], Out.Modules);
+	StarhermitReadJson(Json[TEXT("staged")], Out.Staged);
 }
 
 void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAuthTokens& Out)
@@ -761,12 +949,24 @@ void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitBrowserGame
 	StarhermitReadJson(Json[TEXT("filesRemoved")], Out.FilesRemoved);
 	StarhermitReadJson(Json[TEXT("engineVersion")], Out.EngineVersion);
 	StarhermitReadJson(Json[TEXT("deployWarning")], Out.DeployWarning);
+	StarhermitReadJson(Json[TEXT("staged")], Out.bStaged);
+	StarhermitReadJson(Json[TEXT("promoteBy")], Out.PromoteBy);
+	StarhermitReadJson(Json[TEXT("aotBuildsWaiting")], Out.AotBuildsWaiting);
 }
 
 void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitBrowserGameEloReset& Out)
 {
 	StarhermitReadJson(Json[TEXT("userId")], Out.UserId);
 	StarhermitReadJson(Json[TEXT("elo")], Out.Elo);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitBrowserGameExternalLink& Out)
+{
+	StarhermitReadJson(Json[TEXT("id")], Out.Id);
+	StarhermitReadJson(Json[TEXT("url")], Out.Url);
+	StarhermitReadJson(Json[TEXT("status")], Out.Status);
+	StarhermitReadJson(Json[TEXT("autoReason")], Out.AutoReason);
+	StarhermitReadJson(Json[TEXT("note")], Out.Note);
 }
 
 void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitBrowserGameFolderUpload& Out)
@@ -847,6 +1047,31 @@ void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitBrowserGame
 	StarhermitReadJson(Json[TEXT("url")], Out.Url);
 	StarhermitReadJson(Json[TEXT("expiresAt")], Out.ExpiresAt);
 	StarhermitReadJson(Json[TEXT("launchUrl")], Out.LaunchUrl);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitBrowserGamePreview& Out)
+{
+	StarhermitReadJson(Json[TEXT("kind")], Out.Kind);
+	StarhermitReadJson(Json[TEXT("url")], Out.Url);
+	StarhermitReadJson(Json[TEXT("displayName")], Out.DisplayName);
+	StarhermitReadJson(Json[TEXT("launchPath")], Out.LaunchPath);
+	StarhermitReadJson(Json[TEXT("hasManifest")], Out.bHasManifest);
+	StarhermitReadJson(Json[TEXT("cover")], Out.Cover);
+	StarhermitReadJson(Json[TEXT("icon")], Out.Icon);
+	StarhermitReadJson(Json[TEXT("missing")], Out.Missing);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitBrowserGamePreviewGap& Out)
+{
+	StarhermitReadJson(Json[TEXT("item")], Out.Item);
+	StarhermitReadJson(Json[TEXT("message")], Out.Message);
+	StarhermitReadJson(Json[TEXT("docsUrl")], Out.DocsUrl);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitBrowserGamePreviewImage& Out)
+{
+	StarhermitReadJson(Json[TEXT("contentType")], Out.ContentType);
+	StarhermitReadJson(Json[TEXT("base64")], Out.Base64);
 }
 
 void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitBrowserGameReleaseNotes& Out)
@@ -1283,6 +1508,113 @@ void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitCreateB
 	Writer.EndObject();
 }
 
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitCrewBillingStoppedEvent& Out)
+{
+	StarhermitReadJson(Json[TEXT("crewId")], Out.CrewId);
+	StarhermitReadJson(Json[TEXT("sessionId")], Out.SessionId);
+	StarhermitReadJson(Json[TEXT("reason")], Out.Reason);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitCrewCreateRequest& Out)
+{
+	StarhermitReadJson(Json[TEXT("nickname")], Out.Nickname);
+	StarhermitReadJson(Json[TEXT("prompt")], Out.Prompt);
+	StarhermitReadJson(Json[TEXT("voice")], Out.Voice);
+	StarhermitReadJson(Json[TEXT("runner")], Out.Runner);
+}
+
+void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitCrewCreateRequest& Value)
+{
+	Writer.BeginObject();
+	Writer.Key(TEXT("nickname"));
+	StarhermitWriteJson(Writer, Value.Nickname);
+	if (Value.Prompt.IsSet())
+	{
+		Writer.Key(TEXT("prompt"));
+		StarhermitWriteJson(Writer, Value.Prompt.GetValue());
+	}
+	if (Value.Voice.IsSet())
+	{
+		Writer.Key(TEXT("voice"));
+		StarhermitWriteJson(Writer, Value.Voice.GetValue());
+	}
+	if (Value.Runner.IsSet())
+	{
+		Writer.Key(TEXT("runner"));
+		StarhermitWriteJson(Writer, Value.Runner.GetValue());
+	}
+	Writer.EndObject();
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitCrewMember& Out)
+{
+	StarhermitReadJson(Json[TEXT("id")], Out.Id);
+	StarhermitReadJson(Json[TEXT("nickname")], Out.Nickname);
+	StarhermitReadJson(Json[TEXT("prompt")], Out.Prompt);
+	StarhermitReadJson(Json[TEXT("voice")], Out.Voice);
+	StarhermitReadJson(Json[TEXT("runner")], Out.Runner);
+	StarhermitReadJson(Json[TEXT("createdAt")], Out.CreatedAt);
+	StarhermitReadJson(Json[TEXT("updatedAt")], Out.UpdatedAt);
+	StarhermitReadJson(Json[TEXT("avatarUpdatedAt")], Out.AvatarUpdatedAt);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitCrewSession& Out)
+{
+	StarhermitReadJson(Json[TEXT("token")], Out.Token);
+	StarhermitReadJson(Json[TEXT("expiresIn")], Out.ExpiresIn);
+	StarhermitReadJson(Json[TEXT("crewId")], Out.CrewId);
+	StarhermitReadJson(Json[TEXT("userId")], Out.UserId);
+	StarhermitReadJson(Json[TEXT("displayName")], Out.DisplayName);
+	StarhermitReadJson(Json[TEXT("gameSlug")], Out.GameSlug);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitCrewSessionRequest& Out)
+{
+	StarhermitReadJson(Json[TEXT("gameSlug")], Out.GameSlug);
+}
+
+void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitCrewSessionRequest& Value)
+{
+	Writer.BeginObject();
+	Writer.Key(TEXT("gameSlug"));
+	StarhermitWriteJson(Writer, Value.GameSlug);
+	Writer.EndObject();
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitCrewUpdateRequest& Out)
+{
+	StarhermitReadJson(Json[TEXT("nickname")], Out.Nickname);
+	StarhermitReadJson(Json[TEXT("prompt")], Out.Prompt);
+	StarhermitReadJson(Json[TEXT("voice")], Out.Voice);
+	StarhermitReadJson(Json[TEXT("runner")], Out.Runner);
+}
+
+void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitCrewUpdateRequest& Value)
+{
+	Writer.BeginObject();
+	if (Value.Nickname.IsSet())
+	{
+		Writer.Key(TEXT("nickname"));
+		StarhermitWriteJson(Writer, Value.Nickname.GetValue());
+	}
+	if (Value.Prompt.IsSet())
+	{
+		Writer.Key(TEXT("prompt"));
+		StarhermitWriteJson(Writer, Value.Prompt.GetValue());
+	}
+	if (Value.Voice.IsSet())
+	{
+		Writer.Key(TEXT("voice"));
+		StarhermitWriteJson(Writer, Value.Voice.GetValue());
+	}
+	if (Value.Runner.IsSet())
+	{
+		Writer.Key(TEXT("runner"));
+		StarhermitWriteJson(Writer, Value.Runner.GetValue());
+	}
+	Writer.EndObject();
+}
+
 void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitEmailedKeyRevocationResult& Out)
 {
 	StarhermitReadJson(Json[TEXT("revoked")], Out.Revoked);
@@ -1544,6 +1876,13 @@ void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGameLeaderb
 	StarhermitReadJson(Json[TEXT("updatedAt")], Out.UpdatedAt);
 }
 
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGameLinkCheck& Out)
+{
+	StarhermitReadJson(Json[TEXT("id")], Out.Id);
+	StarhermitReadJson(Json[TEXT("url")], Out.Url);
+	StarhermitReadJson(Json[TEXT("status")], Out.Status);
+}
+
 void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGameLinkedAchievement& Out)
 {
 	StarhermitReadJson(Json[TEXT("key")], Out.Key);
@@ -1763,6 +2102,11 @@ void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitGameSet
 	Writer.EndObject();
 }
 
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGameSignInAvailability& Out)
+{
+	StarhermitReadJson(Json[TEXT("available")], Out.bAvailable);
+}
+
 void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGameSignInCompleteRequest& Out)
 {
 	StarhermitReadJson(Json[TEXT("returnUrl")], Out.ReturnUrl);
@@ -1837,6 +2181,140 @@ void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGameWriteBu
 	StarhermitReadJson(Json[TEXT("pendingSessions")], Out.PendingSessions);
 	StarhermitReadJson(Json[TEXT("pendingBytes")], Out.PendingBytes);
 	StarhermitReadJson(Json[TEXT("maxPendingBytes")], Out.MaxPendingBytes);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGuild& Out)
+{
+	StarhermitReadJson(Json[TEXT("id")], Out.Id);
+	StarhermitReadJson(Json[TEXT("name")], Out.Name);
+	StarhermitReadJson(Json[TEXT("tag")], Out.Tag);
+	StarhermitReadJson(Json[TEXT("createdAt")], Out.CreatedAt);
+	StarhermitReadJson(Json[TEXT("logoUpdatedAt")], Out.LogoUpdatedAt);
+	StarhermitReadJson(Json[TEXT("memberCount")], Out.MemberCount);
+	StarhermitReadJson(Json[TEXT("myRole")], Out.MyRole);
+	StarhermitReadJson(Json[TEXT("members")], Out.Members);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGuildCreateRequest& Out)
+{
+	StarhermitReadJson(Json[TEXT("name")], Out.Name);
+	StarhermitReadJson(Json[TEXT("tag")], Out.Tag);
+}
+
+void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitGuildCreateRequest& Value)
+{
+	Writer.BeginObject();
+	Writer.Key(TEXT("name"));
+	StarhermitWriteJson(Writer, Value.Name);
+	if (Value.Tag.IsSet())
+	{
+		Writer.Key(TEXT("tag"));
+		StarhermitWriteJson(Writer, Value.Tag.GetValue());
+	}
+	Writer.EndObject();
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGuildInvite& Out)
+{
+	StarhermitReadJson(Json[TEXT("id")], Out.Id);
+	StarhermitReadJson(Json[TEXT("guild")], Out.Guild);
+	StarhermitReadJson(Json[TEXT("from")], Out.From);
+	StarhermitReadJson(Json[TEXT("createdAt")], Out.CreatedAt);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGuildInviteSender& Out)
+{
+	StarhermitReadJson(Json[TEXT("userId")], Out.UserId);
+	StarhermitReadJson(Json[TEXT("displayName")], Out.DisplayName);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGuildJoin& Out)
+{
+	StarhermitReadJson(Json[TEXT("gameSlug")], Out.GameSlug);
+	StarhermitReadJson(Json[TEXT("roomId")], Out.RoomId);
+	StarhermitReadJson(Json[TEXT("ticket")], Out.Ticket);
+	StarhermitReadJson(Json[TEXT("expiresIn")], Out.ExpiresIn);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGuildMember& Out)
+{
+	StarhermitReadJson(Json[TEXT("userId")], Out.UserId);
+	StarhermitReadJson(Json[TEXT("displayName")], Out.DisplayName);
+	StarhermitReadJson(Json[TEXT("role")], Out.Role);
+	StarhermitReadJson(Json[TEXT("joinedAt")], Out.JoinedAt);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGuildMembershipEvent& Out)
+{
+	StarhermitReadJson(Json[TEXT("guildId")], Out.GuildId);
+	StarhermitReadJson(Json[TEXT("userId")], Out.UserId);
+	StarhermitReadJson(Json[TEXT("reason")], Out.Reason);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGuildPresence& Out)
+{
+	StarhermitReadJson(Json[TEXT("userId")], Out.UserId);
+	StarhermitReadJson(Json[TEXT("displayName")], Out.DisplayName);
+	StarhermitReadJson(Json[TEXT("gameSlug")], Out.GameSlug);
+	StarhermitReadJson(Json[TEXT("roomId")], Out.RoomId);
+	StarhermitReadJson(Json[TEXT("joinable")], Out.bJoinable);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGuildRoleRequest& Out)
+{
+	StarhermitReadJson(Json[TEXT("role")], Out.Role);
+}
+
+void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitGuildRoleRequest& Value)
+{
+	Writer.BeginObject();
+	Writer.Key(TEXT("role"));
+	StarhermitWriteJson(Writer, Value.Role);
+	Writer.EndObject();
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGuildSummary& Out)
+{
+	StarhermitReadJson(Json[TEXT("id")], Out.Id);
+	StarhermitReadJson(Json[TEXT("name")], Out.Name);
+	StarhermitReadJson(Json[TEXT("tag")], Out.Tag);
+	StarhermitReadJson(Json[TEXT("logoUpdatedAt")], Out.LogoUpdatedAt);
+	StarhermitReadJson(Json[TEXT("memberCount")], Out.MemberCount);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGuildUpdateRequest& Out)
+{
+	StarhermitReadJson(Json[TEXT("name")], Out.Name);
+	StarhermitReadJson(Json[TEXT("tag")], Out.Tag);
+}
+
+void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitGuildUpdateRequest& Value)
+{
+	Writer.BeginObject();
+	if (Value.Name.IsSet())
+	{
+		Writer.Key(TEXT("name"));
+		StarhermitWriteJson(Writer, Value.Name.GetValue());
+	}
+	if (Value.Tag.IsSet())
+	{
+		Writer.Key(TEXT("tag"));
+		StarhermitWriteJson(Writer, Value.Tag.GetValue());
+	}
+	Writer.EndObject();
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGuildUserRequest& Out)
+{
+	StarhermitReadJson(Json[TEXT("userId")], Out.UserId);
+}
+
+void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitGuildUserRequest& Value)
+{
+	Writer.BeginObject();
+	Writer.Key(TEXT("userId"));
+	StarhermitWriteJson(Writer, Value.UserId);
+	Writer.EndObject();
 }
 
 void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitIdentityLinkConfirmation& Out)
@@ -2014,6 +2492,7 @@ void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitLeaderboard
 	StarhermitReadJson(Json[TEXT("id")], Out.Id);
 	StarhermitReadJson(Json[TEXT("userId")], Out.UserId);
 	StarhermitReadJson(Json[TEXT("username")], Out.Username);
+	StarhermitReadJson(Json[TEXT("displayName")], Out.DisplayName);
 	StarhermitReadJson(Json[TEXT("score")], Out.Score);
 	StarhermitReadJson(Json[TEXT("rank")], Out.Rank);
 	StarhermitReadJson(Json[TEXT("region")], Out.Region);
@@ -2438,6 +2917,472 @@ void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitOAuthProvid
 	StarhermitReadJson(Json[TEXT("linksExistingAccountsByEmail")], Out.bLinksExistingAccountsByEmail);
 }
 
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPerformanceCandidate& Out)
+{
+	StarhermitReadJson(Json[TEXT("profileId")], Out.ProfileId);
+	StarhermitReadJson(Json[TEXT("settings")], Out.Settings);
+	StarhermitReadJson(Json[TEXT("frameP95Ms")], Out.FrameP95Ms);
+	StarhermitReadJson(Json[TEXT("heldCapFps")], Out.HeldCapFps);
+	StarhermitReadJson(Json[TEXT("samples")], Out.Samples);
+	StarhermitReadJson(Json[TEXT("source")], Out.Source);
+	StarhermitReadJson(Json[TEXT("displayClass")], Out.DisplayClass);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPerformanceDisplay& Out)
+{
+	StarhermitReadJson(Json[TEXT("width")], Out.Width);
+	StarhermitReadJson(Json[TEXT("height")], Out.Height);
+}
+
+void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitPerformanceDisplay& Value)
+{
+	Writer.BeginObject();
+	if (Value.Width.IsSet())
+	{
+		Writer.Key(TEXT("width"));
+		StarhermitWriteJson(Writer, Value.Width.GetValue());
+	}
+	if (Value.Height.IsSet())
+	{
+		Writer.Key(TEXT("height"));
+		StarhermitWriteJson(Writer, Value.Height.GetValue());
+	}
+	Writer.EndObject();
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPerformanceGraphics& Out)
+{
+	StarhermitReadJson(Json[TEXT("schema")], Out.Schema);
+	StarhermitReadJson(Json[TEXT("level")], Out.Level);
+	StarhermitReadJson(Json[TEXT("trim")], Out.Trim);
+	StarhermitReadJson(Json[TEXT("vector")], Out.Vector);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPerformanceNormalizedSystem& Out)
+{
+	StarhermitReadJson(Json[TEXT("runtime")], Out.Runtime);
+	StarhermitReadJson(Json[TEXT("cpu")], Out.Cpu);
+	StarhermitReadJson(Json[TEXT("cpuCores")], Out.CpuCores);
+	StarhermitReadJson(Json[TEXT("gpu")], Out.Gpu);
+	StarhermitReadJson(Json[TEXT("memoryGb")], Out.MemoryGb);
+	StarhermitReadJson(Json[TEXT("browser")], Out.Browser);
+	StarhermitReadJson(Json[TEXT("displayClass")], Out.DisplayClass);
+	StarhermitReadJson(Json[TEXT("refreshHz")], Out.RefreshHz);
+	StarhermitReadJson(Json[TEXT("graphicsApi")], Out.GraphicsApi);
+	StarhermitReadJson(Json[TEXT("deviceKind")], Out.DeviceKind);
+	StarhermitReadJson(Json[TEXT("gpuTflops")], Out.GpuTflops);
+	StarhermitReadJson(Json[TEXT("gpuMemoryGb")], Out.GpuMemoryGb);
+	StarhermitReadJson(Json[TEXT("unifiedMemory")], Out.bUnifiedMemory);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPerformanceProfile& Out)
+{
+	StarhermitReadJson(Json[TEXT("profileId")], Out.ProfileId);
+	StarhermitReadJson(Json[TEXT("environmentId")], Out.EnvironmentId);
+	StarhermitReadJson(Json[TEXT("system")], Out.System);
+	StarhermitReadJson(Json[TEXT("graphics")], Out.Graphics);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPerformanceProfileRequest& Out)
+{
+	StarhermitReadJson(Json[TEXT("runtime")], Out.Runtime);
+	StarhermitReadJson(Json[TEXT("engineVersion")], Out.EngineVersion);
+	StarhermitReadJson(Json[TEXT("system")], Out.System);
+	StarhermitReadJson(Json[TEXT("settings")], Out.Settings);
+	StarhermitReadJson(Json[TEXT("graphics")], Out.Graphics);
+}
+
+void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitPerformanceProfileRequest& Value)
+{
+	Writer.BeginObject();
+	Writer.Key(TEXT("runtime"));
+	StarhermitWriteJson(Writer, Value.Runtime);
+	if (Value.EngineVersion.IsSet())
+	{
+		Writer.Key(TEXT("engineVersion"));
+		StarhermitWriteJson(Writer, Value.EngineVersion.GetValue());
+	}
+	Writer.Key(TEXT("system"));
+	StarhermitWriteJson(Writer, Value.System);
+	Writer.Key(TEXT("settings"));
+	StarhermitWriteJson(Writer, Value.Settings);
+	if (Value.Graphics.IsSet())
+	{
+		Writer.Key(TEXT("graphics"));
+		StarhermitWriteJson(Writer, Value.Graphics.GetValue());
+	}
+	Writer.EndObject();
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPerformanceRecommendation& Out)
+{
+	StarhermitReadJson(Json[TEXT("environmentId")], Out.EnvironmentId);
+	StarhermitReadJson(Json[TEXT("targetFps")], Out.TargetFps);
+	StarhermitReadJson(Json[TEXT("recommended")], Out.Recommended);
+	StarhermitReadJson(Json[TEXT("candidates")], Out.Candidates);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPerformanceRecommendationRequest& Out)
+{
+	StarhermitReadJson(Json[TEXT("runtime")], Out.Runtime);
+	StarhermitReadJson(Json[TEXT("system")], Out.System);
+	StarhermitReadJson(Json[TEXT("targetFps")], Out.TargetFps);
+}
+
+void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitPerformanceRecommendationRequest& Value)
+{
+	Writer.BeginObject();
+	Writer.Key(TEXT("runtime"));
+	StarhermitWriteJson(Writer, Value.Runtime);
+	Writer.Key(TEXT("system"));
+	StarhermitWriteJson(Writer, Value.System);
+	Writer.Key(TEXT("targetFps"));
+	StarhermitWriteJson(Writer, Value.TargetFps);
+	Writer.EndObject();
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPerformanceSample& Out)
+{
+	StarhermitReadJson(Json[TEXT("profileId")], Out.ProfileId);
+	StarhermitReadJson(Json[TEXT("mode")], Out.Mode);
+	StarhermitReadJson(Json[TEXT("maxFps")], Out.MaxFps);
+	StarhermitReadJson(Json[TEXT("windowSeconds")], Out.WindowSeconds);
+	StarhermitReadJson(Json[TEXT("frameMs")], Out.FrameMs);
+	StarhermitReadJson(Json[TEXT("scriptMs")], Out.ScriptMs);
+	StarhermitReadJson(Json[TEXT("renderMs")], Out.RenderMs);
+	StarhermitReadJson(Json[TEXT("cpuLoad")], Out.CpuLoad);
+	StarhermitReadJson(Json[TEXT("gpuLoad")], Out.GpuLoad);
+	StarhermitReadJson(Json[TEXT("vsync")], Out.bVsync);
+	StarhermitReadJson(Json[TEXT("passMs")], Out.PassMs);
+}
+
+void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitPerformanceSample& Value)
+{
+	Writer.BeginObject();
+	Writer.Key(TEXT("profileId"));
+	StarhermitWriteJson(Writer, Value.ProfileId);
+	if (Value.Mode.IsSet())
+	{
+		Writer.Key(TEXT("mode"));
+		StarhermitWriteJson(Writer, Value.Mode.GetValue());
+	}
+	if (Value.MaxFps.IsSet())
+	{
+		Writer.Key(TEXT("maxFps"));
+		StarhermitWriteJson(Writer, Value.MaxFps.GetValue());
+	}
+	if (Value.WindowSeconds.IsSet())
+	{
+		Writer.Key(TEXT("windowSeconds"));
+		StarhermitWriteJson(Writer, Value.WindowSeconds.GetValue());
+	}
+	Writer.Key(TEXT("frameMs"));
+	StarhermitWriteJson(Writer, Value.FrameMs);
+	if (Value.ScriptMs.IsSet())
+	{
+		Writer.Key(TEXT("scriptMs"));
+		StarhermitWriteJson(Writer, Value.ScriptMs.GetValue());
+	}
+	if (Value.RenderMs.IsSet())
+	{
+		Writer.Key(TEXT("renderMs"));
+		StarhermitWriteJson(Writer, Value.RenderMs.GetValue());
+	}
+	if (Value.CpuLoad.IsSet())
+	{
+		Writer.Key(TEXT("cpuLoad"));
+		StarhermitWriteJson(Writer, Value.CpuLoad.GetValue());
+	}
+	if (Value.GpuLoad.IsSet())
+	{
+		Writer.Key(TEXT("gpuLoad"));
+		StarhermitWriteJson(Writer, Value.GpuLoad.GetValue());
+	}
+	if (Value.bVsync.IsSet())
+	{
+		Writer.Key(TEXT("vsync"));
+		StarhermitWriteJson(Writer, Value.bVsync.GetValue());
+	}
+	if (Value.PassMs.IsSet())
+	{
+		Writer.Key(TEXT("passMs"));
+		StarhermitWriteJson(Writer, Value.PassMs.GetValue());
+	}
+	Writer.EndObject();
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPerformanceSystem& Out)
+{
+	StarhermitReadJson(Json[TEXT("cpu")], Out.Cpu);
+	StarhermitReadJson(Json[TEXT("cpuCores")], Out.CpuCores);
+	StarhermitReadJson(Json[TEXT("gpu")], Out.Gpu);
+	StarhermitReadJson(Json[TEXT("memoryGb")], Out.MemoryGb);
+	StarhermitReadJson(Json[TEXT("browser")], Out.Browser);
+	StarhermitReadJson(Json[TEXT("display")], Out.Display);
+	StarhermitReadJson(Json[TEXT("refreshHz")], Out.RefreshHz);
+	StarhermitReadJson(Json[TEXT("graphicsApi")], Out.GraphicsApi);
+	StarhermitReadJson(Json[TEXT("deviceKind")], Out.DeviceKind);
+	StarhermitReadJson(Json[TEXT("gpuTflops")], Out.GpuTflops);
+	StarhermitReadJson(Json[TEXT("gpuMemoryGb")], Out.GpuMemoryGb);
+	StarhermitReadJson(Json[TEXT("unifiedMemory")], Out.bUnifiedMemory);
+}
+
+void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitPerformanceSystem& Value)
+{
+	Writer.BeginObject();
+	if (Value.Cpu.IsSet())
+	{
+		Writer.Key(TEXT("cpu"));
+		StarhermitWriteJson(Writer, Value.Cpu.GetValue());
+	}
+	if (Value.CpuCores.IsSet())
+	{
+		Writer.Key(TEXT("cpuCores"));
+		StarhermitWriteJson(Writer, Value.CpuCores.GetValue());
+	}
+	if (Value.Gpu.IsSet())
+	{
+		Writer.Key(TEXT("gpu"));
+		StarhermitWriteJson(Writer, Value.Gpu.GetValue());
+	}
+	if (Value.MemoryGb.IsSet())
+	{
+		Writer.Key(TEXT("memoryGb"));
+		StarhermitWriteJson(Writer, Value.MemoryGb.GetValue());
+	}
+	if (Value.Browser.IsSet())
+	{
+		Writer.Key(TEXT("browser"));
+		StarhermitWriteJson(Writer, Value.Browser.GetValue());
+	}
+	if (Value.Display.IsSet())
+	{
+		Writer.Key(TEXT("display"));
+		StarhermitWriteJson(Writer, Value.Display.GetValue());
+	}
+	if (Value.RefreshHz.IsSet())
+	{
+		Writer.Key(TEXT("refreshHz"));
+		StarhermitWriteJson(Writer, Value.RefreshHz.GetValue());
+	}
+	if (Value.GraphicsApi.IsSet())
+	{
+		Writer.Key(TEXT("graphicsApi"));
+		StarhermitWriteJson(Writer, Value.GraphicsApi.GetValue());
+	}
+	if (Value.DeviceKind.IsSet())
+	{
+		Writer.Key(TEXT("deviceKind"));
+		StarhermitWriteJson(Writer, Value.DeviceKind.GetValue());
+	}
+	if (Value.GpuTflops.IsSet())
+	{
+		Writer.Key(TEXT("gpuTflops"));
+		StarhermitWriteJson(Writer, Value.GpuTflops.GetValue());
+	}
+	if (Value.GpuMemoryGb.IsSet())
+	{
+		Writer.Key(TEXT("gpuMemoryGb"));
+		StarhermitWriteJson(Writer, Value.GpuMemoryGb.GetValue());
+	}
+	if (Value.bUnifiedMemory.IsSet())
+	{
+		Writer.Key(TEXT("unifiedMemory"));
+		StarhermitWriteJson(Writer, Value.bUnifiedMemory.GetValue());
+	}
+	Writer.EndObject();
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPerformanceTiming& Out)
+{
+	StarhermitReadJson(Json[TEXT("avg")], Out.Avg);
+	StarhermitReadJson(Json[TEXT("p95")], Out.P95);
+	StarhermitReadJson(Json[TEXT("p99")], Out.P99);
+}
+
+void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitPerformanceTiming& Value)
+{
+	Writer.BeginObject();
+	if (Value.Avg.IsSet())
+	{
+		Writer.Key(TEXT("avg"));
+		StarhermitWriteJson(Writer, Value.Avg.GetValue());
+	}
+	if (Value.P95.IsSet())
+	{
+		Writer.Key(TEXT("p95"));
+		StarhermitWriteJson(Writer, Value.P95.GetValue());
+	}
+	if (Value.P99.IsSet())
+	{
+		Writer.Key(TEXT("p99"));
+		StarhermitWriteJson(Writer, Value.P99.GetValue());
+	}
+	Writer.EndObject();
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPluckAccessGrant& Out)
+{
+	StarhermitReadJson(Json[TEXT("gameId")], Out.GameId);
+	StarhermitReadJson(Json[TEXT("pricePaid")], Out.PricePaid);
+	StarhermitReadJson(Json[TEXT("grantedAt")], Out.GrantedAt);
+	StarhermitReadJson(Json[TEXT("transactionId")], Out.TransactionId);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPluckAccessPriceRequest& Out)
+{
+	StarhermitReadJson(Json[TEXT("price")], Out.Price);
+}
+
+void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitPluckAccessPriceRequest& Value)
+{
+	Writer.BeginObject();
+	if (Value.Price.IsSet())
+	{
+		Writer.Key(TEXT("price"));
+		StarhermitWriteJson(Writer, Value.Price.GetValue());
+	}
+	Writer.EndObject();
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPluckBalance& Out)
+{
+	StarhermitReadJson(Json[TEXT("balance")], Out.Balance);
+	StarhermitReadJson(Json[TEXT("currency")], Out.Currency);
+	StarhermitReadJson(Json[TEXT("symbol")], Out.Symbol);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPluckBuyAccessRequest& Out)
+{
+	StarhermitReadJson(Json[TEXT("expectedPrice")], Out.ExpectedPrice);
+}
+
+void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitPluckBuyAccessRequest& Value)
+{
+	Writer.BeginObject();
+	Writer.Key(TEXT("expectedPrice"));
+	StarhermitWriteJson(Writer, Value.ExpectedPrice);
+	Writer.EndObject();
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPluckGameAccess& Out)
+{
+	StarhermitReadJson(Json[TEXT("gameId")], Out.GameId);
+	StarhermitReadJson(Json[TEXT("price")], Out.Price);
+	StarhermitReadJson(Json[TEXT("hasAccess")], Out.bHasAccess);
+	StarhermitReadJson(Json[TEXT("isOwner")], Out.bIsOwner);
+	StarhermitReadJson(Json[TEXT("symbol")], Out.Symbol);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPluckHistoryEntry& Out)
+{
+	StarhermitReadJson(Json[TEXT("transactionId")], Out.TransactionId);
+	StarhermitReadJson(Json[TEXT("source")], Out.Source);
+	StarhermitReadJson(Json[TEXT("amount")], Out.Amount);
+	StarhermitReadJson(Json[TEXT("balanceAfter")], Out.BalanceAfter);
+	StarhermitReadJson(Json[TEXT("fee")], Out.Fee);
+	StarhermitReadJson(Json[TEXT("gameId")], Out.GameId);
+	StarhermitReadJson(Json[TEXT("gameName")], Out.GameName);
+	StarhermitReadJson(Json[TEXT("itemKey")], Out.ItemKey);
+	StarhermitReadJson(Json[TEXT("orderId")], Out.OrderId);
+	StarhermitReadJson(Json[TEXT("counterpartyUserId")], Out.CounterpartyUserId);
+	StarhermitReadJson(Json[TEXT("memo")], Out.Memo);
+	StarhermitReadJson(Json[TEXT("createdAt")], Out.CreatedAt);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPluckHistoryPage& Out)
+{
+	StarhermitReadJson(Json[TEXT("entries")], Out.Entries);
+	StarhermitReadJson(Json[TEXT("nextBefore")], Out.NextBefore);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPluckItem& Out)
+{
+	StarhermitReadJson(Json[TEXT("key")], Out.Key);
+	StarhermitReadJson(Json[TEXT("name")], Out.Name);
+	StarhermitReadJson(Json[TEXT("price")], Out.Price);
+	StarhermitReadJson(Json[TEXT("active")], Out.bActive);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPluckItemRequest& Out)
+{
+	StarhermitReadJson(Json[TEXT("name")], Out.Name);
+	StarhermitReadJson(Json[TEXT("price")], Out.Price);
+	StarhermitReadJson(Json[TEXT("active")], Out.bActive);
+}
+
+void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitPluckItemRequest& Value)
+{
+	Writer.BeginObject();
+	Writer.Key(TEXT("name"));
+	StarhermitWriteJson(Writer, Value.Name);
+	Writer.Key(TEXT("price"));
+	StarhermitWriteJson(Writer, Value.Price);
+	if (Value.bActive.IsSet())
+	{
+		Writer.Key(TEXT("active"));
+		StarhermitWriteJson(Writer, Value.bActive.GetValue());
+	}
+	Writer.EndObject();
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPluckOrder& Out)
+{
+	StarhermitReadJson(Json[TEXT("id")], Out.Id);
+	StarhermitReadJson(Json[TEXT("gameId")], Out.GameId);
+	StarhermitReadJson(Json[TEXT("gameName")], Out.GameName);
+	StarhermitReadJson(Json[TEXT("userId")], Out.UserId);
+	StarhermitReadJson(Json[TEXT("itemKey")], Out.ItemKey);
+	StarhermitReadJson(Json[TEXT("itemName")], Out.ItemName);
+	StarhermitReadJson(Json[TEXT("price")], Out.Price);
+	StarhermitReadJson(Json[TEXT("status")], Out.Status);
+	StarhermitReadJson(Json[TEXT("createdAt")], Out.CreatedAt);
+	StarhermitReadJson(Json[TEXT("expiresAt")], Out.ExpiresAt);
+	StarhermitReadJson(Json[TEXT("completedAt")], Out.CompletedAt);
+	StarhermitReadJson(Json[TEXT("transactionId")], Out.TransactionId);
+	StarhermitReadJson(Json[TEXT("gameSlug")], Out.GameSlug);
+	StarhermitReadJson(Json[TEXT("note")], Out.Note);
+	StarhermitReadJson(Json[TEXT("deliveredAt")], Out.DeliveredAt);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPluckOrderCreate& Out)
+{
+	StarhermitReadJson(Json[TEXT("itemKey")], Out.ItemKey);
+	StarhermitReadJson(Json[TEXT("note")], Out.Note);
+}
+
+void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitPluckOrderCreate& Value)
+{
+	Writer.BeginObject();
+	Writer.Key(TEXT("itemKey"));
+	StarhermitWriteJson(Writer, Value.ItemKey);
+	if (Value.Note.IsSet())
+	{
+		Writer.Key(TEXT("note"));
+		StarhermitWriteJson(Writer, Value.Note.GetValue());
+	}
+	Writer.EndObject();
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPreviewBrowserGameRequest& Out)
+{
+	StarhermitReadJson(Json[TEXT("url")], Out.Url);
+	StarhermitReadJson(Json[TEXT("launchPath")], Out.LaunchPath);
+}
+
+void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitPreviewBrowserGameRequest& Value)
+{
+	Writer.BeginObject();
+	Writer.Key(TEXT("url"));
+	StarhermitWriteJson(Writer, Value.Url);
+	if (Value.LaunchPath.IsSet())
+	{
+		Writer.Key(TEXT("launchPath"));
+		StarhermitWriteJson(Writer, Value.LaunchPath.GetValue());
+	}
+	Writer.EndObject();
+}
+
 void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPublicKeyChallenge& Out)
 {
 	StarhermitReadJson(Json[TEXT("challengeId")], Out.ChallengeId);
@@ -2509,6 +3454,7 @@ void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPublicKeyRe
 	StarhermitReadJson(Json[TEXT("keyType")], Out.KeyType);
 	StarhermitReadJson(Json[TEXT("keyData")], Out.KeyData);
 	StarhermitReadJson(Json[TEXT("userId")], Out.UserId);
+	StarhermitReadJson(Json[TEXT("clientLabel")], Out.ClientLabel);
 }
 
 void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitPublicKeyRegistrationRequest& Value)
@@ -2525,7 +3471,17 @@ void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitPublicK
 		Writer.Key(TEXT("userId"));
 		StarhermitWriteJson(Writer, Value.UserId.GetValue());
 	}
+	if (Value.ClientLabel.IsSet())
+	{
+		Writer.Key(TEXT("clientLabel"));
+		StarhermitWriteJson(Writer, Value.ClientLabel.GetValue());
+	}
 	Writer.EndObject();
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPublicKeyRegistrationStatus& Out)
+{
+	StarhermitReadJson(Json[TEXT("status")], Out.Status);
 }
 
 void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPublicKeyRegistrationVerified& Out)
@@ -2720,6 +3676,127 @@ void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPublisherUp
 	StarhermitReadJson(Json[TEXT("fieldKey")], Out.FieldKey);
 }
 
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitQrSignInAccount& Out)
+{
+	StarhermitReadJson(Json[TEXT("username")], Out.Username);
+	StarhermitReadJson(Json[TEXT("displayName")], Out.DisplayName);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitQrSignInApproval& Out)
+{
+	StarhermitReadJson(Json[TEXT("requestId")], Out.RequestId);
+	StarhermitReadJson(Json[TEXT("matchNumber")], Out.MatchNumber);
+}
+
+void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitQrSignInApproval& Value)
+{
+	Writer.BeginObject();
+	Writer.Key(TEXT("requestId"));
+	StarhermitWriteJson(Writer, Value.RequestId);
+	Writer.Key(TEXT("matchNumber"));
+	StarhermitWriteJson(Writer, Value.MatchNumber);
+	Writer.EndObject();
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitQrSignInDenial& Out)
+{
+	StarhermitReadJson(Json[TEXT("state")], Out.State);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitQrSignInRequestReference& Out)
+{
+	StarhermitReadJson(Json[TEXT("requestId")], Out.RequestId);
+}
+
+void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitQrSignInRequestReference& Value)
+{
+	Writer.BeginObject();
+	Writer.Key(TEXT("requestId"));
+	StarhermitWriteJson(Writer, Value.RequestId);
+	Writer.EndObject();
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitQrSignInScan& Out)
+{
+	StarhermitReadJson(Json[TEXT("state")], Out.State);
+	StarhermitReadJson(Json[TEXT("platform")], Out.Platform);
+	StarhermitReadJson(Json[TEXT("deviceName")], Out.DeviceName);
+	StarhermitReadJson(Json[TEXT("clientVersion")], Out.ClientVersion);
+	StarhermitReadJson(Json[TEXT("requestedAt")], Out.RequestedAt);
+	StarhermitReadJson(Json[TEXT("expiresAt")], Out.ExpiresAt);
+	StarhermitReadJson(Json[TEXT("ip")], Out.Ip);
+	StarhermitReadJson(Json[TEXT("location")], Out.Location);
+	StarhermitReadJson(Json[TEXT("userAgent")], Out.UserAgent);
+	StarhermitReadJson(Json[TEXT("sameNetwork")], Out.bSameNetwork);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitQrSignInStart& Out)
+{
+	StarhermitReadJson(Json[TEXT("requestId")], Out.RequestId);
+	StarhermitReadJson(Json[TEXT("pollSecret")], Out.PollSecret);
+	StarhermitReadJson(Json[TEXT("matchNumber")], Out.MatchNumber);
+	StarhermitReadJson(Json[TEXT("expiresAt")], Out.ExpiresAt);
+	StarhermitReadJson(Json[TEXT("pollIntervalSeconds")], Out.PollIntervalSeconds);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitQrSignInStartRequest& Out)
+{
+	StarhermitReadJson(Json[TEXT("keyType")], Out.KeyType);
+	StarhermitReadJson(Json[TEXT("publicKey")], Out.PublicKey);
+	StarhermitReadJson(Json[TEXT("deviceName")], Out.DeviceName);
+	StarhermitReadJson(Json[TEXT("platform")], Out.Platform);
+	StarhermitReadJson(Json[TEXT("clientVersion")], Out.ClientVersion);
+}
+
+void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitQrSignInStartRequest& Value)
+{
+	Writer.BeginObject();
+	if (Value.KeyType.IsSet())
+	{
+		Writer.Key(TEXT("keyType"));
+		StarhermitWriteJson(Writer, Value.KeyType.GetValue());
+	}
+	Writer.Key(TEXT("publicKey"));
+	StarhermitWriteJson(Writer, Value.PublicKey);
+	if (Value.DeviceName.IsSet())
+	{
+		Writer.Key(TEXT("deviceName"));
+		StarhermitWriteJson(Writer, Value.DeviceName.GetValue());
+	}
+	Writer.Key(TEXT("platform"));
+	StarhermitWriteJson(Writer, Value.Platform);
+	if (Value.ClientVersion.IsSet())
+	{
+		Writer.Key(TEXT("clientVersion"));
+		StarhermitWriteJson(Writer, Value.ClientVersion.GetValue());
+	}
+	Writer.EndObject();
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitQrSignInStatus& Out)
+{
+	StarhermitReadJson(Json[TEXT("state")], Out.State);
+	StarhermitReadJson(Json[TEXT("reason")], Out.Reason);
+	StarhermitReadJson(Json[TEXT("expiresAt")], Out.ExpiresAt);
+	StarhermitReadJson(Json[TEXT("account")], Out.Account);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitQrSignInStatusRequest& Out)
+{
+	StarhermitReadJson(Json[TEXT("requestId")], Out.RequestId);
+	StarhermitReadJson(Json[TEXT("pollSecret")], Out.PollSecret);
+}
+
+void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitQrSignInStatusRequest& Value)
+{
+	Writer.BeginObject();
+	Writer.Key(TEXT("requestId"));
+	StarhermitWriteJson(Writer, Value.RequestId);
+	Writer.Key(TEXT("pollSecret"));
+	StarhermitWriteJson(Writer, Value.PollSecret);
+	Writer.EndObject();
+}
+
 void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitRatingQuery& Out)
 {
 	StarhermitReadJson(Json[TEXT("keys")], Out.Keys);
@@ -2774,6 +3851,33 @@ void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitRatingSumma
 	StarhermitReadJson(Json[TEXT("friendsCount")], Out.FriendsCount);
 }
 
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitRealtimeAlly& Out)
+{
+	StarhermitReadJson(Json[TEXT("participantId")], Out.ParticipantId);
+	StarhermitReadJson(Json[TEXT("userId")], Out.UserId);
+	StarhermitReadJson(Json[TEXT("alliedWithUserId")], Out.AlliedWithUserId);
+	StarhermitReadJson(Json[TEXT("guildId")], Out.GuildId);
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitRealtimeAllyJoinRequest& Out)
+{
+	StarhermitReadJson(Json[TEXT("ticket")], Out.Ticket);
+}
+
+void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitRealtimeAllyJoinRequest& Value)
+{
+	Writer.BeginObject();
+	Writer.Key(TEXT("ticket"));
+	StarhermitWriteJson(Writer, Value.Ticket);
+	Writer.EndObject();
+}
+
+void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitRealtimeAllyJoinResult& Out)
+{
+	StarhermitReadJson(Json[TEXT("room")], Out.Room);
+	StarhermitReadJson(Json[TEXT("ally")], Out.Ally);
+}
+
 void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitRealtimeConnectionTicket& Out)
 {
 	StarhermitReadJson(Json[TEXT("ticket")], Out.Ticket);
@@ -2805,6 +3909,7 @@ void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitRealtimeCre
 	StarhermitReadJson(Json[TEXT("isVisible")], Out.bIsVisible);
 	StarhermitReadJson(Json[TEXT("backfillAiPlayers")], Out.BackfillAiPlayers);
 	StarhermitReadJson(Json[TEXT("joinInProgress")], Out.bJoinInProgress);
+	StarhermitReadJson(Json[TEXT("alliesMayJoin")], Out.bAlliesMayJoin);
 }
 
 void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitRealtimeCreateRoomRequest& Value)
@@ -2854,6 +3959,11 @@ void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitRealtim
 		Writer.Key(TEXT("joinInProgress"));
 		StarhermitWriteJson(Writer, Value.bJoinInProgress.GetValue());
 	}
+	if (Value.bAlliesMayJoin.IsSet())
+	{
+		Writer.Key(TEXT("alliesMayJoin"));
+		StarhermitWriteJson(Writer, Value.bAlliesMayJoin.GetValue());
+	}
 	Writer.EndObject();
 }
 
@@ -2898,12 +4008,15 @@ void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitRealtimePar
 	StarhermitReadJson(Json[TEXT("id")], Out.Id);
 	StarhermitReadJson(Json[TEXT("userId")], Out.UserId);
 	StarhermitReadJson(Json[TEXT("username")], Out.Username);
+	StarhermitReadJson(Json[TEXT("displayName")], Out.DisplayName);
 	StarhermitReadJson(Json[TEXT("isAi")], Out.bIsAi);
 	StarhermitReadJson(Json[TEXT("isHost")], Out.bIsHost);
 	StarhermitReadJson(Json[TEXT("team")], Out.Team);
 	StarhermitReadJson(Json[TEXT("slot")], Out.Slot);
 	StarhermitReadJson(Json[TEXT("joinedAt")], Out.JoinedAt);
 	StarhermitReadJson(Json[TEXT("leftAt")], Out.LeftAt);
+	StarhermitReadJson(Json[TEXT("isCrew")], Out.bIsCrew);
+	StarhermitReadJson(Json[TEXT("crewOwnerId")], Out.CrewOwnerId);
 }
 
 void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitRealtimeQuickJoinRequest& Out)
@@ -2980,6 +4093,7 @@ void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitRealtimeRoo
 	StarhermitReadJson(Json[TEXT("aiPlayers")], Out.AiPlayers);
 	StarhermitReadJson(Json[TEXT("backfillAiPlayers")], Out.BackfillAiPlayers);
 	StarhermitReadJson(Json[TEXT("joinInProgress")], Out.bJoinInProgress);
+	StarhermitReadJson(Json[TEXT("alliesMayJoin")], Out.bAlliesMayJoin);
 	StarhermitReadJson(Json[TEXT("metadata")], Out.Metadata);
 }
 
@@ -3060,6 +4174,7 @@ void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitRealtimeUpd
 	StarhermitReadJson(Json[TEXT("backfillAiPlayers")], Out.BackfillAiPlayers);
 	StarhermitReadJson(Json[TEXT("backfillAllEmptySeats")], Out.bBackfillAllEmptySeats);
 	StarhermitReadJson(Json[TEXT("joinInProgress")], Out.bJoinInProgress);
+	StarhermitReadJson(Json[TEXT("alliesMayJoin")], Out.bAlliesMayJoin);
 }
 
 void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitRealtimeUpdateRoomRequest& Value)
@@ -3099,6 +4214,11 @@ void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitRealtim
 	{
 		Writer.Key(TEXT("joinInProgress"));
 		StarhermitWriteJson(Writer, Value.bJoinInProgress.GetValue());
+	}
+	if (Value.bAlliesMayJoin.IsSet())
+	{
+		Writer.Key(TEXT("alliesMayJoin"));
+		StarhermitWriteJson(Writer, Value.bAlliesMayJoin.GetValue());
 	}
 	Writer.EndObject();
 }
@@ -3713,6 +4833,8 @@ void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitVoicePartic
 	StarhermitReadJson(Json[TEXT("isMuted")], Out.bIsMuted);
 	StarhermitReadJson(Json[TEXT("isConnected")], Out.bIsConnected);
 	StarhermitReadJson(Json[TEXT("joinedAt")], Out.JoinedAt);
+	StarhermitReadJson(Json[TEXT("isCrew")], Out.bIsCrew);
+	StarhermitReadJson(Json[TEXT("crewOwnerId")], Out.CrewOwnerId);
 }
 
 void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitVoiceParticipantEvent& Out)

@@ -310,9 +310,35 @@ struct STARHERMIT_API FStarhermitAccountPublicKey
 	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
 	FDateTime LastUsedAt;
 
+	/** The address it last signed in from. Empty when absent. (wire: `lastUsedIp`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString LastUsedIp;
+
+	/** The user agent it last signed in with. Empty when absent. (wire: `lastUsedUserAgent`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString LastUsedUserAgent;
+
+	/** Roughly where that was. Empty when absent. (wire: `lastUsedLocation`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString LastUsedLocation;
+
 	/** Free-form metadata text. Empty when absent. (wire: `metadata`) */
 	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
 	FString Metadata;
+
+	/**
+	 * qr for a key approved in a QR sign-in; empty for one attached directly. Empty when absent.
+	 * (wire: `origin`)
+	 */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Origin;
+
+	/**
+	 * The key whose session approved this one; revoking that key revokes this one. Empty when absent.
+	 * (wire: `approvedByKeyId`)
+	 */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString ApprovedByKeyId;
 };
 
 /**
@@ -950,6 +976,33 @@ struct STARHERMIT_API FStarhermitAnalyticsDistribution
 };
 
 /**
+ * One item's sales.
+ *
+ * Schema: schema/analytics.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitAnalyticsItemSales
+{
+	GENERATED_BODY()
+
+	/** The item. (wire: `itemKey`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString ItemKey;
+
+	/** Sales. (wire: `units`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 Units = 0;
+
+	/** What players paid. (wire: `gross`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 Gross = 0;
+
+	/** What the owner received. (wire: `net`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 Net = 0;
+};
+
+/**
  * The platform language of the players in a range.
  *
  * Schema: schema/analytics.py
@@ -1166,6 +1219,98 @@ struct STARHERMIT_API FStarhermitAnalyticsMatchmaking
 };
 
 /**
+ * One day's sales, in Plucks.
+ *
+ * Schema: schema/analytics.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitAnalyticsMoneyDay
+{
+	GENERATED_BODY()
+
+	/** The day, yyyy-MM-dd. (wire: `day`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Day;
+
+	/** Sales. (wire: `units`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 Units = 0;
+
+	/** What players paid. (wire: `gross`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 Gross = 0;
+
+	/** The platform's commission. (wire: `fee`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 Fee = 0;
+
+	/** What the owner received. (wire: `net`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 Net = 0;
+};
+
+/**
+ * In-game item purchases.
+ *
+ * Schema: schema/analytics.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitAnalyticsMonetization
+{
+	GENERATED_BODY()
+
+	/** First day, yyyy-MM-dd. (wire: `from`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString From;
+
+	/** Last day, yyyy-MM-dd. (wire: `to`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString To;
+
+	/** The currency. (wire: `currency`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Currency;
+
+	/** Purchases. (wire: `purchases`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 Purchases = 0;
+
+	/** Distinct players who paid. (wire: `payingPlayers`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 PayingPlayers = 0;
+
+	/** Distinct players in the range. (wire: `activePlayers`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 ActivePlayers = 0;
+
+	/** Share of active players who paid. (wire: `conversion`) */
+	TOptional<double> Conversion;
+
+	/** What players paid. (wire: `gross`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 Gross = 0;
+
+	/** The platform's commission. (wire: `fee`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 Fee = 0;
+
+	/** What the owner received. (wire: `net`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 Net = 0;
+
+	/** Revenue per paying player. (wire: `revenuePerPayingPlayer`) */
+	TOptional<double> RevenuePerPayingPlayer;
+
+	/** Per item. (wire: `items`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	TArray<FStarhermitAnalyticsItemSales> Items;
+
+	/** Per day. (wire: `days`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	TArray<FStarhermitAnalyticsMoneyDay> Days;
+};
+
+/**
  * Headline figures for a range.
  *
  * Schema: schema/analytics.py
@@ -1258,6 +1403,324 @@ struct STARHERMIT_API FStarhermitAnalyticsOverview
 	/** Server crashes in the range. (wire: `serverCrashes`) */
 	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
 	int32 ServerCrashes = 0;
+};
+
+/**
+ * Performance at one display class.
+ *
+ * Schema: schema/analytics.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitAnalyticsPerformanceDisplay
+{
+	GENERATED_BODY()
+
+	/** The display class, e.g. 1080p. (wire: `displayClass`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString DisplayClass;
+
+	/** Distinct hardware and display combinations. (wire: `environments`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 Environments = 0;
+
+	/** Samples. (wire: `samples`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 Samples = 0;
+
+	/** Samples since the last deploy. (wire: `samplesSinceUpdate`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 SamplesSinceUpdate = 0;
+
+	/** Mean frame time. (wire: `frameAvgMs`) */
+	TOptional<double> FrameAvgMs;
+
+	/** 95th percentile frame time. (wire: `frameP95Ms`) */
+	TOptional<double> FrameP95Ms;
+
+	/** Mean script time. (wire: `scriptAvgMs`) */
+	TOptional<double> ScriptAvgMs;
+
+	/** 95th percentile script time. (wire: `scriptP95Ms`) */
+	TOptional<double> ScriptP95Ms;
+
+	/** 95th percentile render time. (wire: `renderP95Ms`) */
+	TOptional<double> RenderP95Ms;
+
+	/** CPU load, 0 to 1. (wire: `cpuLoad`) */
+	TOptional<double> CpuLoad;
+
+	/** GPU load, 0 to 1. (wire: `gpuLoad`) */
+	TOptional<double> GpuLoad;
+
+	/** Share of samples that ran at their frame cap. (wire: `cappedShare`) */
+	TOptional<double> CappedShare;
+};
+
+/**
+ * Performance on one GPU.
+ *
+ * Schema: schema/analytics.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitAnalyticsPerformanceGpu
+{
+	GENERATED_BODY()
+
+	/** The GPU. (wire: `gpu`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Gpu;
+
+	/** The runtime. (wire: `runtime`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Runtime;
+
+	/** Distinct hardware and display combinations. (wire: `environments`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 Environments = 0;
+
+	/** Samples. (wire: `samples`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 Samples = 0;
+
+	/** Samples since the last deploy. (wire: `samplesSinceUpdate`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 SamplesSinceUpdate = 0;
+
+	/** Mean frame time. (wire: `frameAvgMs`) */
+	TOptional<double> FrameAvgMs;
+
+	/** 95th percentile frame time. (wire: `frameP95Ms`) */
+	TOptional<double> FrameP95Ms;
+
+	/** Mean script time. (wire: `scriptAvgMs`) */
+	TOptional<double> ScriptAvgMs;
+
+	/** 95th percentile script time. (wire: `scriptP95Ms`) */
+	TOptional<double> ScriptP95Ms;
+
+	/** 95th percentile render time. (wire: `renderP95Ms`) */
+	TOptional<double> RenderP95Ms;
+
+	/** CPU load, 0 to 1. (wire: `cpuLoad`) */
+	TOptional<double> CpuLoad;
+
+	/** GPU load, 0 to 1. (wire: `gpuLoad`) */
+	TOptional<double> GpuLoad;
+
+	/** Share of samples that ran at their frame cap. (wire: `cappedShare`) */
+	TOptional<double> CappedShare;
+};
+
+/**
+ * One settings and hardware combination.
+ *
+ * Schema: schema/analytics.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitAnalyticsPerformanceProfile
+{
+	GENERATED_BODY()
+
+	/** The profile. (wire: `profileId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString ProfileId;
+
+	/** The runtime. (wire: `runtime`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Runtime;
+
+	/** CPU. (wire: `cpu`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Cpu;
+
+	/** CPU cores. (wire: `cpuCores`) */
+	TOptional<int32> CpuCores;
+
+	/** GPU. (wire: `gpu`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Gpu;
+
+	/** System memory. (wire: `memoryGb`) */
+	TOptional<int32> MemoryGb;
+
+	/** Browser family. Empty when absent. (wire: `browser`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Browser;
+
+	/** Display class. Empty when absent. (wire: `displayClass`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString DisplayClass;
+
+	/** Refresh rate. (wire: `refreshHz`) */
+	TOptional<int32> RefreshHz;
+
+	/** Graphics API. Empty when absent. (wire: `graphicsApi`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString GraphicsApi;
+
+	/** Engine version. Empty when absent. (wire: `engineVersion`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString EngineVersion;
+
+	/** The settings. (wire: `settings`) */
+	FStarhermitJsonValue Settings;
+
+	/** Samples. (wire: `samples`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 Samples = 0;
+
+	/** Mean frame time. (wire: `frameAvgMs`) */
+	TOptional<double> FrameAvgMs;
+
+	/** 95th percentile frame time. (wire: `frameP95Ms`) */
+	TOptional<double> FrameP95Ms;
+
+	/** Mean script time. (wire: `scriptAvgMs`) */
+	TOptional<double> ScriptAvgMs;
+
+	/** 95th percentile script time. (wire: `scriptP95Ms`) */
+	TOptional<double> ScriptP95Ms;
+
+	/** 95th percentile render time. (wire: `renderP95Ms`) */
+	TOptional<double> RenderP95Ms;
+
+	/** Highest frame cap held. (wire: `heldCapFps`) */
+	TOptional<int32> HeldCapFps;
+};
+
+/**
+ * Performance on one runtime.
+ *
+ * Schema: schema/analytics.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitAnalyticsPerformanceRuntime
+{
+	GENERATED_BODY()
+
+	/** The runtime, e.g. web or windows. (wire: `runtime`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Runtime;
+
+	/** Distinct hardware and display combinations. (wire: `environments`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 Environments = 0;
+
+	/** Samples. (wire: `samples`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 Samples = 0;
+
+	/** Samples since the last deploy. (wire: `samplesSinceUpdate`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 SamplesSinceUpdate = 0;
+
+	/** Mean frame time. (wire: `frameAvgMs`) */
+	TOptional<double> FrameAvgMs;
+
+	/** 95th percentile frame time. (wire: `frameP95Ms`) */
+	TOptional<double> FrameP95Ms;
+
+	/** Mean script time. (wire: `scriptAvgMs`) */
+	TOptional<double> ScriptAvgMs;
+
+	/** 95th percentile script time. (wire: `scriptP95Ms`) */
+	TOptional<double> ScriptP95Ms;
+
+	/** 95th percentile render time. (wire: `renderP95Ms`) */
+	TOptional<double> RenderP95Ms;
+
+	/** CPU load, 0 to 1. (wire: `cpuLoad`) */
+	TOptional<double> CpuLoad;
+
+	/** GPU load, 0 to 1. (wire: `gpuLoad`) */
+	TOptional<double> GpuLoad;
+
+	/** Share of samples that ran at their frame cap. (wire: `cappedShare`) */
+	TOptional<double> CappedShare;
+};
+
+/**
+ * Performance across every player. Times are milliseconds.
+ *
+ * Schema: schema/analytics.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitAnalyticsPerformanceTotals
+{
+	GENERATED_BODY()
+
+	/** Distinct settings and hardware combinations. (wire: `profiles`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 Profiles = 0;
+
+	/** Distinct hardware and display combinations. (wire: `environments`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 Environments = 0;
+
+	/** Samples. (wire: `samples`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 Samples = 0;
+
+	/** Samples since the last deploy. (wire: `samplesSinceUpdate`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 SamplesSinceUpdate = 0;
+
+	/** Mean frame time. (wire: `frameAvgMs`) */
+	TOptional<double> FrameAvgMs;
+
+	/** 95th percentile frame time. (wire: `frameP95Ms`) */
+	TOptional<double> FrameP95Ms;
+
+	/** Mean script time. (wire: `scriptAvgMs`) */
+	TOptional<double> ScriptAvgMs;
+
+	/** 95th percentile script time. (wire: `scriptP95Ms`) */
+	TOptional<double> ScriptP95Ms;
+
+	/** 95th percentile render time. (wire: `renderP95Ms`) */
+	TOptional<double> RenderP95Ms;
+
+	/** Share of samples that ran at their frame cap. (wire: `cappedShare`) */
+	TOptional<double> CappedShare;
+};
+
+/**
+ * How fast the game runs on players' devices, weighted toward the latest deploy.
+ *
+ * Schema: schema/analytics.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitAnalyticsPerformance
+{
+	GENERATED_BODY()
+
+	/** The deploy the figures follow. Zero ticks when absent. (wire: `gameUpdatedAt`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime GameUpdatedAt;
+
+	/** Across every player. (wire: `totals`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FStarhermitAnalyticsPerformanceTotals Totals;
+
+	/** Per runtime. (wire: `byRuntime`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	TArray<FStarhermitAnalyticsPerformanceRuntime> ByRuntime;
+
+	/** Per GPU. (wire: `byGpu`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	TArray<FStarhermitAnalyticsPerformanceGpu> ByGpu;
+
+	/** Per display class. (wire: `byDisplay`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	TArray<FStarhermitAnalyticsPerformanceDisplay> ByDisplay;
+
+	/** The slowest combinations. (wire: `slowest`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	TArray<FStarhermitAnalyticsPerformanceProfile> Slowest;
+
+	/** The combinations where scripts cost most. (wire: `scriptHeavy`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	TArray<FStarhermitAnalyticsPerformanceProfile> ScriptHeavy;
 };
 
 /**
@@ -1583,6 +2046,52 @@ struct STARHERMIT_API FStarhermitAnalyticsRetention
 };
 
 /**
+ * Access sold to a priced game.
+ *
+ * Schema: schema/analytics.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitAnalyticsSales
+{
+	GENERATED_BODY()
+
+	/** First day, yyyy-MM-dd. (wire: `from`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString From;
+
+	/** Last day, yyyy-MM-dd. (wire: `to`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString To;
+
+	/** The currency. (wire: `currency`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Currency;
+
+	/** Today's price; unset while the game is free. (wire: `currentPrice`) */
+	TOptional<int64> CurrentPrice;
+
+	/** Sales. (wire: `units`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 Units = 0;
+
+	/** What players paid. (wire: `gross`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 Gross = 0;
+
+	/** The platform's commission. (wire: `fee`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 Fee = 0;
+
+	/** What the owner received. (wire: `net`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 Net = 0;
+
+	/** Per day. (wire: `days`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	TArray<FStarhermitAnalyticsMoneyDay> Days;
+};
+
+/**
  * Reports and crashes in one bucket.
  *
  * Schema: schema/analytics.py
@@ -1677,6 +2186,141 @@ struct STARHERMIT_API FStarhermitAnalyticsStability
 	/** One point per bucket. (wire: `points`) */
 	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
 	TArray<FStarhermitAnalyticsStabilityPoint> Points;
+};
+
+/**
+ * One ahead-of-time build of a WebAssembly module.
+ *
+ * Schema: schema/browser_games.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitAotBuild
+{
+	GENERATED_BODY()
+
+	/** Compiler version. (wire: `compilerVersion`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString CompilerVersion;
+
+	/** Target, e.g. windows-x86_64. (wire: `target`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Target;
+
+	/** pending, signed, interpret (the module runs interpreted) or failed. (wire: `state`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString State;
+
+	/** Attempts made. (wire: `attempts`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 Attempts = 0;
+
+	/** Attempts allowed. (wire: `maxAttempts`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 MaxAttempts = 0;
+
+	/** Why the last attempt failed. Empty when absent. (wire: `lastError`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString LastError;
+
+	/** When it was built. Zero ticks when absent. (wire: `builtAt`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime BuiltAt;
+
+	/** The built artefact's key. Empty when absent. (wire: `moduleKey`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString ModuleKey;
+};
+
+/**
+ * A WebAssembly module the game ships, and its builds.
+ *
+ * Schema: schema/browser_games.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitAotModule
+{
+	GENERATED_BODY()
+
+	/** The module's path in the game. (wire: `path`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Path;
+
+	/** SHA-256 of the module, hex. (wire: `wasmSha256`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString WasmSha256;
+
+	/** Its builds. (wire: `builds`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	TArray<FStarhermitAotBuild> Builds;
+};
+
+/**
+ * An update held back until its modules are built.
+ *
+ * Schema: schema/browser_games.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitAotStagedUpdate
+{
+	GENERATED_BODY()
+
+	/** waiting, or failed when publishing it went wrong. (wire: `state`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString State;
+
+	/** bundle or repo: where the update came from. (wire: `kind`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Kind;
+
+	/** The commit it was made from. Empty when absent. (wire: `commitSha`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString CommitSha;
+
+	/** The engine release it pins. Empty when absent. (wire: `engineVersion`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString EngineVersion;
+
+	/** When it was held. (wire: `createdAt`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime CreatedAt;
+
+	/** When it goes live at the latest. (wire: `promoteBy`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime PromoteBy;
+
+	/** Builds still to finish. (wire: `unfinished`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 Unfinished = 0;
+
+	/** Why its promotion failed. Empty when absent. (wire: `lastError`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString LastError;
+
+	/** Its modules. (wire: `modules`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	TArray<FStarhermitAotModule> Modules;
+};
+
+/**
+ * A game's ahead-of-time builds.
+ *
+ * Schema: schema/browser_games.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitAotStatus
+{
+	GENERATED_BODY()
+
+	/** Whether the platform builds ahead of time. (wire: `enabled`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	bool bEnabled = false;
+
+	/** The live game's modules. (wire: `modules`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	TArray<FStarhermitAotModule> Modules;
+
+	/** The update being held, if any. (wire: `staged`) */
+	TOptional<FStarhermitAotStagedUpdate> Staged;
 };
 
 /**
@@ -2084,6 +2728,20 @@ struct STARHERMIT_API FStarhermitBrowserGameBundleResult
 	/** A non-fatal warning, e.g. an unknown engine release. Empty when absent. (wire: `deployWarning`) */
 	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
 	FString DeployWarning;
+
+	/**
+	 * Whether the update is held back until its WebAssembly is compiled; the live game is unchanged
+	 * until then. (wire: `staged`)
+	 */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	bool bStaged = false;
+
+	/** When a held update goes live at the latest. Zero ticks when absent. (wire: `promoteBy`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime PromoteBy;
+
+	/** Builds a held update is waiting for. (wire: `aotBuildsWaiting`) */
+	TOptional<int32> AotBuildsWaiting;
 };
 
 /**
@@ -2103,6 +2761,37 @@ struct STARHERMIT_API FStarhermitBrowserGameEloReset
 	/** Their rating now (the starting rating). (wire: `elo`) */
 	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
 	double Elo = 0.0;
+};
+
+/**
+ * An external link a game declares, and its review.
+ *
+ * Schema: schema/browser_games.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitBrowserGameExternalLink
+{
+	GENERATED_BODY()
+
+	/** The link's id in the manifest. (wire: `id`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Id;
+
+	/** The URL. (wire: `url`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Url;
+
+	/** pending, approved, rejected or revoked. (wire: `status`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Status;
+
+	/** Why an automatic check decided it. Empty when absent. (wire: `autoReason`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString AutoReason;
+
+	/** The reviewer's note. Empty when absent. (wire: `note`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Note;
 };
 
 /**
@@ -2369,6 +3058,89 @@ struct STARHERMIT_API FStarhermitBrowserGameOwnerPass
 	/** The game's plain launch URL. (wire: `launchUrl`) */
 	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
 	FString LaunchUrl;
+};
+
+/**
+ * Something a game's page or manifest lacks.
+ *
+ * Schema: schema/browser_games.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitBrowserGamePreviewGap
+{
+	GENERATED_BODY()
+
+	/** manifest, name, launch, cover or icon. (wire: `item`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Item;
+
+	/** What is missing. (wire: `message`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Message;
+
+	/** The documentation page that explains it. (wire: `docsUrl`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString DocsUrl;
+};
+
+/**
+ * An image sent inline.
+ *
+ * Schema: schema/browser_games.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitBrowserGamePreviewImage
+{
+	GENERATED_BODY()
+
+	/** Its media type. (wire: `contentType`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString ContentType;
+
+	/** Its bytes, base64. (wire: `base64`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Base64;
+};
+
+/**
+ * What submitting a URL would add.
+ *
+ * Schema: schema/browser_games.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitBrowserGamePreview
+{
+	GENERATED_BODY()
+
+	/** github or url. (wire: `kind`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Kind;
+
+	/** The normalised URL. (wire: `url`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Url;
+
+	/** The name the game would get. (wire: `displayName`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString DisplayName;
+
+	/** The page it would open. Empty when absent. (wire: `launchPath`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString LaunchPath;
+
+	/** Whether a starhermit.txt was found. (wire: `hasManifest`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	bool bHasManifest = false;
+
+	/** Cover art, when it has any. (wire: `cover`) */
+	TOptional<FStarhermitBrowserGamePreviewImage> Cover;
+
+	/** Icon, when it has one. (wire: `icon`) */
+	TOptional<FStarhermitBrowserGamePreviewImage> Icon;
+
+	/** What is missing. (wire: `missing`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	TArray<FStarhermitBrowserGamePreviewGap> Missing;
 };
 
 /**
@@ -3305,6 +4077,175 @@ struct STARHERMIT_API FStarhermitCreateBrowserGameLeaderboardRequest
 };
 
 /**
+ * crew_billing_stopped on the chat socket: a hosted crew member stopped because its owner ran out
+ * of Plucks.
+ *
+ * Schema: schema/crew.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitCrewBillingStoppedEvent
+{
+	GENERATED_BODY()
+
+	/** The crew member. (wire: `crewId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString CrewId;
+
+	/** The play session that ended. (wire: `sessionId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString SessionId;
+
+	/** Why, e.g. balance. (wire: `reason`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Reason;
+};
+
+/**
+ * Creates a crew member.
+ *
+ * Schema: schema/crew.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitCrewCreateRequest
+{
+	GENERATED_BODY()
+
+	/** 1 to 32 characters. (wire: `nickname`) */
+	UPROPERTY(BlueprintReadWrite, Category = "Starhermit")
+	FString Nickname;
+
+	/** Personality prompt, at most 8000 characters. (wire: `prompt`) */
+	TOptional<FString> Prompt;
+
+	/** Any JSON object, at most 4 KB. (wire: `voice`) */
+	TOptional<FStarhermitJsonValue> Voice;
+
+	/** local (default) or hosted. (wire: `runner`) */
+	TOptional<FString> Runner;
+};
+
+/**
+ * One of the caller's AI Crew members.
+ *
+ * Schema: schema/crew.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitCrewMember
+{
+	GENERATED_BODY()
+
+	/** Crew member id. (wire: `id`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Id;
+
+	/** Name, unique among the owner's crew. (wire: `nickname`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Nickname;
+
+	/** Personality prompt; private to the owner. (wire: `prompt`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Prompt;
+
+	/** Voice settings, a document the clients own. (wire: `voice`) */
+	FStarhermitJsonValue Voice;
+
+	/** local (the owner's machine runs the agent) or hosted (the platform does). (wire: `runner`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Runner;
+
+	/** When it was created. (wire: `createdAt`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime CreatedAt;
+
+	/** When it was last changed. (wire: `updatedAt`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime UpdatedAt;
+
+	/**
+	 * When its picture last changed; unset without one. Zero ticks when absent. (wire:
+	 * `avatarUpdatedAt`)
+	 */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime AvatarUpdatedAt;
+};
+
+/**
+ * A crew member's credential in one game.
+ *
+ * Schema: schema/crew.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitCrewSession
+{
+	GENERATED_BODY()
+
+	/**
+	 * The crew token: a launch token whose subject is the crew member. Treat it as a secret. (wire:
+	 * `token`)
+	 */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Token;
+
+	/** Seconds until it expires; the owner mints another, it cannot renew itself. (wire: `expiresIn`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 ExpiresIn = 0;
+
+	/** The crew member. (wire: `crewId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString CrewId;
+
+	/** The account id the crew member is seated as. (wire: `userId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString UserId;
+
+	/** How it is shown, e.g. "Nova (crew of Al)". (wire: `displayName`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString DisplayName;
+
+	/** The game the token is for. (wire: `gameSlug`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString GameSlug;
+};
+
+/**
+ * Names the game a crew member is joining.
+ *
+ * Schema: schema/crew.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitCrewSessionRequest
+{
+	GENERATED_BODY()
+
+	/** The game's slug. (wire: `gameSlug`) */
+	UPROPERTY(BlueprintReadWrite, Category = "Starhermit")
+	FString GameSlug;
+};
+
+/**
+ * Changes a crew member; a member left unset is left alone.
+ *
+ * Schema: schema/crew.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitCrewUpdateRequest
+{
+	GENERATED_BODY()
+
+	/** New name. (wire: `nickname`) */
+	TOptional<FString> Nickname;
+
+	/** New prompt. (wire: `prompt`) */
+	TOptional<FString> Prompt;
+
+	/** New voice document. (wire: `voice`) */
+	TOptional<FStarhermitJsonValue> Voice;
+
+	/** local or hosted. (wire: `runner`) */
+	TOptional<FString> Runner;
+};
+
+/**
  * What a redeemed revocation link revoked.
  *
  * Schema: schema/auth.py
@@ -4233,6 +5174,29 @@ struct STARHERMIT_API FStarhermitGameLeaderboardDefinition
 };
 
 /**
+ * Whether a link the game declares may be opened now.
+ *
+ * Schema: schema/games.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitGameLinkCheck
+{
+	GENERATED_BODY()
+
+	/** The link's id in the game's manifest. (wire: `id`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Id;
+
+	/** The declared URL. (wire: `url`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Url;
+
+	/** approved when it may be opened; otherwise pending, rejected or revoked. (wire: `status`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Status;
+};
+
+/**
  * One achievement the caller unlocked in another game.
  *
  * Schema: schema/games.py
@@ -4806,6 +5770,21 @@ struct STARHERMIT_API FStarhermitGameSettingsUpdate
 };
 
 /**
+ * Whether a game offers StarHermit sign-in.
+ *
+ * Schema: schema/auth.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitGameSignInAvailability
+{
+	GENERATED_BODY()
+
+	/** Always true on success; a game that does not is refused. (wire: `available`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	bool bAvailable = false;
+};
+
+/**
  * Where the game asked to be returned to.
  *
  * Schema: schema/auth.py
@@ -4896,6 +5875,299 @@ struct STARHERMIT_API FStarhermitGameWebhookEndpoint
 	/** The signing secret; returned only by CreateWebhook. Empty when absent. (wire: `secret`) */
 	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
 	FString Secret;
+};
+
+/**
+ * One member of a guild.
+ *
+ * Schema: schema/guilds.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitGuildMember
+{
+	GENERATED_BODY()
+
+	/** The member's account id. (wire: `userId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString UserId;
+
+	/** The name to show. (wire: `displayName`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString DisplayName;
+
+	/** owner, officer or member. (wire: `role`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Role;
+
+	/** When they joined. (wire: `joinedAt`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime JoinedAt;
+};
+
+/**
+ * A guild. Any signed-in player may read its name, tag and size; only members see the roster.
+ *
+ * Schema: schema/guilds.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitGuild
+{
+	GENERATED_BODY()
+
+	/** Guild id. (wire: `id`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Id;
+
+	/** Name, unique ignoring case. (wire: `name`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Name;
+
+	/** Short tag, 2 to 5 letters or digits. Empty when absent. (wire: `tag`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Tag;
+
+	/** When it was created. (wire: `createdAt`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime CreatedAt;
+
+	/** When the logo last changed; unset without one. Zero ticks when absent. (wire: `logoUpdatedAt`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime LogoUpdatedAt;
+
+	/** Number of members. (wire: `memberCount`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 MemberCount = 0;
+
+	/** The caller's role; empty when they are not a member. Empty when absent. (wire: `myRole`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString MyRole;
+
+	/** The roster; empty for a caller who is not a member. (wire: `members`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	TArray<FStarhermitGuildMember> Members;
+};
+
+/**
+ * Creates a guild.
+ *
+ * Schema: schema/guilds.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitGuildCreateRequest
+{
+	GENERATED_BODY()
+
+	/** 2 to 32 characters. (wire: `name`) */
+	UPROPERTY(BlueprintReadWrite, Category = "Starhermit")
+	FString Name;
+
+	/** 2 to 5 ASCII letters or digits. (wire: `tag`) */
+	TOptional<FString> Tag;
+};
+
+/**
+ * Who sent a guild invite.
+ *
+ * Schema: schema/guilds.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitGuildInviteSender
+{
+	GENERATED_BODY()
+
+	/** The sender's account id. (wire: `userId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString UserId;
+
+	/** The name to show. (wire: `displayName`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString DisplayName;
+};
+
+/**
+ * What an invite shows of a guild.
+ *
+ * Schema: schema/guilds.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitGuildSummary
+{
+	GENERATED_BODY()
+
+	/** Guild id. (wire: `id`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Id;
+
+	/** Name. (wire: `name`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Name;
+
+	/** Short tag. Empty when absent. (wire: `tag`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Tag;
+
+	/** When the logo last changed; unset without one. Zero ticks when absent. (wire: `logoUpdatedAt`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime LogoUpdatedAt;
+
+	/** Number of members. (wire: `memberCount`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 MemberCount = 0;
+};
+
+/**
+ * A pending invite into a guild. Also the payload of the chat socket's guild_invite event.
+ *
+ * Schema: schema/guilds.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitGuildInvite
+{
+	GENERATED_BODY()
+
+	/** Invite id. (wire: `id`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Id;
+
+	/** The guild. (wire: `guild`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FStarhermitGuildSummary Guild;
+
+	/** Who sent it. (wire: `from`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FStarhermitGuildInviteSender From;
+
+	/** When it was sent. (wire: `createdAt`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime CreatedAt;
+};
+
+/**
+ * A drop-in ticket: launch the game, then redeem it with RealtimeRooms().AllyJoin.
+ *
+ * Schema: schema/guilds.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitGuildJoin
+{
+	GENERATED_BODY()
+
+	/** The game to launch. (wire: `gameSlug`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString GameSlug;
+
+	/** The room to join. (wire: `roomId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString RoomId;
+
+	/** Single-use ticket for this player, room and ally. Treat it as a secret. (wire: `ticket`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Ticket;
+
+	/** Seconds until it expires. (wire: `expiresIn`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 ExpiresIn = 0;
+};
+
+/**
+ * guild_member_joined and guild_member_left on the chat socket.
+ *
+ * Schema: schema/guilds.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitGuildMembershipEvent
+{
+	GENERATED_BODY()
+
+	/** The guild. (wire: `guildId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString GuildId;
+
+	/** Who joined or left. (wire: `userId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString UserId;
+
+	/** left or kicked; empty for a join. Empty when absent. (wire: `reason`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Reason;
+};
+
+/**
+ * A guild mate who is in a room now, as their privacy allows the caller to see.
+ *
+ * Schema: schema/guilds.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitGuildPresence
+{
+	GENERATED_BODY()
+
+	/** The guild mate. (wire: `userId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString UserId;
+
+	/** The name to show. (wire: `displayName`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString DisplayName;
+
+	/** The game they are in. (wire: `gameSlug`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString GameSlug;
+
+	/** The room they sit in. (wire: `roomId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString RoomId;
+
+	/** Whether JoinMember would seat the caller beside them now. (wire: `joinable`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	bool bJoinable = false;
+};
+
+/**
+ * A member's new role.
+ *
+ * Schema: schema/guilds.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitGuildRoleRequest
+{
+	GENERATED_BODY()
+
+	/** officer or member; ownership moves with TransferOwnership. (wire: `role`) */
+	UPROPERTY(BlueprintReadWrite, Category = "Starhermit")
+	FString Role;
+};
+
+/**
+ * Renames a guild or changes its tag; a member left unset is left alone.
+ *
+ * Schema: schema/guilds.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitGuildUpdateRequest
+{
+	GENERATED_BODY()
+
+	/** New name. (wire: `name`) */
+	TOptional<FString> Name;
+
+	/** New tag; an empty string clears it. (wire: `tag`) */
+	TOptional<FString> Tag;
+};
+
+/**
+ * Names a player.
+ *
+ * Schema: schema/guilds.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitGuildUserRequest
+{
+	GENERATED_BODY()
+
+	/** The player's account id. (wire: `userId`) */
+	UPROPERTY(BlueprintReadWrite, Category = "Starhermit")
+	FString UserId;
 };
 
 /**
@@ -5138,9 +6410,13 @@ struct STARHERMIT_API FStarhermitLeaderboardEntry
 	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
 	FString UserId;
 
-	/** The player's display name. (wire: `username`) */
+	/** The player's username; show displayName instead. (wire: `username`) */
 	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
 	FString Username;
+
+	/** The name to show: nickname, else username. (wire: `displayName`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString DisplayName;
 
 	/** The score. (wire: `score`) */
 	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
@@ -6018,6 +7294,718 @@ struct STARHERMIT_API FStarhermitOAuthProvider
 };
 
 /**
+ * Settings that hold the target.
+ *
+ * Schema: schema/performance.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitPerformanceCandidate
+{
+	GENERATED_BODY()
+
+	/** The profile they were measured under. (wire: `profileId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString ProfileId;
+
+	/** The settings, as they were registered. (wire: `settings`) */
+	FStarhermitJsonValue Settings;
+
+	/** 95th percentile frame time. (wire: `frameP95Ms`) */
+	TOptional<double> FrameP95Ms;
+
+	/** Highest frame cap held. (wire: `heldCapFps`) */
+	TOptional<int32> HeldCapFps;
+
+	/** Samples behind it. (wire: `samples`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 Samples = 0;
+
+	/** exact, larger-display or similar (an estimate from other hardware). (wire: `source`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Source;
+
+	/** The display class it was measured at. Empty when absent. (wire: `displayClass`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString DisplayClass;
+};
+
+/**
+ * The drawing surface, before any render scale.
+ *
+ * Schema: schema/performance.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitPerformanceDisplay
+{
+	GENERATED_BODY()
+
+	/** Width in device pixels (1-16384). (wire: `width`) */
+	TOptional<int32> Width;
+
+	/** Height in device pixels (1-16384). (wire: `height`) */
+	TOptional<int32> Height;
+};
+
+/**
+ * The graphics vector as the platform stored it.
+ *
+ * Schema: schema/performance.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitPerformanceGraphics
+{
+	GENERATED_BODY()
+
+	/** Catalogue schema. (wire: `schema`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 Schema = 0;
+
+	/** Named level it came from. Empty when absent. (wire: `level`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Level;
+
+	/** Automatic trim, 0 to 4. (wire: `trim`) */
+	TOptional<int32> Trim;
+
+	/** Setting id to 0-100, in steps of 5. (wire: `vector`) */
+	FStarhermitJsonValue Vector;
+};
+
+/**
+ * The hardware as the platform stored it.
+ *
+ * Schema: schema/performance.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitPerformanceNormalizedSystem
+{
+	GENERATED_BODY()
+
+	/** The runtime. (wire: `runtime`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Runtime;
+
+	/** CPU name. Empty when absent. (wire: `cpu`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Cpu;
+
+	/** CPU cores. (wire: `cpuCores`) */
+	TOptional<int32> CpuCores;
+
+	/** GPU name. Empty when absent. (wire: `gpu`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Gpu;
+
+	/** System memory, rounded to a power of two. (wire: `memoryGb`) */
+	TOptional<int32> MemoryGb;
+
+	/** Browser family. Empty when absent. (wire: `browser`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Browser;
+
+	/** Drawing-surface class, 360p to 8k. Empty when absent. (wire: `displayClass`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString DisplayClass;
+
+	/** Refresh rate, rounded to a standard one. (wire: `refreshHz`) */
+	TOptional<int32> RefreshHz;
+
+	/** Graphics API. Empty when absent. (wire: `graphicsApi`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString GraphicsApi;
+
+	/** Kind of device. Empty when absent. (wire: `deviceKind`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString DeviceKind;
+
+	/** GPU throughput, quantised. (wire: `gpuTflops`) */
+	TOptional<double> GpuTflops;
+
+	/** GPU memory, rounded to a power of two. (wire: `gpuMemoryGb`) */
+	TOptional<int32> GpuMemoryGb;
+
+	/** Whether the GPU shares system memory. (wire: `unifiedMemory`) */
+	TOptional<bool> bUnifiedMemory;
+};
+
+/**
+ * The shared ids of these settings on this hardware.
+ *
+ * Schema: schema/performance.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitPerformanceProfile
+{
+	GENERATED_BODY()
+
+	/** Report samples under this id. (wire: `profileId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString ProfileId;
+
+	/** The hardware, runtime and display. (wire: `environmentId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString EnvironmentId;
+
+	/** The hardware as stored. (wire: `system`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FStarhermitPerformanceNormalizedSystem System;
+
+	/** The graphics vector as stored; unset when none was sent or it was dropped. (wire: `graphics`) */
+	TOptional<FStarhermitPerformanceGraphics> Graphics;
+};
+
+/**
+ * The hardware, as far as the game can tell; leave unknown members unset.
+ *
+ * Schema: schema/performance.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitPerformanceSystem
+{
+	GENERATED_BODY()
+
+	/** CPU name. (wire: `cpu`) */
+	TOptional<FString> Cpu;
+
+	/** CPU cores. (wire: `cpuCores`) */
+	TOptional<int32> CpuCores;
+
+	/** GPU name. (wire: `gpu`) */
+	TOptional<FString> Gpu;
+
+	/** System memory in GB. (wire: `memoryGb`) */
+	TOptional<double> MemoryGb;
+
+	/** Browser, on the web. (wire: `browser`) */
+	TOptional<FString> Browser;
+
+	/** The drawing surface. (wire: `display`) */
+	TOptional<FStarhermitPerformanceDisplay> Display;
+
+	/** Display refresh rate. (wire: `refreshHz`) */
+	TOptional<double> RefreshHz;
+
+	/** e.g. vulkan, d3d12, metal or webgpu. (wire: `graphicsApi`) */
+	TOptional<FString> GraphicsApi;
+
+	/** desktop, laptop, tablet or phone. (wire: `deviceKind`) */
+	TOptional<FString> DeviceKind;
+
+	/** Estimated GPU throughput. (wire: `gpuTflops`) */
+	TOptional<double> GpuTflops;
+
+	/** GPU memory in GB. (wire: `gpuMemoryGb`) */
+	TOptional<double> GpuMemoryGb;
+
+	/** Whether the GPU shares system memory. (wire: `unifiedMemory`) */
+	TOptional<bool> bUnifiedMemory;
+};
+
+/**
+ * The settings in use on this hardware.
+ *
+ * Schema: schema/performance.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitPerformanceProfileRequest
+{
+	GENERATED_BODY()
+
+	/** web, windows, linux, macos or android. (wire: `runtime`) */
+	UPROPERTY(BlueprintReadWrite, Category = "Starhermit")
+	FString Runtime;
+
+	/** The engine's version. (wire: `engineVersion`) */
+	TOptional<FString> EngineVersion;
+
+	/** The hardware. (wire: `system`) */
+	UPROPERTY(BlueprintReadWrite, Category = "Starhermit")
+	FStarhermitPerformanceSystem System;
+
+	/**
+	 * The quality settings, a JSON object of at most 8 KB. Leave the frame cap out of it. (wire:
+	 * `settings`)
+	 */
+	FStarhermitJsonValue Settings;
+
+	/**
+	 * Graphics vector {schema, level, trim, vector}; a malformed one is dropped, not refused. (wire:
+	 * `graphics`)
+	 */
+	TOptional<FStarhermitJsonValue> Graphics;
+};
+
+/**
+ * The settings players on this hardware hold the target with.
+ *
+ * Schema: schema/performance.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitPerformanceRecommendation
+{
+	GENERATED_BODY()
+
+	/** The caller's environment. (wire: `environmentId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString EnvironmentId;
+
+	/** The target. (wire: `targetFps`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 TargetFps = 0;
+
+	/** The best candidate; unset without data. (wire: `recommended`) */
+	TOptional<FStarhermitPerformanceCandidate> Recommended;
+
+	/** Up to ten, best first. (wire: `candidates`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	TArray<FStarhermitPerformanceCandidate> Candidates;
+};
+
+/**
+ * Asks which settings hold a frame rate.
+ *
+ * Schema: schema/performance.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitPerformanceRecommendationRequest
+{
+	GENERATED_BODY()
+
+	/** web, windows, linux, macos or android. (wire: `runtime`) */
+	UPROPERTY(BlueprintReadWrite, Category = "Starhermit")
+	FString Runtime;
+
+	/** The hardware. (wire: `system`) */
+	UPROPERTY(BlueprintReadWrite, Category = "Starhermit")
+	FStarhermitPerformanceSystem System;
+
+	/** The frame rate to hold. (wire: `targetFps`) */
+	UPROPERTY(BlueprintReadWrite, Category = "Starhermit")
+	int32 TargetFps = 0;
+};
+
+/**
+ * A timing over one window, in milliseconds.
+ *
+ * Schema: schema/performance.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitPerformanceTiming
+{
+	GENERATED_BODY()
+
+	/** Mean. (wire: `avg`) */
+	TOptional<double> Avg;
+
+	/** 95th percentile. (wire: `p95`) */
+	TOptional<double> P95;
+
+	/** 99th percentile. (wire: `p99`) */
+	TOptional<double> P99;
+};
+
+/**
+ * One window of measurements. Do not send a window the app was suspended in.
+ *
+ * Schema: schema/performance.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitPerformanceSample
+{
+	GENERATED_BODY()
+
+	/** The registered profile. (wire: `profileId`) */
+	UPROPERTY(BlueprintReadWrite, Category = "Starhermit")
+	FString ProfileId;
+
+	/** auto or custom. (wire: `mode`) */
+	TOptional<FString> Mode;
+
+	/** The frame cap; unset or 0 when uncapped. (wire: `maxFps`) */
+	TOptional<int32> MaxFps;
+
+	/** Length of the window. (wire: `windowSeconds`) */
+	TOptional<int32> WindowSeconds;
+
+	/** Frame time. (wire: `frameMs`) */
+	UPROPERTY(BlueprintReadWrite, Category = "Starhermit")
+	FStarhermitPerformanceTiming FrameMs;
+
+	/** The game's own script time. (wire: `scriptMs`) */
+	TOptional<FStarhermitPerformanceTiming> ScriptMs;
+
+	/** Render time. (wire: `renderMs`) */
+	TOptional<FStarhermitPerformanceTiming> RenderMs;
+
+	/** CPU load, 0 to 1. (wire: `cpuLoad`) */
+	TOptional<double> CpuLoad;
+
+	/** GPU load, 0 to 1. (wire: `gpuLoad`) */
+	TOptional<double> GpuLoad;
+
+	/** Whether vsync was on. (wire: `vsync`) */
+	TOptional<bool> bVsync;
+
+	/**
+	 * Mean GPU milliseconds per render pass, with a timer member saying how they were measured. (wire:
+	 * `passMs`)
+	 */
+	TOptional<FStarhermitJsonValue> PassMs;
+};
+
+/**
+ * Access to a game, bought.
+ *
+ * Schema: schema/plucks.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitPluckAccessGrant
+{
+	GENERATED_BODY()
+
+	/** The game. (wire: `gameId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString GameId;
+
+	/** What was paid. (wire: `pricePaid`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 PricePaid = 0;
+
+	/** When access was granted. (wire: `grantedAt`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime GrantedAt;
+
+	/** The ledger transaction. Empty when absent. (wire: `transactionId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString TransactionId;
+};
+
+/**
+ * Prices a game. An unset price makes it free.
+ *
+ * Schema: schema/plucks.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitPluckAccessPriceRequest
+{
+	GENERATED_BODY()
+
+	/** Price in Plucks, at least 1; unset for a free game. (wire: `price`) */
+	TOptional<int64> Price;
+};
+
+/**
+ * The caller's balance.
+ *
+ * Schema: schema/plucks.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitPluckBalance
+{
+	GENERATED_BODY()
+
+	/** Plucks held. (wire: `balance`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 Balance = 0;
+
+	/** The currency's name. (wire: `currency`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Currency;
+
+	/** Its symbol, for display. (wire: `symbol`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Symbol;
+};
+
+/**
+ * Buys access to a game.
+ *
+ * Schema: schema/plucks.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitPluckBuyAccessRequest
+{
+	GENERATED_BODY()
+
+	/**
+	 * The price the player agreed to; a different one now is 409 price_changed. (wire:
+	 * `expectedPrice`)
+	 */
+	UPROPERTY(BlueprintReadWrite, Category = "Starhermit")
+	int64 ExpectedPrice = 0;
+};
+
+/**
+ * Whether an account may play a game and what access costs.
+ *
+ * Schema: schema/plucks.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitPluckGameAccess
+{
+	GENERATED_BODY()
+
+	/** The game. (wire: `gameId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString GameId;
+
+	/** Price of access; unset for a free game. (wire: `price`) */
+	TOptional<int64> Price;
+
+	/** Whether the caller may play. (wire: `hasAccess`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	bool bHasAccess = false;
+
+	/** Whether the caller owns the game. (wire: `isOwner`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	bool bIsOwner = false;
+
+	/** The currency symbol. (wire: `symbol`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Symbol;
+};
+
+/**
+ * One movement on the caller's account.
+ *
+ * Schema: schema/plucks.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitPluckHistoryEntry
+{
+	GENERATED_BODY()
+
+	/** The ledger transaction. (wire: `transactionId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString TransactionId;
+
+	/**
+	 * What it was, e.g. sale.game_access, sale.game_item, service.crew_hosted or grant. (wire:
+	 * `source`)
+	 */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Source;
+
+	/** Change to the balance; negative when spent. (wire: `amount`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 Amount = 0;
+
+	/** The balance after it. (wire: `balanceAfter`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 BalanceAfter = 0;
+
+	/** The platform's commission on a sale. (wire: `fee`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 Fee = 0;
+
+	/** The game concerned. Empty when absent. (wire: `gameId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString GameId;
+
+	/** That game's name. Empty when absent. (wire: `gameName`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString GameName;
+
+	/** The item concerned. Empty when absent. (wire: `itemKey`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString ItemKey;
+
+	/** The order that was paid. Empty when absent. (wire: `orderId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString OrderId;
+
+	/** The other account. Empty when absent. (wire: `counterpartyUserId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString CounterpartyUserId;
+
+	/** Human-readable note. Empty when absent. (wire: `memo`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Memo;
+
+	/** When it happened. (wire: `createdAt`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime CreatedAt;
+};
+
+/**
+ * A page of movements, newest first.
+ *
+ * Schema: schema/plucks.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitPluckHistoryPage
+{
+	GENERATED_BODY()
+
+	/** The movements. (wire: `entries`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	TArray<FStarhermitPluckHistoryEntry> Entries;
+
+	/**
+	 * Pass as Before to read the next page; unset on the last. Zero ticks when absent. (wire:
+	 * `nextBefore`)
+	 */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime NextBefore;
+};
+
+/**
+ * An item a game sells.
+ *
+ * Schema: schema/plucks.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitPluckItem
+{
+	GENERATED_BODY()
+
+	/** The item's key. (wire: `key`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Key;
+
+	/** Display name. (wire: `name`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Name;
+
+	/** Price in Plucks. (wire: `price`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 Price = 0;
+
+	/** Whether it is for sale. (wire: `active`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	bool bActive = false;
+};
+
+/**
+ * Creates or replaces an item.
+ *
+ * Schema: schema/plucks.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitPluckItemRequest
+{
+	GENERATED_BODY()
+
+	/** Display name, 1 to 80 characters. (wire: `name`) */
+	UPROPERTY(BlueprintReadWrite, Category = "Starhermit")
+	FString Name;
+
+	/** Price in Plucks, at least 1. (wire: `price`) */
+	UPROPERTY(BlueprintReadWrite, Category = "Starhermit")
+	int64 Price = 0;
+
+	/** Whether it is for sale (default true). (wire: `active`) */
+	TOptional<bool> bActive;
+};
+
+/**
+ * A purchase a game asked its player to make.
+ *
+ * Schema: schema/plucks.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitPluckOrder
+{
+	GENERATED_BODY()
+
+	/** Order id. (wire: `id`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Id;
+
+	/** The game. (wire: `gameId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString GameId;
+
+	/** The game's name. Empty when absent. (wire: `gameName`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString GameName;
+
+	/** The player. (wire: `userId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString UserId;
+
+	/** The item. (wire: `itemKey`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString ItemKey;
+
+	/** The item's name when ordered. (wire: `itemName`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString ItemName;
+
+	/** Price when ordered. (wire: `price`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int64 Price = 0;
+
+	/** pending, paid, cancelled or expired. (wire: `status`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Status;
+
+	/** When the game asked. (wire: `createdAt`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime CreatedAt;
+
+	/** When it can no longer be confirmed. (wire: `expiresAt`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime ExpiresAt;
+
+	/** When it was paid or cancelled. Zero ticks when absent. (wire: `completedAt`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime CompletedAt;
+
+	/** The ledger transaction, once paid. Empty when absent. (wire: `transactionId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString TransactionId;
+
+	/** The game's slug. Empty when absent. (wire: `gameSlug`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString GameSlug;
+
+	/** The game's note to the player. Empty when absent. (wire: `note`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Note;
+
+	/** When the game's server acknowledged delivery. Zero ticks when absent. (wire: `deliveredAt`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime DeliveredAt;
+};
+
+/**
+ * Asks the player to buy an item.
+ *
+ * Schema: schema/plucks.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitPluckOrderCreate
+{
+	GENERATED_BODY()
+
+	/** The item's key. (wire: `itemKey`) */
+	UPROPERTY(BlueprintReadWrite, Category = "Starhermit")
+	FString ItemKey;
+
+	/** One line of plain text shown to the player, without links. (wire: `note`) */
+	TOptional<FString> Note;
+};
+
+/**
+ * A game URL to preview.
+ *
+ * Schema: schema/browser_games.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitPreviewBrowserGameRequest
+{
+	GENERATED_BODY()
+
+	/** A github.com repository URL or a hosted page URL. (wire: `url`) */
+	UPROPERTY(BlueprintReadWrite, Category = "Starhermit")
+	FString Url;
+
+	/** Page to open for a game without a starhermit.txt. (wire: `launchPath`) */
+	TOptional<FString> LaunchPath;
+};
+
+/**
  * The document the key signs. The server verifies the signature over its own serialisation of this
  * payload (PascalCase members in this order, timestamps verbatim), so the timestamps are kept as
  * received text.
@@ -6182,6 +8170,27 @@ struct STARHERMIT_API FStarhermitPublicKeyRegistrationRequest
 
 	/** The account expected to own the address, when the caller knows it. (wire: `userId`) */
 	TOptional<FString> UserId;
+
+	/**
+	 * Name of the app asking, shown in the email; honoured only from trusted relays. (wire:
+	 * `clientLabel`)
+	 */
+	TOptional<FString> ClientLabel;
+};
+
+/**
+ * Where a registration stands.
+ *
+ * Schema: schema/auth.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitPublicKeyRegistrationStatus
+{
+	GENERATED_BODY()
+
+	/** pending, expired or unknown. (wire: `status`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Status;
 };
 
 /**
@@ -6510,6 +8519,235 @@ struct STARHERMIT_API FStarhermitPublisherUploadTarget
 };
 
 /**
+ * The account that approved.
+ *
+ * Schema: schema/auth.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitQrSignInAccount
+{
+	GENERATED_BODY()
+
+	/** Username. (wire: `username`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Username;
+
+	/** The name to show. (wire: `displayName`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString DisplayName;
+};
+
+/**
+ * Approves a scanned request.
+ *
+ * Schema: schema/auth.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitQrSignInApproval
+{
+	GENERATED_BODY()
+
+	/** The id read from the QR code. (wire: `requestId`) */
+	UPROPERTY(BlueprintReadWrite, Category = "Starhermit")
+	FString RequestId;
+
+	/** The number the new device shows. A wrong one ends the request. (wire: `matchNumber`) */
+	UPROPERTY(BlueprintReadWrite, Category = "Starhermit")
+	int32 MatchNumber = 0;
+};
+
+/**
+ * A request turned down.
+ *
+ * Schema: schema/auth.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitQrSignInDenial
+{
+	GENERATED_BODY()
+
+	/** denied. (wire: `state`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString State;
+};
+
+/**
+ * Names a scanned request.
+ *
+ * Schema: schema/auth.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitQrSignInRequestReference
+{
+	GENERATED_BODY()
+
+	/** The id read from the QR code. (wire: `requestId`) */
+	UPROPERTY(BlueprintReadWrite, Category = "Starhermit")
+	FString RequestId;
+};
+
+/**
+ * The device asking, for the approver to check.
+ *
+ * Schema: schema/auth.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitQrSignInScan
+{
+	GENERATED_BODY()
+
+	/** scanned. (wire: `state`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString State;
+
+	/** The device's platform. (wire: `platform`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Platform;
+
+	/** The name it gave. (wire: `deviceName`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString DeviceName;
+
+	/** The client version it gave. Empty when absent. (wire: `clientVersion`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString ClientVersion;
+
+	/** When it asked. (wire: `requestedAt`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime RequestedAt;
+
+	/** When the request expires. (wire: `expiresAt`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime ExpiresAt;
+
+	/** Its address. Empty when absent. (wire: `ip`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Ip;
+
+	/** Roughly where it is. Empty when absent. (wire: `location`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Location;
+
+	/** Its user agent. Empty when absent. (wire: `userAgent`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString UserAgent;
+
+	/** Whether it is on the approver's network. (wire: `sameNetwork`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	bool bSameNetwork = false;
+};
+
+/**
+ * An open QR sign-in request.
+ *
+ * Schema: schema/auth.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitQrSignInStart
+{
+	GENERATED_BODY()
+
+	/** Put this in the QR code. Whoever holds it can claim the request. (wire: `requestId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString RequestId;
+
+	/**
+	 * Keep this on the device: GetQrSignInStatus needs it. Never put it in the QR code. (wire:
+	 * `pollSecret`)
+	 */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString PollSecret;
+
+	/** Show this; the approver types it. (wire: `matchNumber`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 MatchNumber = 0;
+
+	/** When the request expires. (wire: `expiresAt`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime ExpiresAt;
+
+	/** How often to poll. (wire: `pollIntervalSeconds`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 PollIntervalSeconds = 0;
+};
+
+/**
+ * A new device asking to be signed in by one that already is.
+ *
+ * Schema: schema/auth.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitQrSignInStartRequest
+{
+	GENERATED_BODY()
+
+	/** Key algorithm; the server's default when unset. (wire: `keyType`) */
+	TOptional<FString> KeyType;
+
+	/** The device's base64 public key; approval registers it. (wire: `publicKey`) */
+	UPROPERTY(BlueprintReadWrite, Category = "Starhermit")
+	FString PublicKey;
+
+	/** Shown to the approver, at most 64 characters. (wire: `deviceName`) */
+	TOptional<FString> DeviceName;
+
+	/** windows-x86_64, linux-x86_64, macos, android or web. (wire: `platform`) */
+	UPROPERTY(BlueprintReadWrite, Category = "Starhermit")
+	FString Platform;
+
+	/** Shown to the approver, at most 32 characters. (wire: `clientVersion`) */
+	TOptional<FString> ClientVersion;
+};
+
+/**
+ * Where a request stands.
+ *
+ * Schema: schema/auth.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitQrSignInStatus
+{
+	GENERATED_BODY()
+
+	/** pending, scanned, approved, denied or expired. (wire: `state`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString State;
+
+	/**
+	 * Why it was denied: denied, wrong_number, key_limit or key_already_registered. Empty when absent.
+	 * (wire: `reason`)
+	 */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Reason;
+
+	/** When it expires. (wire: `expiresAt`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime ExpiresAt;
+
+	/** The approving account, once approved. (wire: `account`) */
+	TOptional<FStarhermitQrSignInAccount> Account;
+};
+
+/**
+ * Asks where a request stands.
+ *
+ * Schema: schema/auth.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitQrSignInStatusRequest
+{
+	GENERATED_BODY()
+
+	/** The request. (wire: `requestId`) */
+	UPROPERTY(BlueprintReadWrite, Category = "Starhermit")
+	FString RequestId;
+
+	/** The secret StartQrSignIn returned. (wire: `pollSecret`) */
+	UPROPERTY(BlueprintReadWrite, Category = "Starhermit")
+	FString PollSecret;
+};
+
+/**
  * The game keys to read aggregates for.
  *
  * Schema: schema/catalog.py
@@ -6617,6 +8855,264 @@ struct STARHERMIT_API FStarhermitRatingSummary
 };
 
 /**
+ * A player seated beside a guild mate. Also the payload of the realtime socket's ally-joined and
+ * ally-left frames.
+ *
+ * Schema: schema/realtime.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitRealtimeAlly
+{
+	GENERATED_BODY()
+
+	/** The seat taken. (wire: `participantId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString ParticipantId;
+
+	/** The player who dropped in. (wire: `userId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString UserId;
+
+	/** The guild mate they joined. (wire: `alliedWithUserId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString AlliedWithUserId;
+
+	/** The guild they share. Empty when absent. (wire: `guildId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString GuildId;
+};
+
+/**
+ * Redeems a drop-in ticket.
+ *
+ * Schema: schema/realtime.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitRealtimeAllyJoinRequest
+{
+	GENERATED_BODY()
+
+	/** The ticket Guilds().JoinMember issued. (wire: `ticket`) */
+	UPROPERTY(BlueprintReadWrite, Category = "Starhermit")
+	FString Ticket;
+};
+
+/**
+ * One seat holder in a room: a player or an AI. Also the participant shape of the realtime
+ * socket's roster frame.
+ *
+ * Schema: schema/realtime.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitRealtimeParticipant
+{
+	GENERATED_BODY()
+
+	/** Participant id (what seat assignments refer to). (wire: `id`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Id;
+
+	/** The player's account id; empty for an AI player. Empty when absent. (wire: `userId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString UserId;
+
+	/** The name taken at join; show displayName instead. (wire: `username`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Username;
+
+	/** The name to show. (wire: `displayName`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString DisplayName;
+
+	/** Whether this seat is held by an AI player. (wire: `isAi`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	bool bIsAi = false;
+
+	/** Whether this participant hosts the room. (wire: `isHost`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	bool bIsHost = false;
+
+	/** Team index, 0-based. (wire: `team`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 Team = 0;
+
+	/** Seat index within the team, 0-based. (wire: `slot`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 Slot = 0;
+
+	/** When the seat was taken. (wire: `joinedAt`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime JoinedAt;
+
+	/** When the participant left; unset while seated. Zero ticks when absent. (wire: `leftAt`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime LeftAt;
+
+	/** Whether this seat is held by a player's AI Crew member. (wire: `isCrew`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	bool bIsCrew = false;
+
+	/** The player that crew member belongs to. Empty when absent. (wire: `crewOwnerId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString CrewOwnerId;
+};
+
+/**
+ * A room's configuration as it was created and later reconfigured.
+ *
+ * Schema: schema/realtime.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitRealtimeRoomConfig
+{
+	GENERATED_BODY()
+
+	/** Number of teams. (wire: `teamCount`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 TeamCount = 0;
+
+	/** Seats on each team. (wire: `seatsPerTeam`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 SeatsPerTeam = 0;
+
+	/**
+	 * Seconds after opening before empty seats are backfilled with AI and the match starts. (wire:
+	 * `backfillAfterSeconds`)
+	 */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 BackfillAfterSeconds = 0;
+
+	/**
+	 * AI players requested at creation. The roster, not this count, says who holds a seat. (wire:
+	 * `aiPlayers`)
+	 */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 AiPlayers = 0;
+
+	/**
+	 * Most empty seats the start-time backfill may give to AI; unset fills every empty seat, 0 starts
+	 * with them empty. (wire: `backfillAiPlayers`)
+	 */
+	TOptional<int32> BackfillAiPlayers;
+
+	/** Whether the room keeps taking players after its match starts. (wire: `joinInProgress`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	bool bJoinInProgress = false;
+
+	/** Whether seated players' guild mates may drop in beside them. (wire: `alliesMayJoin`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	bool bAlliesMayJoin = false;
+
+	/** Opaque per-game metadata the platform never interprets (JSON null when none). (wire: `metadata`) */
+	FStarhermitJsonValue Metadata;
+};
+
+/**
+ * A realtime room as a participant sees it, with its roster and join code.
+ *
+ * Schema: schema/realtime.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitRealtimeRoom
+{
+	GENERATED_BODY()
+
+	/** Room id. (wire: `id`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Id;
+
+	/** The game the room belongs to. (wire: `gameSlug`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString GameSlug;
+
+	/** The host's account id. (wire: `hostUserId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString HostUserId;
+
+	/** Lobby, Open, Playing or Closed. (wire: `status`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Status;
+
+	/**
+	 * The game session bound to the room once it started, if the game has a server backend. Empty when
+	 * absent. (wire: `gameSessionId`)
+	 */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString GameSessionId;
+
+	/** The room's configuration. (wire: `config`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FStarhermitRealtimeRoomConfig Config;
+
+	/**
+	 * Everyone who has held a seat, in join order (those who left carry leftAt). (wire:
+	 * `participants`)
+	 */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	TArray<FStarhermitRealtimeParticipant> Participants;
+
+	/** When the room was created. (wire: `createdAt`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime CreatedAt;
+
+	/** When the room was opened to quick-join. Zero ticks when absent. (wire: `openedAt`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime OpenedAt;
+
+	/** When the match started. Zero ticks when absent. (wire: `startedAt`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime StartedAt;
+
+	/** When the room closed. Zero ticks when absent. (wire: `closedAt`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FDateTime ClosedAt;
+
+	/**
+	 * The match result once submitted: {teamScores, metadata} from the host, or the game script's own
+	 * result document. (wire: `result`)
+	 */
+	FStarhermitJsonValue Result;
+
+	/** The room's display name. Empty when absent. (wire: `name`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString Name;
+
+	/**
+	 * The code that takes a seat when shared; shown only to people in the room. Empty when absent.
+	 * (wire: `joinCode`)
+	 */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString JoinCode;
+
+	/** Whether the room is listed in the room browser. (wire: `isVisible`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	bool bIsVisible = false;
+
+	/** Configuration revision; pass it as expectedRevision when updating. (wire: `revision`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	int32 Revision = 0;
+};
+
+/**
+ * The room after dropping in.
+ *
+ * Schema: schema/realtime.py
+ */
+USTRUCT(BlueprintType)
+struct STARHERMIT_API FStarhermitRealtimeAllyJoinResult
+{
+	GENERATED_BODY()
+
+	/** The room. (wire: `room`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FStarhermitRealtimeRoom Room;
+
+	/** The seat taken and who it is beside. (wire: `ally`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FStarhermitRealtimeAlly Ally;
+};
+
+/**
  * A one-time, seconds-lived credential for opening a realtime socket.
  *
  * Schema: schema/auth.py
@@ -6700,6 +9196,12 @@ struct STARHERMIT_API FStarhermitRealtimeCreateRoomRequest
 
 	/** Keep taking players after the match starts (default false). (wire: `joinInProgress`) */
 	TOptional<bool> bJoinInProgress;
+
+	/**
+	 * Let seated players' guild mates drop in, even when private or running (default false). (wire:
+	 * `alliesMayJoin`)
+	 */
+	TOptional<bool> bAlliesMayJoin;
 };
 
 /**
@@ -6802,54 +9304,6 @@ struct STARHERMIT_API FStarhermitRealtimeMatchmakingTicket
 };
 
 /**
- * One seat holder in a room: a player or an AI. Also the participant shape of the realtime
- * socket's roster frame.
- *
- * Schema: schema/realtime.py
- */
-USTRUCT(BlueprintType)
-struct STARHERMIT_API FStarhermitRealtimeParticipant
-{
-	GENERATED_BODY()
-
-	/** Participant id (what seat assignments refer to). (wire: `id`) */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	FString Id;
-
-	/** The player's account id; empty for an AI player. Empty when absent. (wire: `userId`) */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	FString UserId;
-
-	/** Display name (nickname or username, or the AI's drawn name). (wire: `username`) */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	FString Username;
-
-	/** Whether this seat is held by an AI player. (wire: `isAi`) */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	bool bIsAi = false;
-
-	/** Whether this participant hosts the room. (wire: `isHost`) */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	bool bIsHost = false;
-
-	/** Team index, 0-based. (wire: `team`) */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	int32 Team = 0;
-
-	/** Seat index within the team, 0-based. (wire: `slot`) */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	int32 Slot = 0;
-
-	/** When the seat was taken. (wire: `joinedAt`) */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	FDateTime JoinedAt;
-
-	/** When the participant left; unset while seated. Zero ticks when absent. (wire: `leftAt`) */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	FDateTime LeftAt;
-};
-
-/**
  * Takes a seat in the first room that qualifies. Every filter given must hold.
  *
  * Schema: schema/realtime.py
@@ -6882,138 +9336,6 @@ struct STARHERMIT_API FStarhermitRealtimeQuickJoinRequest
 	 * (wire: `includeInProgress`)
 	 */
 	TOptional<bool> bIncludeInProgress;
-};
-
-/**
- * A room's configuration as it was created and later reconfigured.
- *
- * Schema: schema/realtime.py
- */
-USTRUCT(BlueprintType)
-struct STARHERMIT_API FStarhermitRealtimeRoomConfig
-{
-	GENERATED_BODY()
-
-	/** Number of teams. (wire: `teamCount`) */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	int32 TeamCount = 0;
-
-	/** Seats on each team. (wire: `seatsPerTeam`) */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	int32 SeatsPerTeam = 0;
-
-	/**
-	 * Seconds after opening before empty seats are backfilled with AI and the match starts. (wire:
-	 * `backfillAfterSeconds`)
-	 */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	int32 BackfillAfterSeconds = 0;
-
-	/**
-	 * AI players requested at creation. The roster, not this count, says who holds a seat. (wire:
-	 * `aiPlayers`)
-	 */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	int32 AiPlayers = 0;
-
-	/**
-	 * Most empty seats the start-time backfill may give to AI; unset fills every empty seat, 0 starts
-	 * with them empty. (wire: `backfillAiPlayers`)
-	 */
-	TOptional<int32> BackfillAiPlayers;
-
-	/** Whether the room keeps taking players after its match starts. (wire: `joinInProgress`) */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	bool bJoinInProgress = false;
-
-	/** Opaque per-game metadata the platform never interprets (JSON null when none). (wire: `metadata`) */
-	FStarhermitJsonValue Metadata;
-};
-
-/**
- * A realtime room as a participant sees it, with its roster and join code.
- *
- * Schema: schema/realtime.py
- */
-USTRUCT(BlueprintType)
-struct STARHERMIT_API FStarhermitRealtimeRoom
-{
-	GENERATED_BODY()
-
-	/** Room id. (wire: `id`) */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	FString Id;
-
-	/** The game the room belongs to. (wire: `gameSlug`) */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	FString GameSlug;
-
-	/** The host's account id. (wire: `hostUserId`) */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	FString HostUserId;
-
-	/** Lobby, Open, Playing or Closed. (wire: `status`) */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	FString Status;
-
-	/**
-	 * The game session bound to the room once it started, if the game has a server backend. Empty when
-	 * absent. (wire: `gameSessionId`)
-	 */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	FString GameSessionId;
-
-	/** The room's configuration. (wire: `config`) */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	FStarhermitRealtimeRoomConfig Config;
-
-	/**
-	 * Everyone who has held a seat, in join order (those who left carry leftAt). (wire:
-	 * `participants`)
-	 */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	TArray<FStarhermitRealtimeParticipant> Participants;
-
-	/** When the room was created. (wire: `createdAt`) */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	FDateTime CreatedAt;
-
-	/** When the room was opened to quick-join. Zero ticks when absent. (wire: `openedAt`) */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	FDateTime OpenedAt;
-
-	/** When the match started. Zero ticks when absent. (wire: `startedAt`) */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	FDateTime StartedAt;
-
-	/** When the room closed. Zero ticks when absent. (wire: `closedAt`) */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	FDateTime ClosedAt;
-
-	/**
-	 * The match result once submitted: {teamScores, metadata} from the host, or the game script's own
-	 * result document. (wire: `result`)
-	 */
-	FStarhermitJsonValue Result;
-
-	/** The room's display name. Empty when absent. (wire: `name`) */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	FString Name;
-
-	/**
-	 * The code that takes a seat when shared; shown only to people in the room. Empty when absent.
-	 * (wire: `joinCode`)
-	 */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	FString JoinCode;
-
-	/** Whether the room is listed in the room browser. (wire: `isVisible`) */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	bool bIsVisible = false;
-
-	/** Configuration revision; pass it as expectedRevision when updating. (wire: `revision`) */
-	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
-	int32 Revision = 0;
 };
 
 /**
@@ -7172,6 +9494,9 @@ struct STARHERMIT_API FStarhermitRealtimeUpdateRoomRequest
 
 	/** Start or stop taking players mid-match. (wire: `joinInProgress`) */
 	TOptional<bool> bJoinInProgress;
+
+	/** Start or stop letting guild mates drop in. (wire: `alliesMayJoin`) */
+	TOptional<bool> bAlliesMayJoin;
 };
 
 /**
@@ -8386,6 +10711,14 @@ struct STARHERMIT_API FStarhermitVoiceParticipant
 	/** When they joined. (wire: `joinedAt`) */
 	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
 	FDateTime JoinedAt;
+
+	/** Whether this is an AI Crew member. (wire: `isCrew`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	bool bIsCrew = false;
+
+	/** The player a crew member belongs to. Empty when absent. (wire: `crewOwnerId`) */
+	UPROPERTY(BlueprintReadOnly, Category = "Starhermit")
+	FString CrewOwnerId;
 };
 
 /**
@@ -8704,12 +11037,21 @@ STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhe
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsBand& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsCount& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsDistribution& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsItemSales& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsLanguages& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsMatchSize& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsMatches& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsMatchesPoint& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsMatchmaking& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsMonetization& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsMoneyDay& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsOverview& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsPerformance& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsPerformanceDisplay& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsPerformanceGpu& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsPerformanceProfile& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsPerformanceRuntime& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsPerformanceTotals& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsPlayers& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsPlayersPoint& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsPlaytime& Out);
@@ -8720,9 +11062,14 @@ STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhe
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsRetention& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsRetentionCell& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsRetentionCohort& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsSales& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsStability& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsStabilityPoint& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAnalyticsStars& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAotBuild& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAotModule& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAotStagedUpdate& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAotStatus& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAuthTokens& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitAvatarUpload& Out);
 STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitAvatarUpload& Value);
@@ -8733,6 +11080,7 @@ STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhe
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitBrowserGameBlockedRemoteObject& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitBrowserGameBundleResult& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitBrowserGameEloReset& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitBrowserGameExternalLink& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitBrowserGameFolderUpload& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitBrowserGameGitHubLink& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitBrowserGameHosting& Out);
@@ -8741,6 +11089,9 @@ STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhe
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitBrowserGameLink& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitBrowserGameMissingRemoteObject& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitBrowserGameOwnerPass& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitBrowserGamePreview& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitBrowserGamePreviewGap& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitBrowserGamePreviewImage& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitBrowserGameReleaseNotes& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitBrowserGameRemoteLimits& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitBrowserGameRemoteObjectPrune& Out);
@@ -8783,6 +11134,15 @@ STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhe
 STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitCreateBrowserGameAchievementRequest& Value);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitCreateBrowserGameLeaderboardRequest& Out);
 STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitCreateBrowserGameLeaderboardRequest& Value);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitCrewBillingStoppedEvent& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitCrewCreateRequest& Out);
+STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitCrewCreateRequest& Value);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitCrewMember& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitCrewSession& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitCrewSessionRequest& Out);
+STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitCrewSessionRequest& Value);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitCrewUpdateRequest& Out);
+STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitCrewUpdateRequest& Value);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitEmailedKeyRevocationResult& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitEngineNativeRelease& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitEngineRelease& Out);
@@ -8813,6 +11173,7 @@ STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FSt
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGameInviteLists& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGameLaunchToken& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGameLeaderboardDefinition& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGameLinkCheck& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGameLinkedAchievement& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGameLinkedAchievements& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGameMatchmakingDiagnostics& Out);
@@ -8837,6 +11198,7 @@ STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhe
 STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitGameSettingValue& Value);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGameSettingsUpdate& Out);
 STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitGameSettingsUpdate& Value);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGameSignInAvailability& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGameSignInCompleteRequest& Out);
 STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitGameSignInCompleteRequest& Value);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGameSignInRedirect& Out);
@@ -8846,6 +11208,22 @@ STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FSt
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGameWebhookDiagnostics& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGameWebhookEndpoint& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGameWriteBufferDiagnostics& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGuild& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGuildCreateRequest& Out);
+STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitGuildCreateRequest& Value);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGuildInvite& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGuildInviteSender& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGuildJoin& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGuildMember& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGuildMembershipEvent& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGuildPresence& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGuildRoleRequest& Out);
+STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitGuildRoleRequest& Value);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGuildSummary& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGuildUpdateRequest& Out);
+STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitGuildUpdateRequest& Value);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitGuildUserRequest& Out);
+STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitGuildUserRequest& Value);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitIdentityLinkConfirmation& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitKeyRevocationRequest& Out);
 STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitKeyRevocationRequest& Value);
@@ -8889,6 +11267,40 @@ STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhe
 STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitModerationTriageInput& Value);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitMyReport& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitOAuthProvider& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPerformanceCandidate& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPerformanceDisplay& Out);
+STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitPerformanceDisplay& Value);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPerformanceGraphics& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPerformanceNormalizedSystem& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPerformanceProfile& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPerformanceProfileRequest& Out);
+STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitPerformanceProfileRequest& Value);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPerformanceRecommendation& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPerformanceRecommendationRequest& Out);
+STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitPerformanceRecommendationRequest& Value);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPerformanceSample& Out);
+STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitPerformanceSample& Value);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPerformanceSystem& Out);
+STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitPerformanceSystem& Value);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPerformanceTiming& Out);
+STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitPerformanceTiming& Value);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPluckAccessGrant& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPluckAccessPriceRequest& Out);
+STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitPluckAccessPriceRequest& Value);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPluckBalance& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPluckBuyAccessRequest& Out);
+STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitPluckBuyAccessRequest& Value);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPluckGameAccess& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPluckHistoryEntry& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPluckHistoryPage& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPluckItem& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPluckItemRequest& Out);
+STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitPluckItemRequest& Value);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPluckOrder& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPluckOrderCreate& Out);
+STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitPluckOrderCreate& Value);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPreviewBrowserGameRequest& Out);
+STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitPreviewBrowserGameRequest& Value);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPublicKeyChallenge& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPublicKeyChallengeCompletion& Out);
 STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitPublicKeyChallengeCompletion& Value);
@@ -8898,6 +11310,7 @@ STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FSt
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPublicKeyRegistrationReceipt& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPublicKeyRegistrationRequest& Out);
 STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitPublicKeyRegistrationRequest& Value);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPublicKeyRegistrationStatus& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPublicKeyRegistrationVerified& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPublicKeyRevocation& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPublicKeySignIn& Out);
@@ -8918,12 +11331,29 @@ STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FSt
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPublisherUploadRequest& Out);
 STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitPublisherUploadRequest& Value);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitPublisherUploadTarget& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitQrSignInAccount& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitQrSignInApproval& Out);
+STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitQrSignInApproval& Value);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitQrSignInDenial& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitQrSignInRequestReference& Out);
+STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitQrSignInRequestReference& Value);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitQrSignInScan& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitQrSignInStart& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitQrSignInStartRequest& Out);
+STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitQrSignInStartRequest& Value);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitQrSignInStatus& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitQrSignInStatusRequest& Out);
+STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitQrSignInStatusRequest& Value);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitRatingQuery& Out);
 STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitRatingQuery& Value);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitRatingReview& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitRatingSubmission& Out);
 STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitRatingSubmission& Value);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitRatingSummary& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitRealtimeAlly& Out);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitRealtimeAllyJoinRequest& Out);
+STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitRealtimeAllyJoinRequest& Value);
+STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitRealtimeAllyJoinResult& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitRealtimeConnectionTicket& Out);
 STARHERMIT_API void StarhermitReadJson(const FStarhermitJsonValue& Json, FStarhermitRealtimeCreateInviteRequest& Out);
 STARHERMIT_API void StarhermitWriteJson(FStarhermitJsonWriter& Writer, const FStarhermitRealtimeCreateInviteRequest& Value);

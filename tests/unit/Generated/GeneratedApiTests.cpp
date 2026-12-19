@@ -403,6 +403,21 @@ TEST(GeneratedOps, analytics_getMatchmaking)
 	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
 }
 
+TEST(GeneratedOps, analytics_getMonetization)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"from\":\"s\",\"to\":\"s\",\"currency\":\"s\",\"purchases\":7,\"payingPlayers\":7,\"activePlayers\":7,\"conversion\":1.5,\"gross\":9007199254740993,\"fee\":9007199254740993,\"net\":9007199254740993,\"revenuePerPayingPlayer\":1.5,\"items\":[{\"itemKey\":\"s\",\"units\":7,\"gross\":9007199254740993,\"net\":9007199254740993}],\"days\":[{\"day\":\"s\",\"units\":7,\"gross\":9007199254740993,\"fee\":9007199254740993,\"net\":9007199254740993}]}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->BrowserGames().GetAnalyticsMonetization(TEXT("id0"), [&](const TStarhermitResult<FStarhermitAnalyticsMonetization>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/github-games/id0/analytics/monetization"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
 TEST(GeneratedOps, analytics_getOverview)
 {
 	FGeneratedHarness H;
@@ -415,6 +430,21 @@ TEST(GeneratedOps, analytics_getOverview)
 	REQUIRE(H.Transport->Sent.Num() == 1);
 	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
 	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/github-games/id0/analytics/overview"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, analytics_getPerformance)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"gameUpdatedAt\":\"2026-01-02T03:04:05Z\",\"totals\":{\"profiles\":7,\"environments\":7,\"samples\":9007199254740993,\"samplesSinceUpdate\":9007199254740993,\"frameAvgMs\":1.5,\"frameP95Ms\":1.5,\"scriptAvgMs\":1.5,\"scriptP95Ms\":1.5,\"renderP95Ms\":1.5,\"cappedShare\":1.5},\"byRuntime\":[{\"runtime\":\"s\",\"environments\":7,\"samples\":9007199254740993,\"samplesSinceUpdate\":9007199254740993,\"frameAvgMs\":1.5,\"frameP95Ms\":1.5,\"scriptAvgMs\":1.5,\"scriptP95Ms\":1.5,\"renderP95Ms\":1.5,\"cpuLoad\":1.5,\"gpuLoad\":1.5,\"cappedShare\":1.5}],\"byGpu\":[{\"gpu\":\"s\",\"runtime\":\"s\",\"environments\":7,\"samples\":9007199254740993,\"samplesSinceUpdate\":9007199254740993,\"frameAvgMs\":1.5,\"frameP95Ms\":1.5,\"scriptAvgMs\":1.5,\"scriptP95Ms\":1.5,\"renderP95Ms\":1.5,\"cpuLoad\":1.5,\"gpuLoad\":1.5,\"cappedShare\":1.5}],\"byDisplay\":[{\"displayClass\":\"s\",\"environments\":7,\"samples\":9007199254740993,\"samplesSinceUpdate\":9007199254740993,\"frameAvgMs\":1.5,\"frameP95Ms\":1.5,\"scriptAvgMs\":1.5,\"scriptP95Ms\":1.5,\"renderP95Ms\":1.5,\"cpuLoad\":1.5,\"gpuLoad\":1.5,\"cappedShare\":1.5}],\"slowest\":[{\"profileId\":\"s\",\"runtime\":\"s\",\"cpu\":\"s\",\"cpuCores\":7,\"gpu\":\"s\",\"memoryGb\":7,\"browser\":\"s\",\"displayClass\":\"s\",\"refreshHz\":7,\"graphicsApi\":\"s\",\"engineVersion\":\"s\",\"settings\":{\"k\":1},\"samples\":9007199254740993,\"frameAvgMs\":1.5,\"frameP95Ms\":1.5,\"scriptAvgMs\":1.5,\"scriptP95Ms\":1.5,\"renderP95Ms\":1.5,\"heldCapFps\":7}],\"scriptHeavy\":[{\"profileId\":\"s\",\"runtime\":\"s\",\"cpu\":\"s\",\"cpuCores\":7,\"gpu\":\"s\",\"memoryGb\":7,\"browser\":\"s\",\"displayClass\":\"s\",\"refreshHz\":7,\"graphicsApi\":\"s\",\"engineVersion\":\"s\",\"settings\":{\"k\":1},\"samples\":9007199254740993,\"frameAvgMs\":1.5,\"frameP95Ms\":1.5,\"scriptAvgMs\":1.5,\"scriptP95Ms\":1.5,\"renderP95Ms\":1.5,\"heldCapFps\":7}]}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->BrowserGames().GetAnalyticsPerformance(TEXT("id0"), [&](const TStarhermitResult<FStarhermitAnalyticsPerformance>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/github-games/id0/analytics/performance"), ESearchCase::CaseSensitive));
 	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
 }
 
@@ -478,6 +508,21 @@ TEST(GeneratedOps, analytics_getRetention)
 	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
 }
 
+TEST(GeneratedOps, analytics_getSales)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"from\":\"s\",\"to\":\"s\",\"currency\":\"s\",\"currentPrice\":9007199254740993,\"units\":7,\"gross\":9007199254740993,\"fee\":9007199254740993,\"net\":9007199254740993,\"days\":[{\"day\":\"s\",\"units\":7,\"gross\":9007199254740993,\"fee\":9007199254740993,\"net\":9007199254740993}]}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->BrowserGames().GetAnalyticsSales(TEXT("id0"), [&](const TStarhermitResult<FStarhermitAnalyticsSales>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/github-games/id0/analytics/sales"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
 TEST(GeneratedOps, analytics_getStability)
 {
 	FGeneratedHarness H;
@@ -491,6 +536,23 @@ TEST(GeneratedOps, analytics_getStability)
 	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
 	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/github-games/id0/analytics/stability"), ESearchCase::CaseSensitive));
 	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, auth_approveQrSignIn)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"publicKey\":{\"id\":\"00000000-0000-0000-0000-000000000001\",\"keyType\":\"s\",\"keyData\":\"s\",\"label\":\"s\",\"fingerprint\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"isRevoked\":true,\"revokedAt\":\"2026-01-02T03:04:05Z\",\"lastUsedAt\":\"2026-01-02T03:04:05Z\",\"lastUsedIp\":\"s\",\"lastUsedUserAgent\":\"s\",\"lastUsedLocation\":\"s\",\"metadata\":\"s\",\"origin\":\"s\",\"approvedByKeyId\":\"00000000-0000-0000-0000-000000000001\"}}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Auth().ApproveQrSignIn(FStarhermitQrSignInApproval(), [&](const TStarhermitResult<FStarhermitAccountPublicKey>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/auth/qr/approve"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+	FStarhermitJsonValue SentBody;
+	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
 }
 
 TEST(GeneratedOps, auth_beginPublicKeyRegistration)
@@ -574,6 +636,38 @@ TEST(GeneratedOps, auth_confirmKeyRevocation)
 	CHECK(H.Transport->Header(0, TEXT("Authorization")).IsEmpty());
 }
 
+TEST(GeneratedOps, auth_denyQrSignIn)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"state\":\"s\"}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Auth().DenyQrSignIn(FStarhermitQrSignInRequestReference(), [&](const TStarhermitResult<FStarhermitQrSignInDenial>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/auth/qr/deny"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+	FStarhermitJsonValue SentBody;
+	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
+}
+
+TEST(GeneratedOps, auth_getGameSignInAvailability)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"available\":true}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Auth().GetGameSignInAvailability(TEXT("gameId0"), [&](const TStarhermitResult<FStarhermitGameSignInAvailability>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/auth/games/gameId0/sign-in/availability"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).IsEmpty());
+}
+
 TEST(GeneratedOps, auth_getOAuthProviders)
 {
 	FGeneratedHarness H;
@@ -586,6 +680,38 @@ TEST(GeneratedOps, auth_getOAuthProviders)
 	REQUIRE(H.Transport->Sent.Num() == 1);
 	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
 	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/auth/oauth/providers"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).IsEmpty());
+}
+
+TEST(GeneratedOps, auth_getQrSignInStatus)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"state\":\"s\",\"reason\":\"s\",\"expiresAt\":\"2026-01-02T03:04:05Z\",\"account\":{\"username\":\"s\",\"displayName\":\"s\"}}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Auth().GetQrSignInStatus(FStarhermitQrSignInStatusRequest(), [&](const TStarhermitResult<FStarhermitQrSignInStatus>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/auth/qr/status"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).IsEmpty());
+	FStarhermitJsonValue SentBody;
+	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
+}
+
+TEST(GeneratedOps, auth_getRegistrationStatus)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"status\":\"s\"}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Auth().GetRegistrationStatus(TEXT("registrationId0"), [&](const TStarhermitResult<FStarhermitPublicKeyRegistrationStatus>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/auth/public-key/register/registrationId0"), ESearchCase::CaseSensitive));
 	CHECK(H.Transport->Header(0, TEXT("Authorization")).IsEmpty());
 }
 
@@ -667,6 +793,40 @@ TEST(GeneratedOps, auth_requestKeyRevocation)
 	REQUIRE(H.Transport->Sent.Num() == 1);
 	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
 	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/auth/public-key/revoke-request"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).IsEmpty());
+	FStarhermitJsonValue SentBody;
+	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
+}
+
+TEST(GeneratedOps, auth_scanQrSignIn)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"state\":\"s\",\"platform\":\"s\",\"deviceName\":\"s\",\"clientVersion\":\"s\",\"requestedAt\":\"2026-01-02T03:04:05Z\",\"expiresAt\":\"2026-01-02T03:04:05Z\",\"ip\":\"s\",\"location\":\"s\",\"userAgent\":\"s\",\"sameNetwork\":true}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Auth().ScanQrSignIn(FStarhermitQrSignInRequestReference(), [&](const TStarhermitResult<FStarhermitQrSignInScan>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/auth/qr/scan"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+	FStarhermitJsonValue SentBody;
+	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
+}
+
+TEST(GeneratedOps, auth_startQrSignIn)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"requestId\":\"s\",\"pollSecret\":\"s\",\"matchNumber\":7,\"expiresAt\":\"2026-01-02T03:04:05Z\",\"pollIntervalSeconds\":7}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Auth().StartQrSignIn(FStarhermitQrSignInStartRequest(), [&](const TStarhermitResult<FStarhermitQrSignInStart>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/auth/qr/start"), ESearchCase::CaseSensitive));
 	CHECK(H.Transport->Header(0, TEXT("Authorization")).IsEmpty());
 	FStarhermitJsonValue SentBody;
 	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
@@ -888,6 +1048,21 @@ TEST(GeneratedOps, browserGames_deleteLeaderboard)
 	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
 }
 
+TEST(GeneratedOps, browserGames_deletePluckItem)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Empty(204));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->BrowserGames().DeletePluckItem(TEXT("gameId0"), TEXT("key1"), [&](const TStarhermitResult<FStarhermitNoContent>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("DELETE"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/github-games/gameId0/plucks/items/key1"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
 TEST(GeneratedOps, browserGames_deleteReport)
 {
 	FGeneratedHarness H;
@@ -900,6 +1075,21 @@ TEST(GeneratedOps, browserGames_deleteReport)
 	REQUIRE(H.Transport->Sent.Num() == 1);
 	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("DELETE"));
 	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/github-games/id0/reports/reportId1"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, browserGames_discardStagedUpdate)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Empty(204));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->BrowserGames().DiscardStagedUpdate(TEXT("id0"), [&](const TStarhermitResult<FStarhermitNoContent>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("DELETE"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/github-games/id0/aot/staged"), ESearchCase::CaseSensitive));
 	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
 }
 
@@ -945,6 +1135,21 @@ TEST(GeneratedOps, browserGames_getAchievements)
 	REQUIRE(H.Transport->Sent.Num() == 1);
 	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
 	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/github-games/id0/achievements"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, browserGames_getAotStatus)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"enabled\":true,\"modules\":[{\"path\":\"s\",\"wasmSha256\":\"s\",\"builds\":[{}]}],\"staged\":{\"state\":\"s\",\"kind\":\"s\",\"commitSha\":\"s\",\"engineVersion\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"promoteBy\":\"2026-01-02T03:04:05Z\",\"unfinished\":7,\"lastError\":\"s\",\"modules\":[{\"path\":\"s\",\"wasmSha256\":\"s\",\"builds\":[{}]}]}}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->BrowserGames().GetAotStatus(TEXT("id0"), [&](const TStarhermitResult<FStarhermitAotStatus>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/github-games/id0/aot"), ESearchCase::CaseSensitive));
 	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
 }
 
@@ -1113,6 +1318,21 @@ TEST(GeneratedOps, browserGames_getLimits)
 	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
 }
 
+TEST(GeneratedOps, browserGames_getLinks)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("[{\"id\":\"s\",\"url\":\"s\",\"status\":\"s\",\"autoReason\":\"s\",\"note\":\"s\"}]")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->BrowserGames().GetLinks(TEXT("id0"), [&](const TStarhermitResult<TArray<FStarhermitBrowserGameExternalLink>>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/github-games/id0/links"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
 TEST(GeneratedOps, browserGames_getOutgoingTransfers)
 {
 	FGeneratedHarness H;
@@ -1125,6 +1345,36 @@ TEST(GeneratedOps, browserGames_getOutgoingTransfers)
 	REQUIRE(H.Transport->Sent.Num() == 1);
 	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
 	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/github-games/transfers/outgoing"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, browserGames_getPluckItems)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("[{\"key\":\"s\",\"name\":\"s\",\"price\":9007199254740993,\"active\":true}]")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->BrowserGames().GetPluckItems(TEXT("gameId0"), [&](const TStarhermitResult<TArray<FStarhermitPluckItem>>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/github-games/gameId0/plucks/items"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, browserGames_getPluckSales)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameId\":\"00000000-0000-0000-0000-000000000001\",\"gameName\":\"s\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"itemKey\":\"s\",\"itemName\":\"s\",\"price\":9007199254740993,\"status\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"expiresAt\":\"2026-01-02T03:04:05Z\",\"completedAt\":\"2026-01-02T03:04:05Z\",\"transactionId\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"note\":\"s\",\"deliveredAt\":\"2026-01-02T03:04:05Z\"}]")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->BrowserGames().GetPluckSales(TEXT("gameId0"), [&](const TStarhermitResult<TArray<FStarhermitPluckOrder>>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/github-games/gameId0/plucks/sales"), ESearchCase::CaseSensitive));
 	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
 }
 
@@ -1263,6 +1513,38 @@ TEST(GeneratedOps, browserGames_listRemoved)
 	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
 }
 
+TEST(GeneratedOps, browserGames_preview)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"kind\":\"s\",\"url\":\"s\",\"displayName\":\"s\",\"launchPath\":\"s\",\"hasManifest\":true,\"cover\":{\"contentType\":\"s\",\"base64\":\"s\"},\"icon\":{\"contentType\":\"s\",\"base64\":\"s\"},\"missing\":[{\"item\":\"s\",\"message\":\"s\",\"docsUrl\":\"s\"}]}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->BrowserGames().Preview(FStarhermitPreviewBrowserGameRequest(), [&](const TStarhermitResult<FStarhermitBrowserGamePreview>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/github-games/preview"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+	FStarhermitJsonValue SentBody;
+	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
+}
+
+TEST(GeneratedOps, browserGames_promoteStagedUpdate)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"enabled\":true,\"modules\":[{\"path\":\"s\",\"wasmSha256\":\"s\",\"builds\":[{}]}],\"staged\":{\"state\":\"s\",\"kind\":\"s\",\"commitSha\":\"s\",\"engineVersion\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"promoteBy\":\"2026-01-02T03:04:05Z\",\"unfinished\":7,\"lastError\":\"s\",\"modules\":[{\"path\":\"s\",\"wasmSha256\":\"s\",\"builds\":[{}]}]}}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->BrowserGames().PromoteStagedUpdate(TEXT("id0"), [&](const TStarhermitResult<FStarhermitAotStatus>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/github-games/id0/aot/staged/promote"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
 TEST(GeneratedOps, browserGames_pruneRemoteObjects)
 {
 	FGeneratedHarness H;
@@ -1276,6 +1558,23 @@ TEST(GeneratedOps, browserGames_pruneRemoteObjects)
 	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
 	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/github-games/id0/remote-objects/prune"), ESearchCase::CaseSensitive));
 	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, browserGames_putPluckItem)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"key\":\"s\",\"name\":\"s\",\"price\":9007199254740993,\"active\":true}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->BrowserGames().PutPluckItem(TEXT("gameId0"), TEXT("key1"), FStarhermitPluckItemRequest(), [&](const TStarhermitResult<FStarhermitPluckItem>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("PUT"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/github-games/gameId0/plucks/items/key1"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+	FStarhermitJsonValue SentBody;
+	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
 }
 
 TEST(GeneratedOps, browserGames_putRemoteObject)
@@ -1321,6 +1620,23 @@ TEST(GeneratedOps, browserGames_restore)
 	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
 	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/github-games/id0/restore"), ESearchCase::CaseSensitive));
 	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, browserGames_setAccessPrice)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"gameId\":\"00000000-0000-0000-0000-000000000001\",\"price\":9007199254740993,\"hasAccess\":true,\"isOwner\":true,\"symbol\":\"s\"}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->BrowserGames().SetAccessPrice(TEXT("gameId0"), FStarhermitPluckAccessPriceRequest(), [&](const TStarhermitResult<FStarhermitPluckGameAccess>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("PUT"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/github-games/gameId0/plucks/access-price"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+	FStarhermitJsonValue SentBody;
+	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
 }
 
 TEST(GeneratedOps, browserGames_setCoverArt)
@@ -1479,7 +1795,7 @@ TEST(GeneratedOps, browserGames_updateLeaderboard)
 TEST(GeneratedOps, browserGames_uploadBundle)
 {
 	FGeneratedHarness H;
-	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"clientPublished\":true,\"serverImageLoaded\":true,\"imageDigest\":\"s\",\"bytesReceived\":9007199254740993,\"mode\":\"s\",\"filesRemoved\":7,\"engineVersion\":\"s\",\"deployWarning\":\"s\"}")));
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"clientPublished\":true,\"serverImageLoaded\":true,\"imageDigest\":\"s\",\"bytesReceived\":9007199254740993,\"mode\":\"s\",\"filesRemoved\":7,\"engineVersion\":\"s\",\"deployWarning\":\"s\",\"staged\":true,\"promoteBy\":\"2026-01-02T03:04:05Z\",\"aotBuildsWaiting\":7}")));
 	bool bCalled = false;
 	bool bOk = false;
 	H.Apis->BrowserGames().UploadBundle(TEXT("id0"), TArray<uint8>{1, 2, 3}, TEXT("application/octet-stream"), [&](const TStarhermitResult<FStarhermitBrowserGameBundleResult>& Result) { bCalled = true; bOk = Result.IsOk(); });
@@ -1850,6 +2166,147 @@ TEST(GeneratedOps, cloudSaves_upload)
 	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
 }
 
+TEST(GeneratedOps, crew_clearAvatar)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Empty(204));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Crew().ClearAvatar(TEXT("id0"), [&](const TStarhermitResult<FStarhermitNoContent>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("DELETE"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/crew/id0/avatar"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, crew_create)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"nickname\":\"s\",\"prompt\":\"s\",\"voice\":{\"k\":1},\"runner\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"updatedAt\":\"2026-01-02T03:04:05Z\",\"avatarUpdatedAt\":\"2026-01-02T03:04:05Z\"}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Crew().Create(FStarhermitCrewCreateRequest(), [&](const TStarhermitResult<FStarhermitCrewMember>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/crew"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+	FStarhermitJsonValue SentBody;
+	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
+}
+
+TEST(GeneratedOps, crew_createSession)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"token\":\"s\",\"expiresIn\":7,\"crewId\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"displayName\":\"s\",\"gameSlug\":\"s\"}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Crew().CreateSession(TEXT("id0"), FStarhermitCrewSessionRequest(), [&](const TStarhermitResult<FStarhermitCrewSession>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/crew/id0/session"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+	FStarhermitJsonValue SentBody;
+	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
+}
+
+TEST(GeneratedOps, crew_delete)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Empty(204));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Crew().Delete(TEXT("id0"), [&](const TStarhermitResult<FStarhermitNoContent>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("DELETE"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/crew/id0"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, crew_get)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"nickname\":\"s\",\"prompt\":\"s\",\"voice\":{\"k\":1},\"runner\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"updatedAt\":\"2026-01-02T03:04:05Z\",\"avatarUpdatedAt\":\"2026-01-02T03:04:05Z\"}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Crew().Get(TEXT("id0"), [&](const TStarhermitResult<FStarhermitCrewMember>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/crew/id0"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, crew_getAvatar)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("bytes")).Header(TEXT("Content-Type"), TEXT("application/octet-stream")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Crew().GetAvatar(TEXT("id0"), [&](const TStarhermitResult<FStarhermitBinary>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/crew/id0/avatar"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).IsEmpty());
+}
+
+TEST(GeneratedOps, crew_list)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"nickname\":\"s\",\"prompt\":\"s\",\"voice\":{\"k\":1},\"runner\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"updatedAt\":\"2026-01-02T03:04:05Z\",\"avatarUpdatedAt\":\"2026-01-02T03:04:05Z\"}]")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Crew().List([&](const TStarhermitResult<TArray<FStarhermitCrewMember>>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/crew"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, crew_setAvatar)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Empty(204));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Crew().SetAvatar(TEXT("id0"), TArray<uint8>{1, 2, 3}, TEXT("application/octet-stream"), [&](const TStarhermitResult<FStarhermitNoContent>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("PUT"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/crew/id0/avatar"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, crew_update)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"nickname\":\"s\",\"prompt\":\"s\",\"voice\":{\"k\":1},\"runner\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"updatedAt\":\"2026-01-02T03:04:05Z\",\"avatarUpdatedAt\":\"2026-01-02T03:04:05Z\"}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Crew().Update(TEXT("id0"), FStarhermitCrewUpdateRequest(), [&](const TStarhermitResult<FStarhermitCrewMember>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("PATCH"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/crew/id0"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+	FStarhermitJsonValue SentBody;
+	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
+}
+
 TEST(GeneratedOps, engine_getRelease)
 {
 	FGeneratedHarness H;
@@ -2002,6 +2459,21 @@ TEST(GeneratedOps, gameServer_authenticate)
 	CHECK(H.Transport->Header(0, TEXT("Authorization")).IsEmpty());
 }
 
+TEST(GeneratedOps, gameServer_getPluckOrders)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameId\":\"00000000-0000-0000-0000-000000000001\",\"gameName\":\"s\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"itemKey\":\"s\",\"itemName\":\"s\",\"price\":9007199254740993,\"status\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"expiresAt\":\"2026-01-02T03:04:05Z\",\"completedAt\":\"2026-01-02T03:04:05Z\",\"transactionId\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"note\":\"s\",\"deliveredAt\":\"2026-01-02T03:04:05Z\"}]")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->GameServer(TEXT("slug0")).GetPluckOrders([&](const TStarhermitResult<TArray<FStarhermitPluckOrder>>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/games/slug0/server/plucks/orders"), ESearchCase::CaseSensitive));
+	CHECK_EQ(H.Transport->Header(0, TEXT("Authorization")), TEXT("Bearer launch-token"));
+}
+
 TEST(GeneratedOps, gameServer_getSession)
 {
 	FGeneratedHarness H;
@@ -2062,6 +2534,21 @@ TEST(GeneratedOps, games_cancelMatchmaking)
 	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
 }
 
+TEST(GeneratedOps, games_checkLink)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"s\",\"url\":\"s\",\"status\":\"s\"}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Game(TEXT("slug0")).CheckLink(TEXT("id1"), [&](const TStarhermitResult<FStarhermitGameLinkCheck>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/games/slug0/links/id1"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
 TEST(GeneratedOps, games_createAiSession)
 {
 	FGeneratedHarness H;
@@ -2089,6 +2576,23 @@ TEST(GeneratedOps, games_createInvite)
 	REQUIRE(H.Transport->Sent.Num() == 1);
 	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
 	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/games/slug0/invites"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+	FStarhermitJsonValue SentBody;
+	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
+}
+
+TEST(GeneratedOps, games_createPluckOrder)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameId\":\"00000000-0000-0000-0000-000000000001\",\"gameName\":\"s\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"itemKey\":\"s\",\"itemName\":\"s\",\"price\":9007199254740993,\"status\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"expiresAt\":\"2026-01-02T03:04:05Z\",\"completedAt\":\"2026-01-02T03:04:05Z\",\"transactionId\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"note\":\"s\",\"deliveredAt\":\"2026-01-02T03:04:05Z\"}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Game(TEXT("slug0")).CreatePluckOrder(FStarhermitPluckOrderCreate(), [&](const TStarhermitResult<FStarhermitPluckOrder>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/games/slug0/plucks/orders"), ESearchCase::CaseSensitive));
 	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
 	FStarhermitJsonValue SentBody;
 	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
@@ -2398,6 +2902,68 @@ TEST(GeneratedOps, games_getPendingInvites)
 	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
 }
 
+TEST(GeneratedOps, games_getPerformanceRecommendation)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"environmentId\":\"s\",\"targetFps\":7,\"recommended\":{\"profileId\":\"s\",\"settings\":{\"k\":1},\"frameP95Ms\":1.5,\"heldCapFps\":7,\"samples\":9007199254740993,\"source\":\"s\",\"displayClass\":\"s\"},\"candidates\":[{\"profileId\":\"s\",\"settings\":{\"k\":1},\"frameP95Ms\":1.5,\"heldCapFps\":7,\"samples\":9007199254740993,\"source\":\"s\",\"displayClass\":\"s\"}]}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Game(TEXT("slug0")).GetPerformanceRecommendation(FStarhermitPerformanceRecommendationRequest(), [&](const TStarhermitResult<FStarhermitPerformanceRecommendation>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/games/slug0/performance/recommendation"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+	FStarhermitJsonValue SentBody;
+	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
+}
+
+TEST(GeneratedOps, games_getPluckAccess)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"gameId\":\"00000000-0000-0000-0000-000000000001\",\"price\":9007199254740993,\"hasAccess\":true,\"isOwner\":true,\"symbol\":\"s\"}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Game(TEXT("slug0")).GetPluckAccess([&](const TStarhermitResult<FStarhermitPluckGameAccess>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/games/slug0/plucks/access"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, games_getPluckItems)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("[{\"key\":\"s\",\"name\":\"s\",\"price\":9007199254740993,\"active\":true}]")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Game(TEXT("slug0")).GetPluckItems([&](const TStarhermitResult<TArray<FStarhermitPluckItem>>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/games/slug0/plucks/items"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, games_getPluckOrder)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameId\":\"00000000-0000-0000-0000-000000000001\",\"gameName\":\"s\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"itemKey\":\"s\",\"itemName\":\"s\",\"price\":9007199254740993,\"status\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"expiresAt\":\"2026-01-02T03:04:05Z\",\"completedAt\":\"2026-01-02T03:04:05Z\",\"transactionId\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"note\":\"s\",\"deliveredAt\":\"2026-01-02T03:04:05Z\"}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Game(TEXT("slug0")).GetPluckOrder(TEXT("orderId1"), [&](const TStarhermitResult<FStarhermitPluckOrder>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/games/slug0/plucks/orders/orderId1"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
 TEST(GeneratedOps, games_getQueues)
 {
 	FGeneratedHarness H;
@@ -2586,6 +3152,40 @@ TEST(GeneratedOps, games_putSettings)
 	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
 }
 
+TEST(GeneratedOps, games_recordPerformanceSample)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Empty(204));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Game(TEXT("slug0")).RecordPerformanceSample(FStarhermitPerformanceSample(), [&](const TStarhermitResult<FStarhermitNoContent>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/games/slug0/performance/samples"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+	FStarhermitJsonValue SentBody;
+	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
+}
+
+TEST(GeneratedOps, games_registerPerformanceProfile)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"profileId\":\"s\",\"environmentId\":\"s\",\"system\":{\"runtime\":\"s\",\"cpu\":\"s\",\"cpuCores\":7,\"gpu\":\"s\",\"memoryGb\":7,\"browser\":\"s\",\"displayClass\":\"s\",\"refreshHz\":7,\"graphicsApi\":\"s\",\"deviceKind\":\"s\",\"gpuTflops\":1.5,\"gpuMemoryGb\":7,\"unifiedMemory\":true},\"graphics\":{\"schema\":7,\"level\":\"s\",\"trim\":7,\"vector\":{\"k\":1}}}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Game(TEXT("slug0")).RegisterPerformanceProfile(FStarhermitPerformanceProfileRequest(), [&](const TStarhermitResult<FStarhermitPerformanceProfile>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/games/slug0/performance/profiles"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+	FStarhermitJsonValue SentBody;
+	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
+}
+
 TEST(GeneratedOps, games_resumeWebhook)
 {
 	FGeneratedHarness H;
@@ -2599,6 +3199,316 @@ TEST(GeneratedOps, games_resumeWebhook)
 	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
 	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/games/slug0/webhooks/endpointId1/resume"), ESearchCase::CaseSensitive));
 	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, guilds_acceptInvite)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"s\",\"tag\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"logoUpdatedAt\":\"2026-01-02T03:04:05Z\",\"memberCount\":7,\"myRole\":\"s\",\"members\":[{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"displayName\":\"s\",\"role\":\"s\",\"joinedAt\":\"2026-01-02T03:04:05Z\"}]}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Guilds().AcceptInvite(TEXT("inviteId0"), [&](const TStarhermitResult<FStarhermitGuild>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/guild-invites/inviteId0/accept"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, guilds_cancelInvite)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Empty(204));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Guilds().CancelInvite(TEXT("id0"), TEXT("inviteId1"), [&](const TStarhermitResult<FStarhermitNoContent>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("DELETE"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/guilds/id0/invites/inviteId1"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, guilds_clearLogo)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Empty(204));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Guilds().ClearLogo(TEXT("id0"), [&](const TStarhermitResult<FStarhermitNoContent>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("DELETE"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/guilds/id0/logo"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, guilds_create)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"s\",\"tag\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"logoUpdatedAt\":\"2026-01-02T03:04:05Z\",\"memberCount\":7,\"myRole\":\"s\",\"members\":[{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"displayName\":\"s\",\"role\":\"s\",\"joinedAt\":\"2026-01-02T03:04:05Z\"}]}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Guilds().Create(FStarhermitGuildCreateRequest(), [&](const TStarhermitResult<FStarhermitGuild>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/guilds"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+	FStarhermitJsonValue SentBody;
+	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
+}
+
+TEST(GeneratedOps, guilds_declineInvite)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Empty(204));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Guilds().DeclineInvite(TEXT("inviteId0"), [&](const TStarhermitResult<FStarhermitNoContent>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/guild-invites/inviteId0/decline"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, guilds_delete)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Empty(204));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Guilds().Delete(TEXT("id0"), [&](const TStarhermitResult<FStarhermitNoContent>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("DELETE"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/guilds/id0"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, guilds_get)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"s\",\"tag\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"logoUpdatedAt\":\"2026-01-02T03:04:05Z\",\"memberCount\":7,\"myRole\":\"s\",\"members\":[{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"displayName\":\"s\",\"role\":\"s\",\"joinedAt\":\"2026-01-02T03:04:05Z\"}]}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Guilds().Get(TEXT("id0"), [&](const TStarhermitResult<FStarhermitGuild>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/guilds/id0"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, guilds_getGuildInvites)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"guild\":{\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"s\",\"tag\":\"s\",\"logoUpdatedAt\":\"2026-01-02T03:04:05Z\",\"memberCount\":7},\"from\":{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"displayName\":\"s\"},\"createdAt\":\"2026-01-02T03:04:05Z\"}]")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Guilds().GetGuildInvites(TEXT("id0"), [&](const TStarhermitResult<TArray<FStarhermitGuildInvite>>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/guilds/id0/invites"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, guilds_getLogo)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("bytes")).Header(TEXT("Content-Type"), TEXT("application/octet-stream")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Guilds().GetLogo(TEXT("id0"), [&](const TStarhermitResult<FStarhermitBinary>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/guilds/id0/logo"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).IsEmpty());
+}
+
+TEST(GeneratedOps, guilds_getMine)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"s\",\"tag\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"logoUpdatedAt\":\"2026-01-02T03:04:05Z\",\"memberCount\":7,\"myRole\":\"s\",\"members\":[{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"displayName\":\"s\",\"role\":\"s\",\"joinedAt\":\"2026-01-02T03:04:05Z\"}]}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Guilds().GetMine([&](const TStarhermitResult<FStarhermitGuild>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/guild"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, guilds_getMyInvites)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"guild\":{\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"s\",\"tag\":\"s\",\"logoUpdatedAt\":\"2026-01-02T03:04:05Z\",\"memberCount\":7},\"from\":{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"displayName\":\"s\"},\"createdAt\":\"2026-01-02T03:04:05Z\"}]")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Guilds().GetMyInvites([&](const TStarhermitResult<TArray<FStarhermitGuildInvite>>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/guild-invites"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, guilds_getPresence)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("[{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"displayName\":\"s\",\"gameSlug\":\"s\",\"roomId\":\"00000000-0000-0000-0000-000000000001\",\"joinable\":true}]")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Guilds().GetPresence(TEXT("id0"), [&](const TStarhermitResult<TArray<FStarhermitGuildPresence>>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/guilds/id0/presence"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, guilds_invite)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"guild\":{\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"s\",\"tag\":\"s\",\"logoUpdatedAt\":\"2026-01-02T03:04:05Z\",\"memberCount\":7},\"from\":{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"displayName\":\"s\"},\"createdAt\":\"2026-01-02T03:04:05Z\"}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Guilds().Invite(TEXT("id0"), FStarhermitGuildUserRequest(), [&](const TStarhermitResult<FStarhermitGuildInvite>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/guilds/id0/invites"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+	FStarhermitJsonValue SentBody;
+	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
+}
+
+TEST(GeneratedOps, guilds_joinMember)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"gameSlug\":\"s\",\"roomId\":\"00000000-0000-0000-0000-000000000001\",\"ticket\":\"s\",\"expiresIn\":7}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Guilds().JoinMember(TEXT("id0"), TEXT("userId1"), [&](const TStarhermitResult<FStarhermitGuildJoin>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/guilds/id0/members/userId1/join"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, guilds_leave)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Empty(204));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Guilds().Leave(TEXT("id0"), [&](const TStarhermitResult<FStarhermitNoContent>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/guilds/id0/leave"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, guilds_removeMember)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Empty(204));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Guilds().RemoveMember(TEXT("id0"), TEXT("userId1"), [&](const TStarhermitResult<FStarhermitNoContent>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("DELETE"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/guilds/id0/members/userId1"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, guilds_setLogo)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Empty(204));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Guilds().SetLogo(TEXT("id0"), TArray<uint8>{1, 2, 3}, TEXT("application/octet-stream"), [&](const TStarhermitResult<FStarhermitNoContent>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("PUT"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/guilds/id0/logo"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, guilds_setRole)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"s\",\"tag\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"logoUpdatedAt\":\"2026-01-02T03:04:05Z\",\"memberCount\":7,\"myRole\":\"s\",\"members\":[{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"displayName\":\"s\",\"role\":\"s\",\"joinedAt\":\"2026-01-02T03:04:05Z\"}]}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Guilds().SetRole(TEXT("id0"), TEXT("userId1"), FStarhermitGuildRoleRequest(), [&](const TStarhermitResult<FStarhermitGuild>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("PUT"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/guilds/id0/members/userId1/role"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+	FStarhermitJsonValue SentBody;
+	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
+}
+
+TEST(GeneratedOps, guilds_transferOwnership)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"s\",\"tag\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"logoUpdatedAt\":\"2026-01-02T03:04:05Z\",\"memberCount\":7,\"myRole\":\"s\",\"members\":[{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"displayName\":\"s\",\"role\":\"s\",\"joinedAt\":\"2026-01-02T03:04:05Z\"}]}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Guilds().TransferOwnership(TEXT("id0"), FStarhermitGuildUserRequest(), [&](const TStarhermitResult<FStarhermitGuild>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/guilds/id0/owner"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+	FStarhermitJsonValue SentBody;
+	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
+}
+
+TEST(GeneratedOps, guilds_update)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"s\",\"tag\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"logoUpdatedAt\":\"2026-01-02T03:04:05Z\",\"memberCount\":7,\"myRole\":\"s\",\"members\":[{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"displayName\":\"s\",\"role\":\"s\",\"joinedAt\":\"2026-01-02T03:04:05Z\"}]}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Guilds().Update(TEXT("id0"), FStarhermitGuildUpdateRequest(), [&](const TStarhermitResult<FStarhermitGuild>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("PATCH"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/guilds/id0"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+	FStarhermitJsonValue SentBody;
+	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
 }
 
 TEST(GeneratedOps, leaderboards_get)
@@ -2619,7 +3529,7 @@ TEST(GeneratedOps, leaderboards_get)
 TEST(GeneratedOps, leaderboards_getEntries)
 {
 	FGeneratedHarness H;
-	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"items\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"score\":1.5,\"rank\":7,\"region\":\"s\",\"submittedAt\":\"2026-01-02T03:04:05Z\"}],\"totalCount\":9007199254740993,\"page\":7,\"pageSize\":7}")));
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"items\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"displayName\":\"s\",\"score\":1.5,\"rank\":7,\"region\":\"s\",\"submittedAt\":\"2026-01-02T03:04:05Z\"}],\"totalCount\":9007199254740993,\"page\":7,\"pageSize\":7}")));
 	bool bCalled = false;
 	bool bOk = false;
 	H.Apis->Leaderboards().GetEntries(TEXT("id0"), [&](const TStarhermitResult<FStarhermitLeaderboardEntryPage>& Result) { bCalled = true; bOk = Result.IsOk(); });
@@ -2649,7 +3559,7 @@ TEST(GeneratedOps, leaderboards_list)
 TEST(GeneratedOps, leaderboards_submitScore)
 {
 	FGeneratedHarness H;
-	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"score\":1.5,\"rank\":7,\"region\":\"s\",\"submittedAt\":\"2026-01-02T03:04:05Z\"}")));
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"displayName\":\"s\",\"score\":1.5,\"rank\":7,\"region\":\"s\",\"submittedAt\":\"2026-01-02T03:04:05Z\"}")));
 	bool bCalled = false;
 	bool bOk = false;
 	H.Apis->Leaderboards().SubmitScore(TEXT("id0"), FStarhermitLeaderboardScoreSubmission(), [&](const TStarhermitResult<FStarhermitLeaderboardEntry>& Result) { bCalled = true; bOk = Result.IsOk(); });
@@ -2700,7 +3610,7 @@ TEST(GeneratedOps, me_addIdentity)
 TEST(GeneratedOps, me_addPublicKey)
 {
 	FGeneratedHarness H;
-	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"keyType\":\"s\",\"keyData\":\"s\",\"label\":\"s\",\"fingerprint\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"isRevoked\":true,\"revokedAt\":\"2026-01-02T03:04:05Z\",\"lastUsedAt\":\"2026-01-02T03:04:05Z\",\"metadata\":\"s\"}")));
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"keyType\":\"s\",\"keyData\":\"s\",\"label\":\"s\",\"fingerprint\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"isRevoked\":true,\"revokedAt\":\"2026-01-02T03:04:05Z\",\"lastUsedAt\":\"2026-01-02T03:04:05Z\",\"lastUsedIp\":\"s\",\"lastUsedUserAgent\":\"s\",\"lastUsedLocation\":\"s\",\"metadata\":\"s\",\"origin\":\"s\",\"approvedByKeyId\":\"00000000-0000-0000-0000-000000000001\"}")));
 	bool bCalled = false;
 	bool bOk = false;
 	H.Apis->Me().AddPublicKey(FStarhermitAccountPublicKeyRegistration(), [&](const TStarhermitResult<FStarhermitAccountPublicKey>& Result) { bCalled = true; bOk = Result.IsOk(); });
@@ -2792,7 +3702,7 @@ TEST(GeneratedOps, me_getProfile)
 TEST(GeneratedOps, me_getPublicKeys)
 {
 	FGeneratedHarness H;
-	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"keyType\":\"s\",\"keyData\":\"s\",\"label\":\"s\",\"fingerprint\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"isRevoked\":true,\"revokedAt\":\"2026-01-02T03:04:05Z\",\"lastUsedAt\":\"2026-01-02T03:04:05Z\",\"metadata\":\"s\"}]")));
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"keyType\":\"s\",\"keyData\":\"s\",\"label\":\"s\",\"fingerprint\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"isRevoked\":true,\"revokedAt\":\"2026-01-02T03:04:05Z\",\"lastUsedAt\":\"2026-01-02T03:04:05Z\",\"lastUsedIp\":\"s\",\"lastUsedUserAgent\":\"s\",\"lastUsedLocation\":\"s\",\"metadata\":\"s\",\"origin\":\"s\",\"approvedByKeyId\":\"00000000-0000-0000-0000-000000000001\"}]")));
 	bool bCalled = false;
 	bool bOk = false;
 	H.Apis->Me().GetPublicKeys([&](const TStarhermitResult<TArray<FStarhermitAccountPublicKey>>& Result) { bCalled = true; bOk = Result.IsOk(); });
@@ -2867,7 +3777,7 @@ TEST(GeneratedOps, me_removeIdentity)
 TEST(GeneratedOps, me_revokeAllPublicKeys)
 {
 	FGeneratedHarness H;
-	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"revoked\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"keyType\":\"s\",\"keyData\":\"s\",\"label\":\"s\",\"fingerprint\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"isRevoked\":true,\"revokedAt\":\"2026-01-02T03:04:05Z\",\"lastUsedAt\":\"2026-01-02T03:04:05Z\",\"metadata\":\"s\"}],\"sessionsEnded\":7}")));
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"revoked\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"keyType\":\"s\",\"keyData\":\"s\",\"label\":\"s\",\"fingerprint\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"isRevoked\":true,\"revokedAt\":\"2026-01-02T03:04:05Z\",\"lastUsedAt\":\"2026-01-02T03:04:05Z\",\"lastUsedIp\":\"s\",\"lastUsedUserAgent\":\"s\",\"lastUsedLocation\":\"s\",\"metadata\":\"s\",\"origin\":\"s\",\"approvedByKeyId\":\"00000000-0000-0000-0000-000000000001\"}],\"sessionsEnded\":7}")));
 	bool bCalled = false;
 	bool bOk = false;
 	H.Apis->Me().RevokeAllPublicKeys([&](const TStarhermitResult<FStarhermitPublicKeyRevocation>& Result) { bCalled = true; bOk = Result.IsOk(); });
@@ -2882,7 +3792,7 @@ TEST(GeneratedOps, me_revokeAllPublicKeys)
 TEST(GeneratedOps, me_revokeCurrentPublicKey)
 {
 	FGeneratedHarness H;
-	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"revoked\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"keyType\":\"s\",\"keyData\":\"s\",\"label\":\"s\",\"fingerprint\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"isRevoked\":true,\"revokedAt\":\"2026-01-02T03:04:05Z\",\"lastUsedAt\":\"2026-01-02T03:04:05Z\",\"metadata\":\"s\"}],\"sessionsEnded\":7}")));
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"revoked\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"keyType\":\"s\",\"keyData\":\"s\",\"label\":\"s\",\"fingerprint\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"isRevoked\":true,\"revokedAt\":\"2026-01-02T03:04:05Z\",\"lastUsedAt\":\"2026-01-02T03:04:05Z\",\"lastUsedIp\":\"s\",\"lastUsedUserAgent\":\"s\",\"lastUsedLocation\":\"s\",\"metadata\":\"s\",\"origin\":\"s\",\"approvedByKeyId\":\"00000000-0000-0000-0000-000000000001\"}],\"sessionsEnded\":7}")));
 	bool bCalled = false;
 	bool bOk = false;
 	H.Apis->Me().RevokeCurrentPublicKey([&](const TStarhermitResult<FStarhermitPublicKeyRevocation>& Result) { bCalled = true; bOk = Result.IsOk(); });
@@ -2897,7 +3807,7 @@ TEST(GeneratedOps, me_revokeCurrentPublicKey)
 TEST(GeneratedOps, me_revokePublicKey)
 {
 	FGeneratedHarness H;
-	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"revoked\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"keyType\":\"s\",\"keyData\":\"s\",\"label\":\"s\",\"fingerprint\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"isRevoked\":true,\"revokedAt\":\"2026-01-02T03:04:05Z\",\"lastUsedAt\":\"2026-01-02T03:04:05Z\",\"metadata\":\"s\"}],\"sessionsEnded\":7}")));
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"revoked\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"keyType\":\"s\",\"keyData\":\"s\",\"label\":\"s\",\"fingerprint\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"isRevoked\":true,\"revokedAt\":\"2026-01-02T03:04:05Z\",\"lastUsedAt\":\"2026-01-02T03:04:05Z\",\"lastUsedIp\":\"s\",\"lastUsedUserAgent\":\"s\",\"lastUsedLocation\":\"s\",\"metadata\":\"s\",\"origin\":\"s\",\"approvedByKeyId\":\"00000000-0000-0000-0000-000000000001\"}],\"sessionsEnded\":7}")));
 	bool bCalled = false;
 	bool bOk = false;
 	H.Apis->Me().RevokePublicKey(TEXT("keyId0"), [&](const TStarhermitResult<FStarhermitPublicKeyRevocation>& Result) { bCalled = true; bOk = Result.IsOk(); });
@@ -3210,6 +4120,113 @@ TEST(GeneratedOps, moderationOwner_triageFlag)
 	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
 	FStarhermitJsonValue SentBody;
 	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
+}
+
+TEST(GeneratedOps, plucks_buyGameAccess)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"gameId\":\"00000000-0000-0000-0000-000000000001\",\"pricePaid\":9007199254740993,\"grantedAt\":\"2026-01-02T03:04:05Z\",\"transactionId\":\"00000000-0000-0000-0000-000000000001\"}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Plucks().BuyGameAccess(TEXT("gameId0"), FStarhermitPluckBuyAccessRequest(), [&](const TStarhermitResult<FStarhermitPluckAccessGrant>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/plucks/game-access/gameId0"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+	FStarhermitJsonValue SentBody;
+	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
+}
+
+TEST(GeneratedOps, plucks_cancelOrder)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameId\":\"00000000-0000-0000-0000-000000000001\",\"gameName\":\"s\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"itemKey\":\"s\",\"itemName\":\"s\",\"price\":9007199254740993,\"status\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"expiresAt\":\"2026-01-02T03:04:05Z\",\"completedAt\":\"2026-01-02T03:04:05Z\",\"transactionId\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"note\":\"s\",\"deliveredAt\":\"2026-01-02T03:04:05Z\"}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Plucks().CancelOrder(TEXT("orderId0"), [&](const TStarhermitResult<FStarhermitPluckOrder>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/plucks/orders/orderId0/cancel"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, plucks_confirmOrder)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameId\":\"00000000-0000-0000-0000-000000000001\",\"gameName\":\"s\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"itemKey\":\"s\",\"itemName\":\"s\",\"price\":9007199254740993,\"status\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"expiresAt\":\"2026-01-02T03:04:05Z\",\"completedAt\":\"2026-01-02T03:04:05Z\",\"transactionId\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"note\":\"s\",\"deliveredAt\":\"2026-01-02T03:04:05Z\"}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Plucks().ConfirmOrder(TEXT("orderId0"), [&](const TStarhermitResult<FStarhermitPluckOrder>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/plucks/orders/orderId0/confirm"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, plucks_getBalance)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"balance\":9007199254740993,\"currency\":\"s\",\"symbol\":\"s\"}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Plucks().GetBalance([&](const TStarhermitResult<FStarhermitPluckBalance>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/plucks"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, plucks_getOrder)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameId\":\"00000000-0000-0000-0000-000000000001\",\"gameName\":\"s\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"itemKey\":\"s\",\"itemName\":\"s\",\"price\":9007199254740993,\"status\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"expiresAt\":\"2026-01-02T03:04:05Z\",\"completedAt\":\"2026-01-02T03:04:05Z\",\"transactionId\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"note\":\"s\",\"deliveredAt\":\"2026-01-02T03:04:05Z\"}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Plucks().GetOrder(TEXT("orderId0"), [&](const TStarhermitResult<FStarhermitPluckOrder>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/plucks/orders/orderId0"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, plucks_getOrders)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameId\":\"00000000-0000-0000-0000-000000000001\",\"gameName\":\"s\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"itemKey\":\"s\",\"itemName\":\"s\",\"price\":9007199254740993,\"status\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"expiresAt\":\"2026-01-02T03:04:05Z\",\"completedAt\":\"2026-01-02T03:04:05Z\",\"transactionId\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"note\":\"s\",\"deliveredAt\":\"2026-01-02T03:04:05Z\"}]")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Plucks().GetOrders([&](const TStarhermitResult<TArray<FStarhermitPluckOrder>>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/plucks/orders"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, plucks_getTransactions)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"entries\":[{\"transactionId\":\"00000000-0000-0000-0000-000000000001\",\"source\":\"s\",\"amount\":9007199254740993,\"balanceAfter\":9007199254740993,\"fee\":9007199254740993,\"gameId\":\"00000000-0000-0000-0000-000000000001\",\"gameName\":\"s\",\"itemKey\":\"s\",\"orderId\":\"00000000-0000-0000-0000-000000000001\",\"counterpartyUserId\":\"00000000-0000-0000-0000-000000000001\",\"memo\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\"}],\"nextBefore\":\"2026-01-02T03:04:05Z\"}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->Plucks().GetTransactions([&](const TStarhermitResult<FStarhermitPluckHistoryPage>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("GET"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/me/plucks/transactions"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
 }
 
 TEST(GeneratedOps, publishers_addMember)
@@ -3601,7 +4618,7 @@ TEST(GeneratedOps, ratings_rate)
 TEST(GeneratedOps, realtime_acceptInvite)
 {
 	FGeneratedHarness H;
-	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}")));
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"alliesMayJoin\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"displayName\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\",\"isCrew\":true,\"crewOwnerId\":\"00000000-0000-0000-0000-000000000001\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}")));
 	bool bCalled = false;
 	bool bOk = false;
 	H.Apis->RealtimeRooms().AcceptInvite(TEXT("inviteId0"), [&](const TStarhermitResult<FStarhermitRealtimeRoom>& Result) { bCalled = true; bOk = Result.IsOk(); });
@@ -3611,6 +4628,23 @@ TEST(GeneratedOps, realtime_acceptInvite)
 	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
 	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/realtime/rooms/invites/inviteId0/accept"), ESearchCase::CaseSensitive));
 	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+}
+
+TEST(GeneratedOps, realtime_allyJoin)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"room\":{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"alliesMayJoin\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"displayName\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\",\"isCrew\":true,\"crewOwnerId\":\"00000000-0000-0000-0000-000000000001\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7},\"ally\":{\"participantId\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"alliedWithUserId\":\"00000000-0000-0000-0000-000000000001\",\"guildId\":\"00000000-0000-0000-0000-000000000001\"}}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->RealtimeRooms().AllyJoin(TEXT("roomId0"), FStarhermitRealtimeAllyJoinRequest(), [&](const TStarhermitResult<FStarhermitRealtimeAllyJoinResult>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/realtime/rooms/roomId0/ally-join"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
+	FStarhermitJsonValue SentBody;
+	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
 }
 
 TEST(GeneratedOps, realtime_browseRooms)
@@ -3648,7 +4682,7 @@ TEST(GeneratedOps, realtime_createInvite)
 TEST(GeneratedOps, realtime_createRoom)
 {
 	FGeneratedHarness H;
-	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}")));
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"alliesMayJoin\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"displayName\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\",\"isCrew\":true,\"crewOwnerId\":\"00000000-0000-0000-0000-000000000001\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}")));
 	bool bCalled = false;
 	bool bOk = false;
 	H.Apis->RealtimeRooms().CreateRoom(FStarhermitRealtimeCreateRoomRequest(), [&](const TStarhermitResult<FStarhermitRealtimeRoom>& Result) { bCalled = true; bOk = Result.IsOk(); });
@@ -3660,6 +4694,21 @@ TEST(GeneratedOps, realtime_createRoom)
 	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
 	FStarhermitJsonValue SentBody;
 	CHECK(FStarhermitJsonValue::ParseUtf8(H.Transport->Sent[0].Body, SentBody));
+}
+
+TEST(GeneratedOps, realtime_crewJoin)
+{
+	FGeneratedHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"alliesMayJoin\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"displayName\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\",\"isCrew\":true,\"crewOwnerId\":\"00000000-0000-0000-0000-000000000001\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}")));
+	bool bCalled = false;
+	bool bOk = false;
+	H.Apis->RealtimeRooms().CrewJoin(TEXT("roomId0"), [&](const TStarhermitResult<FStarhermitRealtimeRoom>& Result) { bCalled = true; bOk = Result.IsOk(); });
+	CHECK(bCalled);
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK_EQ(H.Transport->Sent[0].Method, TEXT("POST"));
+	CHECK(H.Transport->Sent[0].Url.StartsWith(TEXT("https://api.test/api/v1/realtime/rooms/roomId0/crew-join"), ESearchCase::CaseSensitive));
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));
 }
 
 TEST(GeneratedOps, realtime_declineInvite)
@@ -3695,7 +4744,7 @@ TEST(GeneratedOps, realtime_getInvites)
 TEST(GeneratedOps, realtime_getJoinedRooms)
 {
 	FGeneratedHarness H;
-	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}]")));
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"alliesMayJoin\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"displayName\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\",\"isCrew\":true,\"crewOwnerId\":\"00000000-0000-0000-0000-000000000001\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}]")));
 	bool bCalled = false;
 	bool bOk = false;
 	H.Apis->RealtimeRooms().GetJoinedRooms([&](const TStarhermitResult<TArray<FStarhermitRealtimeRoom>>& Result) { bCalled = true; bOk = Result.IsOk(); });
@@ -3710,7 +4759,7 @@ TEST(GeneratedOps, realtime_getJoinedRooms)
 TEST(GeneratedOps, realtime_getMyRoom)
 {
 	FGeneratedHarness H;
-	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}")));
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"alliesMayJoin\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"displayName\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\",\"isCrew\":true,\"crewOwnerId\":\"00000000-0000-0000-0000-000000000001\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}")));
 	bool bCalled = false;
 	bool bOk = false;
 	H.Apis->RealtimeRooms().GetMyRoom([&](const TStarhermitResult<FStarhermitRealtimeRoom>& Result) { bCalled = true; bOk = Result.IsOk(); });
@@ -3725,7 +4774,7 @@ TEST(GeneratedOps, realtime_getMyRoom)
 TEST(GeneratedOps, realtime_getRoom)
 {
 	FGeneratedHarness H;
-	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}")));
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"alliesMayJoin\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"displayName\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\",\"isCrew\":true,\"crewOwnerId\":\"00000000-0000-0000-0000-000000000001\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}")));
 	bool bCalled = false;
 	bool bOk = false;
 	H.Apis->RealtimeRooms().GetRoom(TEXT("roomId0"), [&](const TStarhermitResult<FStarhermitRealtimeRoom>& Result) { bCalled = true; bOk = Result.IsOk(); });
@@ -3740,7 +4789,7 @@ TEST(GeneratedOps, realtime_getRoom)
 TEST(GeneratedOps, realtime_joinByCode)
 {
 	FGeneratedHarness H;
-	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}")));
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"alliesMayJoin\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"displayName\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\",\"isCrew\":true,\"crewOwnerId\":\"00000000-0000-0000-0000-000000000001\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}")));
 	bool bCalled = false;
 	bool bOk = false;
 	H.Apis->RealtimeRooms().JoinByCode(FStarhermitRealtimeJoinByCodeRequest(), [&](const TStarhermitResult<FStarhermitRealtimeRoom>& Result) { bCalled = true; bOk = Result.IsOk(); });
@@ -3757,7 +4806,7 @@ TEST(GeneratedOps, realtime_joinByCode)
 TEST(GeneratedOps, realtime_leaveRoom)
 {
 	FGeneratedHarness H;
-	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}")));
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"alliesMayJoin\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"displayName\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\",\"isCrew\":true,\"crewOwnerId\":\"00000000-0000-0000-0000-000000000001\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}")));
 	bool bCalled = false;
 	bool bOk = false;
 	H.Apis->RealtimeRooms().LeaveRoom(TEXT("roomId0"), [&](const TStarhermitResult<FStarhermitRealtimeRoom>& Result) { bCalled = true; bOk = Result.IsOk(); });
@@ -3787,7 +4836,7 @@ TEST(GeneratedOps, realtime_matchmakeRoom)
 TEST(GeneratedOps, realtime_openRoom)
 {
 	FGeneratedHarness H;
-	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}")));
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"alliesMayJoin\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"displayName\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\",\"isCrew\":true,\"crewOwnerId\":\"00000000-0000-0000-0000-000000000001\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}")));
 	bool bCalled = false;
 	bool bOk = false;
 	H.Apis->RealtimeRooms().OpenRoom(TEXT("roomId0"), [&](const TStarhermitResult<FStarhermitRealtimeRoom>& Result) { bCalled = true; bOk = Result.IsOk(); });
@@ -3802,7 +4851,7 @@ TEST(GeneratedOps, realtime_openRoom)
 TEST(GeneratedOps, realtime_quickJoin)
 {
 	FGeneratedHarness H;
-	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}")));
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"alliesMayJoin\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"displayName\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\",\"isCrew\":true,\"crewOwnerId\":\"00000000-0000-0000-0000-000000000001\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}")));
 	bool bCalled = false;
 	bool bOk = false;
 	H.Apis->RealtimeRooms().QuickJoin(FStarhermitRealtimeQuickJoinRequest(), [&](const TStarhermitResult<FStarhermitRealtimeRoom>& Result) { bCalled = true; bOk = Result.IsOk(); });
@@ -3819,7 +4868,7 @@ TEST(GeneratedOps, realtime_quickJoin)
 TEST(GeneratedOps, realtime_setSeats)
 {
 	FGeneratedHarness H;
-	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}")));
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"alliesMayJoin\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"displayName\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\",\"isCrew\":true,\"crewOwnerId\":\"00000000-0000-0000-0000-000000000001\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}")));
 	bool bCalled = false;
 	bool bOk = false;
 	H.Apis->RealtimeRooms().SetSeats(TEXT("roomId0"), FStarhermitRealtimeSetSeatsRequest(), [&](const TStarhermitResult<FStarhermitRealtimeRoom>& Result) { bCalled = true; bOk = Result.IsOk(); });
@@ -3836,7 +4885,7 @@ TEST(GeneratedOps, realtime_setSeats)
 TEST(GeneratedOps, realtime_startRoom)
 {
 	FGeneratedHarness H;
-	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}")));
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"alliesMayJoin\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"displayName\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\",\"isCrew\":true,\"crewOwnerId\":\"00000000-0000-0000-0000-000000000001\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}")));
 	bool bCalled = false;
 	bool bOk = false;
 	H.Apis->RealtimeRooms().StartRoom(TEXT("roomId0"), [&](const TStarhermitResult<FStarhermitRealtimeRoom>& Result) { bCalled = true; bOk = Result.IsOk(); });
@@ -3851,7 +4900,7 @@ TEST(GeneratedOps, realtime_startRoom)
 TEST(GeneratedOps, realtime_submitResult)
 {
 	FGeneratedHarness H;
-	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}")));
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"alliesMayJoin\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"displayName\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\",\"isCrew\":true,\"crewOwnerId\":\"00000000-0000-0000-0000-000000000001\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}")));
 	bool bCalled = false;
 	bool bOk = false;
 	H.Apis->RealtimeRooms().SubmitResult(TEXT("roomId0"), FStarhermitRealtimeSubmitResultRequest(), [&](const TStarhermitResult<FStarhermitRealtimeRoom>& Result) { bCalled = true; bOk = Result.IsOk(); });
@@ -3868,7 +4917,7 @@ TEST(GeneratedOps, realtime_submitResult)
 TEST(GeneratedOps, realtime_updateRoom)
 {
 	FGeneratedHarness H;
-	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}")));
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"alliesMayJoin\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"displayName\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\",\"isCrew\":true,\"crewOwnerId\":\"00000000-0000-0000-0000-000000000001\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}")));
 	bool bCalled = false;
 	bool bOk = false;
 	H.Apis->RealtimeRooms().UpdateRoom(TEXT("roomId0"), FStarhermitRealtimeUpdateRoomRequest(), [&](const TStarhermitResult<FStarhermitRealtimeRoom>& Result) { bCalled = true; bOk = Result.IsOk(); });
@@ -4112,7 +5161,7 @@ TEST(GeneratedOps, voice_closeRoom)
 TEST(GeneratedOps, voice_createRoom)
 {
 	FGeneratedHarness H;
-	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"conversationId\":\"00000000-0000-0000-0000-000000000001\",\"creatorUserId\":\"00000000-0000-0000-0000-000000000001\",\"codec\":\"s\",\"status\":\"s\",\"maxParticipants\":7,\"createdAt\":\"2026-01-02T03:04:05Z\",\"participants\":[{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isMuted\":true,\"isConnected\":true,\"joinedAt\":\"2026-01-02T03:04:05Z\"}]}")));
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"conversationId\":\"00000000-0000-0000-0000-000000000001\",\"creatorUserId\":\"00000000-0000-0000-0000-000000000001\",\"codec\":\"s\",\"status\":\"s\",\"maxParticipants\":7,\"createdAt\":\"2026-01-02T03:04:05Z\",\"participants\":[{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isMuted\":true,\"isConnected\":true,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"isCrew\":true,\"crewOwnerId\":\"00000000-0000-0000-0000-000000000001\"}]}")));
 	bool bCalled = false;
 	bool bOk = false;
 	H.Apis->Voice().CreateRoom(FStarhermitVoiceCreateRoomRequest(), [&](const TStarhermitResult<FStarhermitVoiceRoom>& Result) { bCalled = true; bOk = Result.IsOk(); });
@@ -4129,7 +5178,7 @@ TEST(GeneratedOps, voice_createRoom)
 TEST(GeneratedOps, voice_getRoom)
 {
 	FGeneratedHarness H;
-	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"conversationId\":\"00000000-0000-0000-0000-000000000001\",\"creatorUserId\":\"00000000-0000-0000-0000-000000000001\",\"codec\":\"s\",\"status\":\"s\",\"maxParticipants\":7,\"createdAt\":\"2026-01-02T03:04:05Z\",\"participants\":[{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isMuted\":true,\"isConnected\":true,\"joinedAt\":\"2026-01-02T03:04:05Z\"}]}")));
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"conversationId\":\"00000000-0000-0000-0000-000000000001\",\"creatorUserId\":\"00000000-0000-0000-0000-000000000001\",\"codec\":\"s\",\"status\":\"s\",\"maxParticipants\":7,\"createdAt\":\"2026-01-02T03:04:05Z\",\"participants\":[{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isMuted\":true,\"isConnected\":true,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"isCrew\":true,\"crewOwnerId\":\"00000000-0000-0000-0000-000000000001\"}]}")));
 	bool bCalled = false;
 	bool bOk = false;
 	H.Apis->Voice().GetRoom(TEXT("roomId0"), [&](const TStarhermitResult<FStarhermitVoiceRoom>& Result) { bCalled = true; bOk = Result.IsOk(); });
@@ -4144,7 +5193,7 @@ TEST(GeneratedOps, voice_getRoom)
 TEST(GeneratedOps, voice_joinOrCreateRoom)
 {
 	FGeneratedHarness H;
-	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"conversationId\":\"00000000-0000-0000-0000-000000000001\",\"creatorUserId\":\"00000000-0000-0000-0000-000000000001\",\"codec\":\"s\",\"status\":\"s\",\"maxParticipants\":7,\"createdAt\":\"2026-01-02T03:04:05Z\",\"participants\":[{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isMuted\":true,\"isConnected\":true,\"joinedAt\":\"2026-01-02T03:04:05Z\"}]}")));
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"conversationId\":\"00000000-0000-0000-0000-000000000001\",\"creatorUserId\":\"00000000-0000-0000-0000-000000000001\",\"codec\":\"s\",\"status\":\"s\",\"maxParticipants\":7,\"createdAt\":\"2026-01-02T03:04:05Z\",\"participants\":[{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isMuted\":true,\"isConnected\":true,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"isCrew\":true,\"crewOwnerId\":\"00000000-0000-0000-0000-000000000001\"}]}")));
 	bool bCalled = false;
 	bool bOk = false;
 	H.Apis->Voice().JoinOrCreateRoom(FStarhermitVoiceCreateRoomRequest(), [&](const TStarhermitResult<FStarhermitVoiceRoom>& Result) { bCalled = true; bOk = Result.IsOk(); });
@@ -4161,7 +5210,7 @@ TEST(GeneratedOps, voice_joinOrCreateRoom)
 TEST(GeneratedOps, voice_joinRoom)
 {
 	FGeneratedHarness H;
-	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"conversationId\":\"00000000-0000-0000-0000-000000000001\",\"creatorUserId\":\"00000000-0000-0000-0000-000000000001\",\"codec\":\"s\",\"status\":\"s\",\"maxParticipants\":7,\"createdAt\":\"2026-01-02T03:04:05Z\",\"participants\":[{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isMuted\":true,\"isConnected\":true,\"joinedAt\":\"2026-01-02T03:04:05Z\"}]}")));
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"conversationId\":\"00000000-0000-0000-0000-000000000001\",\"creatorUserId\":\"00000000-0000-0000-0000-000000000001\",\"codec\":\"s\",\"status\":\"s\",\"maxParticipants\":7,\"createdAt\":\"2026-01-02T03:04:05Z\",\"participants\":[{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isMuted\":true,\"isConnected\":true,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"isCrew\":true,\"crewOwnerId\":\"00000000-0000-0000-0000-000000000001\"}]}")));
 	bool bCalled = false;
 	bool bOk = false;
 	H.Apis->Voice().JoinRoom(TEXT("roomId0"), [&](const TStarhermitResult<FStarhermitVoiceRoom>& Result) { bCalled = true; bOk = Result.IsOk(); });
@@ -4191,7 +5240,7 @@ TEST(GeneratedOps, voice_leaveRoom)
 TEST(GeneratedOps, voice_listRooms)
 {
 	FGeneratedHarness H;
-	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"conversationId\":\"00000000-0000-0000-0000-000000000001\",\"creatorUserId\":\"00000000-0000-0000-0000-000000000001\",\"codec\":\"s\",\"status\":\"s\",\"maxParticipants\":7,\"createdAt\":\"2026-01-02T03:04:05Z\",\"participants\":[{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isMuted\":true,\"isConnected\":true,\"joinedAt\":\"2026-01-02T03:04:05Z\"}]}]")));
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"conversationId\":\"00000000-0000-0000-0000-000000000001\",\"creatorUserId\":\"00000000-0000-0000-0000-000000000001\",\"codec\":\"s\",\"status\":\"s\",\"maxParticipants\":7,\"createdAt\":\"2026-01-02T03:04:05Z\",\"participants\":[{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isMuted\":true,\"isConnected\":true,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"isCrew\":true,\"crewOwnerId\":\"00000000-0000-0000-0000-000000000001\"}]}]")));
 	bool bCalled = false;
 	bool bOk = false;
 	H.Apis->Voice().ListRooms(TEXT("v"), [&](const TStarhermitResult<TArray<FStarhermitVoiceRoom>>& Result) { bCalled = true; bOk = Result.IsOk(); });
@@ -4409,7 +5458,7 @@ TEST(GeneratedModels, AccountProfileUpdate)
 TEST(GeneratedModels, AccountPublicKey)
 {
 	FStarhermitJsonValue Json;
-	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"keyType\":\"s\",\"keyData\":\"s\",\"label\":\"s\",\"fingerprint\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"isRevoked\":true,\"revokedAt\":\"2026-01-02T03:04:05Z\",\"lastUsedAt\":\"2026-01-02T03:04:05Z\",\"metadata\":\"s\"}"), Json));
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"keyType\":\"s\",\"keyData\":\"s\",\"label\":\"s\",\"fingerprint\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"isRevoked\":true,\"revokedAt\":\"2026-01-02T03:04:05Z\",\"lastUsedAt\":\"2026-01-02T03:04:05Z\",\"lastUsedIp\":\"s\",\"lastUsedUserAgent\":\"s\",\"lastUsedLocation\":\"s\",\"metadata\":\"s\",\"origin\":\"s\",\"approvedByKeyId\":\"00000000-0000-0000-0000-000000000001\"}"), Json));
 	FStarhermitAccountPublicKey Value;
 	StarhermitReadJson(Json, Value);
 	CHECK(Value.Id.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
@@ -4421,7 +5470,12 @@ TEST(GeneratedModels, AccountPublicKey)
 	CHECK(Value.bIsRevoked == true);
 	CHECK(Value.RevokedAt == FDateTime(2026, 1, 2, 3, 4, 5));
 	CHECK(Value.LastUsedAt == FDateTime(2026, 1, 2, 3, 4, 5));
+	CHECK(Value.LastUsedIp.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.LastUsedUserAgent.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.LastUsedLocation.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
 	CHECK(Value.Metadata.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Origin.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.ApprovedByKeyId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
 }
 
 TEST(GeneratedModels, AccountPublicKeyRegistration)
@@ -4730,6 +5784,18 @@ TEST(GeneratedModels, AnalyticsDistribution)
 	CHECK(Value.Max.IsSet() && Value.Max.GetValue() == 1.5);
 }
 
+TEST(GeneratedModels, AnalyticsItemSales)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"itemKey\":\"s\",\"units\":7,\"gross\":9007199254740993,\"net\":9007199254740993}"), Json));
+	FStarhermitAnalyticsItemSales Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.ItemKey.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Units == 7);
+	CHECK(Value.Gross == 9007199254740993LL);
+	CHECK(Value.Net == 9007199254740993LL);
+}
+
 TEST(GeneratedModels, AnalyticsLanguages)
 {
 	FStarhermitJsonValue Json;
@@ -4802,6 +5868,40 @@ TEST(GeneratedModels, AnalyticsMatchmaking)
 	CHECK(Value.Queues.Num() == 1);
 }
 
+TEST(GeneratedModels, AnalyticsMonetization)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"from\":\"s\",\"to\":\"s\",\"currency\":\"s\",\"purchases\":7,\"payingPlayers\":7,\"activePlayers\":7,\"conversion\":1.5,\"gross\":9007199254740993,\"fee\":9007199254740993,\"net\":9007199254740993,\"revenuePerPayingPlayer\":1.5,\"items\":[{\"itemKey\":\"s\",\"units\":7,\"gross\":9007199254740993,\"net\":9007199254740993}],\"days\":[{\"day\":\"s\",\"units\":7,\"gross\":9007199254740993,\"fee\":9007199254740993,\"net\":9007199254740993}]}"), Json));
+	FStarhermitAnalyticsMonetization Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.From.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.To.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Currency.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Purchases == 7);
+	CHECK(Value.PayingPlayers == 7);
+	CHECK(Value.ActivePlayers == 7);
+	CHECK(Value.Conversion.IsSet() && Value.Conversion.GetValue() == 1.5);
+	CHECK(Value.Gross == 9007199254740993LL);
+	CHECK(Value.Fee == 9007199254740993LL);
+	CHECK(Value.Net == 9007199254740993LL);
+	CHECK(Value.RevenuePerPayingPlayer.IsSet() && Value.RevenuePerPayingPlayer.GetValue() == 1.5);
+	CHECK(Value.Items.Num() == 1);
+	CHECK(Value.Days.Num() == 1);
+}
+
+TEST(GeneratedModels, AnalyticsMoneyDay)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"day\":\"s\",\"units\":7,\"gross\":9007199254740993,\"fee\":9007199254740993,\"net\":9007199254740993}"), Json));
+	FStarhermitAnalyticsMoneyDay Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Day.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Units == 7);
+	CHECK(Value.Gross == 9007199254740993LL);
+	CHECK(Value.Fee == 9007199254740993LL);
+	CHECK(Value.Net == 9007199254740993LL);
+}
+
 TEST(GeneratedModels, AnalyticsOverview)
 {
 	FStarhermitJsonValue Json;
@@ -4830,6 +5930,126 @@ TEST(GeneratedModels, AnalyticsOverview)
 	CHECK(Value.CrashReports == 7);
 	CHECK(Value.BugReports == 7);
 	CHECK(Value.ServerCrashes == 7);
+}
+
+TEST(GeneratedModels, AnalyticsPerformance)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"gameUpdatedAt\":\"2026-01-02T03:04:05Z\",\"totals\":{\"profiles\":7,\"environments\":7,\"samples\":9007199254740993,\"samplesSinceUpdate\":9007199254740993,\"frameAvgMs\":1.5,\"frameP95Ms\":1.5,\"scriptAvgMs\":1.5,\"scriptP95Ms\":1.5,\"renderP95Ms\":1.5,\"cappedShare\":1.5},\"byRuntime\":[{\"runtime\":\"s\",\"environments\":7,\"samples\":9007199254740993,\"samplesSinceUpdate\":9007199254740993,\"frameAvgMs\":1.5,\"frameP95Ms\":1.5,\"scriptAvgMs\":1.5,\"scriptP95Ms\":1.5,\"renderP95Ms\":1.5,\"cpuLoad\":1.5,\"gpuLoad\":1.5,\"cappedShare\":1.5}],\"byGpu\":[{\"gpu\":\"s\",\"runtime\":\"s\",\"environments\":7,\"samples\":9007199254740993,\"samplesSinceUpdate\":9007199254740993,\"frameAvgMs\":1.5,\"frameP95Ms\":1.5,\"scriptAvgMs\":1.5,\"scriptP95Ms\":1.5,\"renderP95Ms\":1.5,\"cpuLoad\":1.5,\"gpuLoad\":1.5,\"cappedShare\":1.5}],\"byDisplay\":[{\"displayClass\":\"s\",\"environments\":7,\"samples\":9007199254740993,\"samplesSinceUpdate\":9007199254740993,\"frameAvgMs\":1.5,\"frameP95Ms\":1.5,\"scriptAvgMs\":1.5,\"scriptP95Ms\":1.5,\"renderP95Ms\":1.5,\"cpuLoad\":1.5,\"gpuLoad\":1.5,\"cappedShare\":1.5}],\"slowest\":[{\"profileId\":\"s\",\"runtime\":\"s\",\"cpu\":\"s\",\"cpuCores\":7,\"gpu\":\"s\",\"memoryGb\":7,\"browser\":\"s\",\"displayClass\":\"s\",\"refreshHz\":7,\"graphicsApi\":\"s\",\"engineVersion\":\"s\",\"settings\":{\"k\":1},\"samples\":9007199254740993,\"frameAvgMs\":1.5,\"frameP95Ms\":1.5,\"scriptAvgMs\":1.5,\"scriptP95Ms\":1.5,\"renderP95Ms\":1.5,\"heldCapFps\":7}],\"scriptHeavy\":[{\"profileId\":\"s\",\"runtime\":\"s\",\"cpu\":\"s\",\"cpuCores\":7,\"gpu\":\"s\",\"memoryGb\":7,\"browser\":\"s\",\"displayClass\":\"s\",\"refreshHz\":7,\"graphicsApi\":\"s\",\"engineVersion\":\"s\",\"settings\":{\"k\":1},\"samples\":9007199254740993,\"frameAvgMs\":1.5,\"frameP95Ms\":1.5,\"scriptAvgMs\":1.5,\"scriptP95Ms\":1.5,\"renderP95Ms\":1.5,\"heldCapFps\":7}]}"), Json));
+	FStarhermitAnalyticsPerformance Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.GameUpdatedAt == FDateTime(2026, 1, 2, 3, 4, 5));
+	CHECK(Value.ByRuntime.Num() == 1);
+	CHECK(Value.ByGpu.Num() == 1);
+	CHECK(Value.ByDisplay.Num() == 1);
+	CHECK(Value.Slowest.Num() == 1);
+	CHECK(Value.ScriptHeavy.Num() == 1);
+}
+
+TEST(GeneratedModels, AnalyticsPerformanceDisplay)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"displayClass\":\"s\",\"environments\":7,\"samples\":9007199254740993,\"samplesSinceUpdate\":9007199254740993,\"frameAvgMs\":1.5,\"frameP95Ms\":1.5,\"scriptAvgMs\":1.5,\"scriptP95Ms\":1.5,\"renderP95Ms\":1.5,\"cpuLoad\":1.5,\"gpuLoad\":1.5,\"cappedShare\":1.5}"), Json));
+	FStarhermitAnalyticsPerformanceDisplay Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.DisplayClass.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Environments == 7);
+	CHECK(Value.Samples == 9007199254740993LL);
+	CHECK(Value.SamplesSinceUpdate == 9007199254740993LL);
+	CHECK(Value.FrameAvgMs.IsSet() && Value.FrameAvgMs.GetValue() == 1.5);
+	CHECK(Value.FrameP95Ms.IsSet() && Value.FrameP95Ms.GetValue() == 1.5);
+	CHECK(Value.ScriptAvgMs.IsSet() && Value.ScriptAvgMs.GetValue() == 1.5);
+	CHECK(Value.ScriptP95Ms.IsSet() && Value.ScriptP95Ms.GetValue() == 1.5);
+	CHECK(Value.RenderP95Ms.IsSet() && Value.RenderP95Ms.GetValue() == 1.5);
+	CHECK(Value.CpuLoad.IsSet() && Value.CpuLoad.GetValue() == 1.5);
+	CHECK(Value.GpuLoad.IsSet() && Value.GpuLoad.GetValue() == 1.5);
+	CHECK(Value.CappedShare.IsSet() && Value.CappedShare.GetValue() == 1.5);
+}
+
+TEST(GeneratedModels, AnalyticsPerformanceGpu)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"gpu\":\"s\",\"runtime\":\"s\",\"environments\":7,\"samples\":9007199254740993,\"samplesSinceUpdate\":9007199254740993,\"frameAvgMs\":1.5,\"frameP95Ms\":1.5,\"scriptAvgMs\":1.5,\"scriptP95Ms\":1.5,\"renderP95Ms\":1.5,\"cpuLoad\":1.5,\"gpuLoad\":1.5,\"cappedShare\":1.5}"), Json));
+	FStarhermitAnalyticsPerformanceGpu Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Gpu.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Runtime.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Environments == 7);
+	CHECK(Value.Samples == 9007199254740993LL);
+	CHECK(Value.SamplesSinceUpdate == 9007199254740993LL);
+	CHECK(Value.FrameAvgMs.IsSet() && Value.FrameAvgMs.GetValue() == 1.5);
+	CHECK(Value.FrameP95Ms.IsSet() && Value.FrameP95Ms.GetValue() == 1.5);
+	CHECK(Value.ScriptAvgMs.IsSet() && Value.ScriptAvgMs.GetValue() == 1.5);
+	CHECK(Value.ScriptP95Ms.IsSet() && Value.ScriptP95Ms.GetValue() == 1.5);
+	CHECK(Value.RenderP95Ms.IsSet() && Value.RenderP95Ms.GetValue() == 1.5);
+	CHECK(Value.CpuLoad.IsSet() && Value.CpuLoad.GetValue() == 1.5);
+	CHECK(Value.GpuLoad.IsSet() && Value.GpuLoad.GetValue() == 1.5);
+	CHECK(Value.CappedShare.IsSet() && Value.CappedShare.GetValue() == 1.5);
+}
+
+TEST(GeneratedModels, AnalyticsPerformanceProfile)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"profileId\":\"s\",\"runtime\":\"s\",\"cpu\":\"s\",\"cpuCores\":7,\"gpu\":\"s\",\"memoryGb\":7,\"browser\":\"s\",\"displayClass\":\"s\",\"refreshHz\":7,\"graphicsApi\":\"s\",\"engineVersion\":\"s\",\"settings\":{\"k\":1},\"samples\":9007199254740993,\"frameAvgMs\":1.5,\"frameP95Ms\":1.5,\"scriptAvgMs\":1.5,\"scriptP95Ms\":1.5,\"renderP95Ms\":1.5,\"heldCapFps\":7}"), Json));
+	FStarhermitAnalyticsPerformanceProfile Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.ProfileId.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Runtime.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Cpu.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.CpuCores.IsSet() && Value.CpuCores.GetValue() == 7);
+	CHECK(Value.Gpu.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.MemoryGb.IsSet() && Value.MemoryGb.GetValue() == 7);
+	CHECK(Value.Browser.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.DisplayClass.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.RefreshHz.IsSet() && Value.RefreshHz.GetValue() == 7);
+	CHECK(Value.GraphicsApi.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.EngineVersion.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Settings.IsObject());
+	CHECK(Value.Samples == 9007199254740993LL);
+	CHECK(Value.FrameAvgMs.IsSet() && Value.FrameAvgMs.GetValue() == 1.5);
+	CHECK(Value.FrameP95Ms.IsSet() && Value.FrameP95Ms.GetValue() == 1.5);
+	CHECK(Value.ScriptAvgMs.IsSet() && Value.ScriptAvgMs.GetValue() == 1.5);
+	CHECK(Value.ScriptP95Ms.IsSet() && Value.ScriptP95Ms.GetValue() == 1.5);
+	CHECK(Value.RenderP95Ms.IsSet() && Value.RenderP95Ms.GetValue() == 1.5);
+	CHECK(Value.HeldCapFps.IsSet() && Value.HeldCapFps.GetValue() == 7);
+}
+
+TEST(GeneratedModels, AnalyticsPerformanceRuntime)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"runtime\":\"s\",\"environments\":7,\"samples\":9007199254740993,\"samplesSinceUpdate\":9007199254740993,\"frameAvgMs\":1.5,\"frameP95Ms\":1.5,\"scriptAvgMs\":1.5,\"scriptP95Ms\":1.5,\"renderP95Ms\":1.5,\"cpuLoad\":1.5,\"gpuLoad\":1.5,\"cappedShare\":1.5}"), Json));
+	FStarhermitAnalyticsPerformanceRuntime Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Runtime.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Environments == 7);
+	CHECK(Value.Samples == 9007199254740993LL);
+	CHECK(Value.SamplesSinceUpdate == 9007199254740993LL);
+	CHECK(Value.FrameAvgMs.IsSet() && Value.FrameAvgMs.GetValue() == 1.5);
+	CHECK(Value.FrameP95Ms.IsSet() && Value.FrameP95Ms.GetValue() == 1.5);
+	CHECK(Value.ScriptAvgMs.IsSet() && Value.ScriptAvgMs.GetValue() == 1.5);
+	CHECK(Value.ScriptP95Ms.IsSet() && Value.ScriptP95Ms.GetValue() == 1.5);
+	CHECK(Value.RenderP95Ms.IsSet() && Value.RenderP95Ms.GetValue() == 1.5);
+	CHECK(Value.CpuLoad.IsSet() && Value.CpuLoad.GetValue() == 1.5);
+	CHECK(Value.GpuLoad.IsSet() && Value.GpuLoad.GetValue() == 1.5);
+	CHECK(Value.CappedShare.IsSet() && Value.CappedShare.GetValue() == 1.5);
+}
+
+TEST(GeneratedModels, AnalyticsPerformanceTotals)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"profiles\":7,\"environments\":7,\"samples\":9007199254740993,\"samplesSinceUpdate\":9007199254740993,\"frameAvgMs\":1.5,\"frameP95Ms\":1.5,\"scriptAvgMs\":1.5,\"scriptP95Ms\":1.5,\"renderP95Ms\":1.5,\"cappedShare\":1.5}"), Json));
+	FStarhermitAnalyticsPerformanceTotals Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Profiles == 7);
+	CHECK(Value.Environments == 7);
+	CHECK(Value.Samples == 9007199254740993LL);
+	CHECK(Value.SamplesSinceUpdate == 9007199254740993LL);
+	CHECK(Value.FrameAvgMs.IsSet() && Value.FrameAvgMs.GetValue() == 1.5);
+	CHECK(Value.FrameP95Ms.IsSet() && Value.FrameP95Ms.GetValue() == 1.5);
+	CHECK(Value.ScriptAvgMs.IsSet() && Value.ScriptAvgMs.GetValue() == 1.5);
+	CHECK(Value.ScriptP95Ms.IsSet() && Value.ScriptP95Ms.GetValue() == 1.5);
+	CHECK(Value.RenderP95Ms.IsSet() && Value.RenderP95Ms.GetValue() == 1.5);
+	CHECK(Value.CappedShare.IsSet() && Value.CappedShare.GetValue() == 1.5);
 }
 
 TEST(GeneratedModels, AnalyticsPlayers)
@@ -4966,6 +6186,23 @@ TEST(GeneratedModels, AnalyticsRetentionCohort)
 	CHECK(Value.Days.Num() == 1);
 }
 
+TEST(GeneratedModels, AnalyticsSales)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"from\":\"s\",\"to\":\"s\",\"currency\":\"s\",\"currentPrice\":9007199254740993,\"units\":7,\"gross\":9007199254740993,\"fee\":9007199254740993,\"net\":9007199254740993,\"days\":[{\"day\":\"s\",\"units\":7,\"gross\":9007199254740993,\"fee\":9007199254740993,\"net\":9007199254740993}]}"), Json));
+	FStarhermitAnalyticsSales Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.From.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.To.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Currency.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.CurrentPrice.IsSet() && Value.CurrentPrice.GetValue() == 9007199254740993LL);
+	CHECK(Value.Units == 7);
+	CHECK(Value.Gross == 9007199254740993LL);
+	CHECK(Value.Fee == 9007199254740993LL);
+	CHECK(Value.Net == 9007199254740993LL);
+	CHECK(Value.Days.Num() == 1);
+}
+
 TEST(GeneratedModels, AnalyticsStability)
 {
 	FStarhermitJsonValue Json;
@@ -5009,6 +6246,60 @@ TEST(GeneratedModels, AnalyticsStars)
 	StarhermitReadJson(Json, Value);
 	CHECK(Value.Stars == 7);
 	CHECK(Value.Count == 7);
+}
+
+TEST(GeneratedModels, AotBuild)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"compilerVersion\":\"s\",\"target\":\"s\",\"state\":\"s\",\"attempts\":7,\"maxAttempts\":7,\"lastError\":\"s\",\"builtAt\":\"2026-01-02T03:04:05Z\",\"moduleKey\":\"s\"}"), Json));
+	FStarhermitAotBuild Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.CompilerVersion.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Target.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.State.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Attempts == 7);
+	CHECK(Value.MaxAttempts == 7);
+	CHECK(Value.LastError.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.BuiltAt == FDateTime(2026, 1, 2, 3, 4, 5));
+	CHECK(Value.ModuleKey.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+}
+
+TEST(GeneratedModels, AotModule)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"path\":\"s\",\"wasmSha256\":\"s\",\"builds\":[{\"compilerVersion\":\"s\",\"target\":\"s\",\"state\":\"s\",\"attempts\":7,\"maxAttempts\":7,\"lastError\":\"s\",\"builtAt\":\"2026-01-02T03:04:05Z\",\"moduleKey\":\"s\"}]}"), Json));
+	FStarhermitAotModule Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Path.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.WasmSha256.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Builds.Num() == 1);
+}
+
+TEST(GeneratedModels, AotStagedUpdate)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"state\":\"s\",\"kind\":\"s\",\"commitSha\":\"s\",\"engineVersion\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"promoteBy\":\"2026-01-02T03:04:05Z\",\"unfinished\":7,\"lastError\":\"s\",\"modules\":[{\"path\":\"s\",\"wasmSha256\":\"s\",\"builds\":[{}]}]}"), Json));
+	FStarhermitAotStagedUpdate Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.State.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Kind.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.CommitSha.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.EngineVersion.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.CreatedAt == FDateTime(2026, 1, 2, 3, 4, 5));
+	CHECK(Value.PromoteBy == FDateTime(2026, 1, 2, 3, 4, 5));
+	CHECK(Value.Unfinished == 7);
+	CHECK(Value.LastError.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Modules.Num() == 1);
+}
+
+TEST(GeneratedModels, AotStatus)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"enabled\":true,\"modules\":[{\"path\":\"s\",\"wasmSha256\":\"s\",\"builds\":[{}]}],\"staged\":{\"state\":\"s\",\"kind\":\"s\",\"commitSha\":\"s\",\"engineVersion\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"promoteBy\":\"2026-01-02T03:04:05Z\",\"unfinished\":7,\"lastError\":\"s\",\"modules\":[{\"path\":\"s\",\"wasmSha256\":\"s\",\"builds\":[{}]}]}}"), Json));
+	FStarhermitAotStatus Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.bEnabled == true);
+	CHECK(Value.Modules.Num() == 1);
 }
 
 TEST(GeneratedModels, AuthTokens)
@@ -5119,7 +6410,7 @@ TEST(GeneratedModels, BrowserGameBlockedRemoteObject)
 TEST(GeneratedModels, BrowserGameBundleResult)
 {
 	FStarhermitJsonValue Json;
-	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"clientPublished\":true,\"serverImageLoaded\":true,\"imageDigest\":\"s\",\"bytesReceived\":9007199254740993,\"mode\":\"s\",\"filesRemoved\":7,\"engineVersion\":\"s\",\"deployWarning\":\"s\"}"), Json));
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"clientPublished\":true,\"serverImageLoaded\":true,\"imageDigest\":\"s\",\"bytesReceived\":9007199254740993,\"mode\":\"s\",\"filesRemoved\":7,\"engineVersion\":\"s\",\"deployWarning\":\"s\",\"staged\":true,\"promoteBy\":\"2026-01-02T03:04:05Z\",\"aotBuildsWaiting\":7}"), Json));
 	FStarhermitBrowserGameBundleResult Value;
 	StarhermitReadJson(Json, Value);
 	CHECK(Value.bClientPublished == true);
@@ -5130,6 +6421,9 @@ TEST(GeneratedModels, BrowserGameBundleResult)
 	CHECK(Value.FilesRemoved == 7);
 	CHECK(Value.EngineVersion.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
 	CHECK(Value.DeployWarning.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.bStaged == true);
+	CHECK(Value.PromoteBy == FDateTime(2026, 1, 2, 3, 4, 5));
+	CHECK(Value.AotBuildsWaiting.IsSet() && Value.AotBuildsWaiting.GetValue() == 7);
 }
 
 TEST(GeneratedModels, BrowserGameEloReset)
@@ -5140,6 +6434,19 @@ TEST(GeneratedModels, BrowserGameEloReset)
 	StarhermitReadJson(Json, Value);
 	CHECK(Value.UserId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
 	CHECK(Value.Elo == 1.5);
+}
+
+TEST(GeneratedModels, BrowserGameExternalLink)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"id\":\"s\",\"url\":\"s\",\"status\":\"s\",\"autoReason\":\"s\",\"note\":\"s\"}"), Json));
+	FStarhermitBrowserGameExternalLink Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Id.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Url.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Status.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.AutoReason.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Note.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
 }
 
 TEST(GeneratedModels, BrowserGameFolderUpload)
@@ -5249,6 +6556,41 @@ TEST(GeneratedModels, BrowserGameOwnerPass)
 	CHECK(Value.Url.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
 	CHECK(Value.ExpiresAt == FDateTime(2026, 1, 2, 3, 4, 5));
 	CHECK(Value.LaunchUrl.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+}
+
+TEST(GeneratedModels, BrowserGamePreview)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"kind\":\"s\",\"url\":\"s\",\"displayName\":\"s\",\"launchPath\":\"s\",\"hasManifest\":true,\"cover\":{\"contentType\":\"s\",\"base64\":\"s\"},\"icon\":{\"contentType\":\"s\",\"base64\":\"s\"},\"missing\":[{\"item\":\"s\",\"message\":\"s\",\"docsUrl\":\"s\"}]}"), Json));
+	FStarhermitBrowserGamePreview Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Kind.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Url.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.DisplayName.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.LaunchPath.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.bHasManifest == true);
+	CHECK(Value.Missing.Num() == 1);
+}
+
+TEST(GeneratedModels, BrowserGamePreviewGap)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"item\":\"s\",\"message\":\"s\",\"docsUrl\":\"s\"}"), Json));
+	FStarhermitBrowserGamePreviewGap Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Item.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Message.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.DocsUrl.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+}
+
+TEST(GeneratedModels, BrowserGamePreviewImage)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"contentType\":\"s\",\"base64\":\"s\"}"), Json));
+	FStarhermitBrowserGamePreviewImage Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.ContentType.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Base64.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
 }
 
 TEST(GeneratedModels, BrowserGameReleaseNotes)
@@ -5715,6 +7057,98 @@ TEST(GeneratedModels, CreateBrowserGameLeaderboardRequest)
 	CHECK_EQ(StarhermitToJson(FStarhermitCreateBrowserGameLeaderboardRequest()).Left(1), TEXT("{"));
 }
 
+TEST(GeneratedModels, CrewBillingStoppedEvent)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"crewId\":\"00000000-0000-0000-0000-000000000001\",\"sessionId\":\"00000000-0000-0000-0000-000000000001\",\"reason\":\"s\"}"), Json));
+	FStarhermitCrewBillingStoppedEvent Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.CrewId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.SessionId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.Reason.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+}
+
+TEST(GeneratedModels, CrewCreateRequest)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"nickname\":\"s\",\"prompt\":\"s\",\"voice\":{\"k\":1},\"runner\":\"s\"}"), Json));
+	FStarhermitCrewCreateRequest Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Nickname.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Prompt.IsSet() && Value.Prompt.GetValue().Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Voice.IsSet() && Value.Voice.GetValue().IsObject());
+	CHECK(Value.Runner.IsSet() && Value.Runner.GetValue().Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	FStarhermitJsonValue Written;
+	REQUIRE(FStarhermitJsonValue::Parse(StarhermitToJson(Value), Written));
+	CHECK(Written[TEXT("nickname")] == Json[TEXT("nickname")]);
+	CHECK(Written[TEXT("prompt")] == Json[TEXT("prompt")]);
+	CHECK(Written[TEXT("voice")] == Json[TEXT("voice")]);
+	CHECK(Written[TEXT("runner")] == Json[TEXT("runner")]);
+	CHECK_EQ(StarhermitToJson(FStarhermitCrewCreateRequest()).Left(1), TEXT("{"));
+}
+
+TEST(GeneratedModels, CrewMember)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"nickname\":\"s\",\"prompt\":\"s\",\"voice\":{\"k\":1},\"runner\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"updatedAt\":\"2026-01-02T03:04:05Z\",\"avatarUpdatedAt\":\"2026-01-02T03:04:05Z\"}"), Json));
+	FStarhermitCrewMember Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Id.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.Nickname.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Prompt.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Voice.IsObject());
+	CHECK(Value.Runner.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.CreatedAt == FDateTime(2026, 1, 2, 3, 4, 5));
+	CHECK(Value.UpdatedAt == FDateTime(2026, 1, 2, 3, 4, 5));
+	CHECK(Value.AvatarUpdatedAt == FDateTime(2026, 1, 2, 3, 4, 5));
+}
+
+TEST(GeneratedModels, CrewSession)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"token\":\"s\",\"expiresIn\":7,\"crewId\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"displayName\":\"s\",\"gameSlug\":\"s\"}"), Json));
+	FStarhermitCrewSession Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Token.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.ExpiresIn == 7);
+	CHECK(Value.CrewId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.UserId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.DisplayName.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.GameSlug.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+}
+
+TEST(GeneratedModels, CrewSessionRequest)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"gameSlug\":\"s\"}"), Json));
+	FStarhermitCrewSessionRequest Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.GameSlug.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	FStarhermitJsonValue Written;
+	REQUIRE(FStarhermitJsonValue::Parse(StarhermitToJson(Value), Written));
+	CHECK(Written[TEXT("gameSlug")] == Json[TEXT("gameSlug")]);
+	CHECK_EQ(StarhermitToJson(FStarhermitCrewSessionRequest()).Left(1), TEXT("{"));
+}
+
+TEST(GeneratedModels, CrewUpdateRequest)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"nickname\":\"s\",\"prompt\":\"s\",\"voice\":{\"k\":1},\"runner\":\"s\"}"), Json));
+	FStarhermitCrewUpdateRequest Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Nickname.IsSet() && Value.Nickname.GetValue().Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Prompt.IsSet() && Value.Prompt.GetValue().Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Voice.IsSet() && Value.Voice.GetValue().IsObject());
+	CHECK(Value.Runner.IsSet() && Value.Runner.GetValue().Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	FStarhermitJsonValue Written;
+	REQUIRE(FStarhermitJsonValue::Parse(StarhermitToJson(Value), Written));
+	CHECK(Written[TEXT("nickname")] == Json[TEXT("nickname")]);
+	CHECK(Written[TEXT("prompt")] == Json[TEXT("prompt")]);
+	CHECK(Written[TEXT("voice")] == Json[TEXT("voice")]);
+	CHECK(Written[TEXT("runner")] == Json[TEXT("runner")]);
+	CHECK_EQ(StarhermitToJson(FStarhermitCrewUpdateRequest()).Left(1), TEXT("{"));
+}
+
 TEST(GeneratedModels, EmailedKeyRevocationResult)
 {
 	FStarhermitJsonValue Json;
@@ -6040,6 +7474,17 @@ TEST(GeneratedModels, GameLeaderboardDefinition)
 	CHECK(Value.UpdatedAt == FDateTime(2026, 1, 2, 3, 4, 5));
 }
 
+TEST(GeneratedModels, GameLinkCheck)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"id\":\"s\",\"url\":\"s\",\"status\":\"s\"}"), Json));
+	FStarhermitGameLinkCheck Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Id.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Url.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Status.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+}
+
 TEST(GeneratedModels, GameLinkedAchievement)
 {
 	FStarhermitJsonValue Json;
@@ -6335,6 +7780,15 @@ TEST(GeneratedModels, GameSettingsUpdate)
 	CHECK_EQ(StarhermitToJson(FStarhermitGameSettingsUpdate()).Left(1), TEXT("{"));
 }
 
+TEST(GeneratedModels, GameSignInAvailability)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"available\":true}"), Json));
+	FStarhermitGameSignInAvailability Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.bAvailable == true);
+}
+
 TEST(GeneratedModels, GameSignInCompleteRequest)
 {
 	FStarhermitJsonValue Json;
@@ -6422,6 +7876,159 @@ TEST(GeneratedModels, GameWriteBufferDiagnostics)
 	CHECK(Value.PendingSessions == 7);
 	CHECK(Value.PendingBytes == 9007199254740993LL);
 	CHECK(Value.MaxPendingBytes == 9007199254740993LL);
+}
+
+TEST(GeneratedModels, Guild)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"s\",\"tag\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"logoUpdatedAt\":\"2026-01-02T03:04:05Z\",\"memberCount\":7,\"myRole\":\"s\",\"members\":[{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"displayName\":\"s\",\"role\":\"s\",\"joinedAt\":\"2026-01-02T03:04:05Z\"}]}"), Json));
+	FStarhermitGuild Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Id.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.Name.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Tag.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.CreatedAt == FDateTime(2026, 1, 2, 3, 4, 5));
+	CHECK(Value.LogoUpdatedAt == FDateTime(2026, 1, 2, 3, 4, 5));
+	CHECK(Value.MemberCount == 7);
+	CHECK(Value.MyRole.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Members.Num() == 1);
+}
+
+TEST(GeneratedModels, GuildCreateRequest)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"name\":\"s\",\"tag\":\"s\"}"), Json));
+	FStarhermitGuildCreateRequest Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Name.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Tag.IsSet() && Value.Tag.GetValue().Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	FStarhermitJsonValue Written;
+	REQUIRE(FStarhermitJsonValue::Parse(StarhermitToJson(Value), Written));
+	CHECK(Written[TEXT("name")] == Json[TEXT("name")]);
+	CHECK(Written[TEXT("tag")] == Json[TEXT("tag")]);
+	CHECK_EQ(StarhermitToJson(FStarhermitGuildCreateRequest()).Left(1), TEXT("{"));
+}
+
+TEST(GeneratedModels, GuildInvite)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"guild\":{\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"s\",\"tag\":\"s\",\"logoUpdatedAt\":\"2026-01-02T03:04:05Z\",\"memberCount\":7},\"from\":{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"displayName\":\"s\"},\"createdAt\":\"2026-01-02T03:04:05Z\"}"), Json));
+	FStarhermitGuildInvite Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Id.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.CreatedAt == FDateTime(2026, 1, 2, 3, 4, 5));
+}
+
+TEST(GeneratedModels, GuildInviteSender)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"displayName\":\"s\"}"), Json));
+	FStarhermitGuildInviteSender Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.UserId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.DisplayName.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+}
+
+TEST(GeneratedModels, GuildJoin)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"gameSlug\":\"s\",\"roomId\":\"00000000-0000-0000-0000-000000000001\",\"ticket\":\"s\",\"expiresIn\":7}"), Json));
+	FStarhermitGuildJoin Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.GameSlug.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.RoomId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.Ticket.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.ExpiresIn == 7);
+}
+
+TEST(GeneratedModels, GuildMember)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"displayName\":\"s\",\"role\":\"s\",\"joinedAt\":\"2026-01-02T03:04:05Z\"}"), Json));
+	FStarhermitGuildMember Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.UserId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.DisplayName.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Role.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.JoinedAt == FDateTime(2026, 1, 2, 3, 4, 5));
+}
+
+TEST(GeneratedModels, GuildMembershipEvent)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"guildId\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"reason\":\"s\"}"), Json));
+	FStarhermitGuildMembershipEvent Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.GuildId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.UserId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.Reason.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+}
+
+TEST(GeneratedModels, GuildPresence)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"displayName\":\"s\",\"gameSlug\":\"s\",\"roomId\":\"00000000-0000-0000-0000-000000000001\",\"joinable\":true}"), Json));
+	FStarhermitGuildPresence Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.UserId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.DisplayName.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.GameSlug.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.RoomId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.bJoinable == true);
+}
+
+TEST(GeneratedModels, GuildRoleRequest)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"role\":\"s\"}"), Json));
+	FStarhermitGuildRoleRequest Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Role.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	FStarhermitJsonValue Written;
+	REQUIRE(FStarhermitJsonValue::Parse(StarhermitToJson(Value), Written));
+	CHECK(Written[TEXT("role")] == Json[TEXT("role")]);
+	CHECK_EQ(StarhermitToJson(FStarhermitGuildRoleRequest()).Left(1), TEXT("{"));
+}
+
+TEST(GeneratedModels, GuildSummary)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"s\",\"tag\":\"s\",\"logoUpdatedAt\":\"2026-01-02T03:04:05Z\",\"memberCount\":7}"), Json));
+	FStarhermitGuildSummary Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Id.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.Name.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Tag.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.LogoUpdatedAt == FDateTime(2026, 1, 2, 3, 4, 5));
+	CHECK(Value.MemberCount == 7);
+}
+
+TEST(GeneratedModels, GuildUpdateRequest)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"name\":\"s\",\"tag\":\"s\"}"), Json));
+	FStarhermitGuildUpdateRequest Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Name.IsSet() && Value.Name.GetValue().Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Tag.IsSet() && Value.Tag.GetValue().Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	FStarhermitJsonValue Written;
+	REQUIRE(FStarhermitJsonValue::Parse(StarhermitToJson(Value), Written));
+	CHECK(Written[TEXT("name")] == Json[TEXT("name")]);
+	CHECK(Written[TEXT("tag")] == Json[TEXT("tag")]);
+	CHECK_EQ(StarhermitToJson(FStarhermitGuildUpdateRequest()).Left(1), TEXT("{"));
+}
+
+TEST(GeneratedModels, GuildUserRequest)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"userId\":\"00000000-0000-0000-0000-000000000001\"}"), Json));
+	FStarhermitGuildUserRequest Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.UserId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	FStarhermitJsonValue Written;
+	REQUIRE(FStarhermitJsonValue::Parse(StarhermitToJson(Value), Written));
+	CHECK(Written[TEXT("userId")] == Json[TEXT("userId")]);
+	CHECK_EQ(StarhermitToJson(FStarhermitGuildUserRequest()).Left(1), TEXT("{"));
 }
 
 TEST(GeneratedModels, IdentityLinkConfirmation)
@@ -6546,12 +8153,13 @@ TEST(GeneratedModels, LeaderboardDefinitionUpdate)
 TEST(GeneratedModels, LeaderboardEntry)
 {
 	FStarhermitJsonValue Json;
-	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"score\":1.5,\"rank\":7,\"region\":\"s\",\"submittedAt\":\"2026-01-02T03:04:05Z\"}"), Json));
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"displayName\":\"s\",\"score\":1.5,\"rank\":7,\"region\":\"s\",\"submittedAt\":\"2026-01-02T03:04:05Z\"}"), Json));
 	FStarhermitLeaderboardEntry Value;
 	StarhermitReadJson(Json, Value);
 	CHECK(Value.Id.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
 	CHECK(Value.UserId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
 	CHECK(Value.Username.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.DisplayName.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
 	CHECK(Value.Score == 1.5);
 	CHECK(Value.Rank == 7);
 	CHECK(Value.Region.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
@@ -6561,7 +8169,7 @@ TEST(GeneratedModels, LeaderboardEntry)
 TEST(GeneratedModels, LeaderboardEntryPage)
 {
 	FStarhermitJsonValue Json;
-	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"items\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"score\":1.5,\"rank\":7,\"region\":\"s\",\"submittedAt\":\"2026-01-02T03:04:05Z\"}],\"totalCount\":9007199254740993,\"page\":7,\"pageSize\":7}"), Json));
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"items\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"displayName\":\"s\",\"score\":1.5,\"rank\":7,\"region\":\"s\",\"submittedAt\":\"2026-01-02T03:04:05Z\"}],\"totalCount\":9007199254740993,\"page\":7,\"pageSize\":7}"), Json));
 	FStarhermitLeaderboardEntryPage Value;
 	StarhermitReadJson(Json, Value);
 	CHECK(Value.Items.Num() == 1);
@@ -6953,6 +8561,381 @@ TEST(GeneratedModels, OAuthProvider)
 	CHECK(Value.bLinksExistingAccountsByEmail == true);
 }
 
+TEST(GeneratedModels, PerformanceCandidate)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"profileId\":\"s\",\"settings\":{\"k\":1},\"frameP95Ms\":1.5,\"heldCapFps\":7,\"samples\":9007199254740993,\"source\":\"s\",\"displayClass\":\"s\"}"), Json));
+	FStarhermitPerformanceCandidate Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.ProfileId.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Settings.IsObject());
+	CHECK(Value.FrameP95Ms.IsSet() && Value.FrameP95Ms.GetValue() == 1.5);
+	CHECK(Value.HeldCapFps.IsSet() && Value.HeldCapFps.GetValue() == 7);
+	CHECK(Value.Samples == 9007199254740993LL);
+	CHECK(Value.Source.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.DisplayClass.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+}
+
+TEST(GeneratedModels, PerformanceDisplay)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"width\":7,\"height\":7}"), Json));
+	FStarhermitPerformanceDisplay Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Width.IsSet() && Value.Width.GetValue() == 7);
+	CHECK(Value.Height.IsSet() && Value.Height.GetValue() == 7);
+	FStarhermitJsonValue Written;
+	REQUIRE(FStarhermitJsonValue::Parse(StarhermitToJson(Value), Written));
+	CHECK(Written[TEXT("width")] == Json[TEXT("width")]);
+	CHECK(Written[TEXT("height")] == Json[TEXT("height")]);
+	CHECK_EQ(StarhermitToJson(FStarhermitPerformanceDisplay()).Left(1), TEXT("{"));
+}
+
+TEST(GeneratedModels, PerformanceGraphics)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"schema\":7,\"level\":\"s\",\"trim\":7,\"vector\":{\"k\":1}}"), Json));
+	FStarhermitPerformanceGraphics Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Schema == 7);
+	CHECK(Value.Level.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Trim.IsSet() && Value.Trim.GetValue() == 7);
+	CHECK(Value.Vector.IsObject());
+}
+
+TEST(GeneratedModels, PerformanceNormalizedSystem)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"runtime\":\"s\",\"cpu\":\"s\",\"cpuCores\":7,\"gpu\":\"s\",\"memoryGb\":7,\"browser\":\"s\",\"displayClass\":\"s\",\"refreshHz\":7,\"graphicsApi\":\"s\",\"deviceKind\":\"s\",\"gpuTflops\":1.5,\"gpuMemoryGb\":7,\"unifiedMemory\":true}"), Json));
+	FStarhermitPerformanceNormalizedSystem Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Runtime.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Cpu.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.CpuCores.IsSet() && Value.CpuCores.GetValue() == 7);
+	CHECK(Value.Gpu.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.MemoryGb.IsSet() && Value.MemoryGb.GetValue() == 7);
+	CHECK(Value.Browser.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.DisplayClass.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.RefreshHz.IsSet() && Value.RefreshHz.GetValue() == 7);
+	CHECK(Value.GraphicsApi.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.DeviceKind.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.GpuTflops.IsSet() && Value.GpuTflops.GetValue() == 1.5);
+	CHECK(Value.GpuMemoryGb.IsSet() && Value.GpuMemoryGb.GetValue() == 7);
+	CHECK(Value.bUnifiedMemory.IsSet() && Value.bUnifiedMemory.GetValue() == true);
+}
+
+TEST(GeneratedModels, PerformanceProfile)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"profileId\":\"s\",\"environmentId\":\"s\",\"system\":{\"runtime\":\"s\",\"cpu\":\"s\",\"cpuCores\":7,\"gpu\":\"s\",\"memoryGb\":7,\"browser\":\"s\",\"displayClass\":\"s\",\"refreshHz\":7,\"graphicsApi\":\"s\",\"deviceKind\":\"s\",\"gpuTflops\":1.5,\"gpuMemoryGb\":7,\"unifiedMemory\":true},\"graphics\":{\"schema\":7,\"level\":\"s\",\"trim\":7,\"vector\":{\"k\":1}}}"), Json));
+	FStarhermitPerformanceProfile Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.ProfileId.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.EnvironmentId.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+}
+
+TEST(GeneratedModels, PerformanceProfileRequest)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"runtime\":\"s\",\"engineVersion\":\"s\",\"system\":{\"cpu\":\"s\",\"cpuCores\":7,\"gpu\":\"s\",\"memoryGb\":1.5,\"browser\":\"s\",\"display\":{\"width\":7,\"height\":7},\"refreshHz\":1.5,\"graphicsApi\":\"s\",\"deviceKind\":\"s\",\"gpuTflops\":1.5,\"gpuMemoryGb\":1.5,\"unifiedMemory\":true},\"settings\":{\"k\":1},\"graphics\":{\"k\":1}}"), Json));
+	FStarhermitPerformanceProfileRequest Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Runtime.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.EngineVersion.IsSet() && Value.EngineVersion.GetValue().Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Settings.IsObject());
+	CHECK(Value.Graphics.IsSet() && Value.Graphics.GetValue().IsObject());
+	FStarhermitJsonValue Written;
+	REQUIRE(FStarhermitJsonValue::Parse(StarhermitToJson(Value), Written));
+	CHECK(Written[TEXT("runtime")] == Json[TEXT("runtime")]);
+	CHECK(Written[TEXT("engineVersion")] == Json[TEXT("engineVersion")]);
+	CHECK(Written[TEXT("system")] == Json[TEXT("system")]);
+	CHECK(Written[TEXT("settings")] == Json[TEXT("settings")]);
+	CHECK(Written[TEXT("graphics")] == Json[TEXT("graphics")]);
+	CHECK_EQ(StarhermitToJson(FStarhermitPerformanceProfileRequest()).Left(1), TEXT("{"));
+}
+
+TEST(GeneratedModels, PerformanceRecommendation)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"environmentId\":\"s\",\"targetFps\":7,\"recommended\":{\"profileId\":\"s\",\"settings\":{\"k\":1},\"frameP95Ms\":1.5,\"heldCapFps\":7,\"samples\":9007199254740993,\"source\":\"s\",\"displayClass\":\"s\"},\"candidates\":[{\"profileId\":\"s\",\"settings\":{\"k\":1},\"frameP95Ms\":1.5,\"heldCapFps\":7,\"samples\":9007199254740993,\"source\":\"s\",\"displayClass\":\"s\"}]}"), Json));
+	FStarhermitPerformanceRecommendation Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.EnvironmentId.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.TargetFps == 7);
+	CHECK(Value.Candidates.Num() == 1);
+}
+
+TEST(GeneratedModels, PerformanceRecommendationRequest)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"runtime\":\"s\",\"system\":{\"cpu\":\"s\",\"cpuCores\":7,\"gpu\":\"s\",\"memoryGb\":1.5,\"browser\":\"s\",\"display\":{\"width\":7,\"height\":7},\"refreshHz\":1.5,\"graphicsApi\":\"s\",\"deviceKind\":\"s\",\"gpuTflops\":1.5,\"gpuMemoryGb\":1.5,\"unifiedMemory\":true},\"targetFps\":7}"), Json));
+	FStarhermitPerformanceRecommendationRequest Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Runtime.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.TargetFps == 7);
+	FStarhermitJsonValue Written;
+	REQUIRE(FStarhermitJsonValue::Parse(StarhermitToJson(Value), Written));
+	CHECK(Written[TEXT("runtime")] == Json[TEXT("runtime")]);
+	CHECK(Written[TEXT("system")] == Json[TEXT("system")]);
+	CHECK(Written[TEXT("targetFps")] == Json[TEXT("targetFps")]);
+	CHECK_EQ(StarhermitToJson(FStarhermitPerformanceRecommendationRequest()).Left(1), TEXT("{"));
+}
+
+TEST(GeneratedModels, PerformanceSample)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"profileId\":\"s\",\"mode\":\"s\",\"maxFps\":7,\"windowSeconds\":7,\"frameMs\":{\"avg\":1.5,\"p95\":1.5,\"p99\":1.5},\"scriptMs\":{\"avg\":1.5,\"p95\":1.5,\"p99\":1.5},\"renderMs\":{\"avg\":1.5,\"p95\":1.5,\"p99\":1.5},\"cpuLoad\":1.5,\"gpuLoad\":1.5,\"vsync\":true,\"passMs\":{\"k\":1}}"), Json));
+	FStarhermitPerformanceSample Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.ProfileId.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Mode.IsSet() && Value.Mode.GetValue().Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.MaxFps.IsSet() && Value.MaxFps.GetValue() == 7);
+	CHECK(Value.WindowSeconds.IsSet() && Value.WindowSeconds.GetValue() == 7);
+	CHECK(Value.CpuLoad.IsSet() && Value.CpuLoad.GetValue() == 1.5);
+	CHECK(Value.GpuLoad.IsSet() && Value.GpuLoad.GetValue() == 1.5);
+	CHECK(Value.bVsync.IsSet() && Value.bVsync.GetValue() == true);
+	CHECK(Value.PassMs.IsSet() && Value.PassMs.GetValue().IsObject());
+	FStarhermitJsonValue Written;
+	REQUIRE(FStarhermitJsonValue::Parse(StarhermitToJson(Value), Written));
+	CHECK(Written[TEXT("profileId")] == Json[TEXT("profileId")]);
+	CHECK(Written[TEXT("mode")] == Json[TEXT("mode")]);
+	CHECK(Written[TEXT("maxFps")] == Json[TEXT("maxFps")]);
+	CHECK(Written[TEXT("windowSeconds")] == Json[TEXT("windowSeconds")]);
+	CHECK(Written[TEXT("frameMs")] == Json[TEXT("frameMs")]);
+	CHECK(Written[TEXT("scriptMs")] == Json[TEXT("scriptMs")]);
+	CHECK(Written[TEXT("renderMs")] == Json[TEXT("renderMs")]);
+	CHECK(Written[TEXT("cpuLoad")] == Json[TEXT("cpuLoad")]);
+	CHECK(Written[TEXT("gpuLoad")] == Json[TEXT("gpuLoad")]);
+	CHECK(Written[TEXT("vsync")] == Json[TEXT("vsync")]);
+	CHECK(Written[TEXT("passMs")] == Json[TEXT("passMs")]);
+	CHECK_EQ(StarhermitToJson(FStarhermitPerformanceSample()).Left(1), TEXT("{"));
+}
+
+TEST(GeneratedModels, PerformanceSystem)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"cpu\":\"s\",\"cpuCores\":7,\"gpu\":\"s\",\"memoryGb\":1.5,\"browser\":\"s\",\"display\":{\"width\":7,\"height\":7},\"refreshHz\":1.5,\"graphicsApi\":\"s\",\"deviceKind\":\"s\",\"gpuTflops\":1.5,\"gpuMemoryGb\":1.5,\"unifiedMemory\":true}"), Json));
+	FStarhermitPerformanceSystem Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Cpu.IsSet() && Value.Cpu.GetValue().Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.CpuCores.IsSet() && Value.CpuCores.GetValue() == 7);
+	CHECK(Value.Gpu.IsSet() && Value.Gpu.GetValue().Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.MemoryGb.IsSet() && Value.MemoryGb.GetValue() == 1.5);
+	CHECK(Value.Browser.IsSet() && Value.Browser.GetValue().Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.RefreshHz.IsSet() && Value.RefreshHz.GetValue() == 1.5);
+	CHECK(Value.GraphicsApi.IsSet() && Value.GraphicsApi.GetValue().Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.DeviceKind.IsSet() && Value.DeviceKind.GetValue().Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.GpuTflops.IsSet() && Value.GpuTflops.GetValue() == 1.5);
+	CHECK(Value.GpuMemoryGb.IsSet() && Value.GpuMemoryGb.GetValue() == 1.5);
+	CHECK(Value.bUnifiedMemory.IsSet() && Value.bUnifiedMemory.GetValue() == true);
+	FStarhermitJsonValue Written;
+	REQUIRE(FStarhermitJsonValue::Parse(StarhermitToJson(Value), Written));
+	CHECK(Written[TEXT("cpu")] == Json[TEXT("cpu")]);
+	CHECK(Written[TEXT("cpuCores")] == Json[TEXT("cpuCores")]);
+	CHECK(Written[TEXT("gpu")] == Json[TEXT("gpu")]);
+	CHECK(Written[TEXT("memoryGb")] == Json[TEXT("memoryGb")]);
+	CHECK(Written[TEXT("browser")] == Json[TEXT("browser")]);
+	CHECK(Written[TEXT("display")] == Json[TEXT("display")]);
+	CHECK(Written[TEXT("refreshHz")] == Json[TEXT("refreshHz")]);
+	CHECK(Written[TEXT("graphicsApi")] == Json[TEXT("graphicsApi")]);
+	CHECK(Written[TEXT("deviceKind")] == Json[TEXT("deviceKind")]);
+	CHECK(Written[TEXT("gpuTflops")] == Json[TEXT("gpuTflops")]);
+	CHECK(Written[TEXT("gpuMemoryGb")] == Json[TEXT("gpuMemoryGb")]);
+	CHECK(Written[TEXT("unifiedMemory")] == Json[TEXT("unifiedMemory")]);
+	CHECK_EQ(StarhermitToJson(FStarhermitPerformanceSystem()).Left(1), TEXT("{"));
+}
+
+TEST(GeneratedModels, PerformanceTiming)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"avg\":1.5,\"p95\":1.5,\"p99\":1.5}"), Json));
+	FStarhermitPerformanceTiming Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Avg.IsSet() && Value.Avg.GetValue() == 1.5);
+	CHECK(Value.P95.IsSet() && Value.P95.GetValue() == 1.5);
+	CHECK(Value.P99.IsSet() && Value.P99.GetValue() == 1.5);
+	FStarhermitJsonValue Written;
+	REQUIRE(FStarhermitJsonValue::Parse(StarhermitToJson(Value), Written));
+	CHECK(Written[TEXT("avg")] == Json[TEXT("avg")]);
+	CHECK(Written[TEXT("p95")] == Json[TEXT("p95")]);
+	CHECK(Written[TEXT("p99")] == Json[TEXT("p99")]);
+	CHECK_EQ(StarhermitToJson(FStarhermitPerformanceTiming()).Left(1), TEXT("{"));
+}
+
+TEST(GeneratedModels, PluckAccessGrant)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"gameId\":\"00000000-0000-0000-0000-000000000001\",\"pricePaid\":9007199254740993,\"grantedAt\":\"2026-01-02T03:04:05Z\",\"transactionId\":\"00000000-0000-0000-0000-000000000001\"}"), Json));
+	FStarhermitPluckAccessGrant Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.GameId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.PricePaid == 9007199254740993LL);
+	CHECK(Value.GrantedAt == FDateTime(2026, 1, 2, 3, 4, 5));
+	CHECK(Value.TransactionId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+}
+
+TEST(GeneratedModels, PluckAccessPriceRequest)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"price\":9007199254740993}"), Json));
+	FStarhermitPluckAccessPriceRequest Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Price.IsSet() && Value.Price.GetValue() == 9007199254740993LL);
+	FStarhermitJsonValue Written;
+	REQUIRE(FStarhermitJsonValue::Parse(StarhermitToJson(Value), Written));
+	CHECK(Written[TEXT("price")] == Json[TEXT("price")]);
+	CHECK_EQ(StarhermitToJson(FStarhermitPluckAccessPriceRequest()).Left(1), TEXT("{"));
+}
+
+TEST(GeneratedModels, PluckBalance)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"balance\":9007199254740993,\"currency\":\"s\",\"symbol\":\"s\"}"), Json));
+	FStarhermitPluckBalance Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Balance == 9007199254740993LL);
+	CHECK(Value.Currency.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Symbol.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+}
+
+TEST(GeneratedModels, PluckBuyAccessRequest)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"expectedPrice\":9007199254740993}"), Json));
+	FStarhermitPluckBuyAccessRequest Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.ExpectedPrice == 9007199254740993LL);
+	FStarhermitJsonValue Written;
+	REQUIRE(FStarhermitJsonValue::Parse(StarhermitToJson(Value), Written));
+	CHECK(Written[TEXT("expectedPrice")] == Json[TEXT("expectedPrice")]);
+	CHECK_EQ(StarhermitToJson(FStarhermitPluckBuyAccessRequest()).Left(1), TEXT("{"));
+}
+
+TEST(GeneratedModels, PluckGameAccess)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"gameId\":\"00000000-0000-0000-0000-000000000001\",\"price\":9007199254740993,\"hasAccess\":true,\"isOwner\":true,\"symbol\":\"s\"}"), Json));
+	FStarhermitPluckGameAccess Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.GameId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.Price.IsSet() && Value.Price.GetValue() == 9007199254740993LL);
+	CHECK(Value.bHasAccess == true);
+	CHECK(Value.bIsOwner == true);
+	CHECK(Value.Symbol.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+}
+
+TEST(GeneratedModels, PluckHistoryEntry)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"transactionId\":\"00000000-0000-0000-0000-000000000001\",\"source\":\"s\",\"amount\":9007199254740993,\"balanceAfter\":9007199254740993,\"fee\":9007199254740993,\"gameId\":\"00000000-0000-0000-0000-000000000001\",\"gameName\":\"s\",\"itemKey\":\"s\",\"orderId\":\"00000000-0000-0000-0000-000000000001\",\"counterpartyUserId\":\"00000000-0000-0000-0000-000000000001\",\"memo\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\"}"), Json));
+	FStarhermitPluckHistoryEntry Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.TransactionId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.Source.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Amount == 9007199254740993LL);
+	CHECK(Value.BalanceAfter == 9007199254740993LL);
+	CHECK(Value.Fee == 9007199254740993LL);
+	CHECK(Value.GameId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.GameName.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.ItemKey.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.OrderId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.CounterpartyUserId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.Memo.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.CreatedAt == FDateTime(2026, 1, 2, 3, 4, 5));
+}
+
+TEST(GeneratedModels, PluckHistoryPage)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"entries\":[{\"transactionId\":\"00000000-0000-0000-0000-000000000001\",\"source\":\"s\",\"amount\":9007199254740993,\"balanceAfter\":9007199254740993,\"fee\":9007199254740993,\"gameId\":\"00000000-0000-0000-0000-000000000001\",\"gameName\":\"s\",\"itemKey\":\"s\",\"orderId\":\"00000000-0000-0000-0000-000000000001\",\"counterpartyUserId\":\"00000000-0000-0000-0000-000000000001\",\"memo\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\"}],\"nextBefore\":\"2026-01-02T03:04:05Z\"}"), Json));
+	FStarhermitPluckHistoryPage Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Entries.Num() == 1);
+	CHECK(Value.NextBefore == FDateTime(2026, 1, 2, 3, 4, 5));
+}
+
+TEST(GeneratedModels, PluckItem)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"key\":\"s\",\"name\":\"s\",\"price\":9007199254740993,\"active\":true}"), Json));
+	FStarhermitPluckItem Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Key.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Name.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Price == 9007199254740993LL);
+	CHECK(Value.bActive == true);
+}
+
+TEST(GeneratedModels, PluckItemRequest)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"name\":\"s\",\"price\":9007199254740993,\"active\":true}"), Json));
+	FStarhermitPluckItemRequest Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Name.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Price == 9007199254740993LL);
+	CHECK(Value.bActive.IsSet() && Value.bActive.GetValue() == true);
+	FStarhermitJsonValue Written;
+	REQUIRE(FStarhermitJsonValue::Parse(StarhermitToJson(Value), Written));
+	CHECK(Written[TEXT("name")] == Json[TEXT("name")]);
+	CHECK(Written[TEXT("price")] == Json[TEXT("price")]);
+	CHECK(Written[TEXT("active")] == Json[TEXT("active")]);
+	CHECK_EQ(StarhermitToJson(FStarhermitPluckItemRequest()).Left(1), TEXT("{"));
+}
+
+TEST(GeneratedModels, PluckOrder)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameId\":\"00000000-0000-0000-0000-000000000001\",\"gameName\":\"s\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"itemKey\":\"s\",\"itemName\":\"s\",\"price\":9007199254740993,\"status\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"expiresAt\":\"2026-01-02T03:04:05Z\",\"completedAt\":\"2026-01-02T03:04:05Z\",\"transactionId\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"note\":\"s\",\"deliveredAt\":\"2026-01-02T03:04:05Z\"}"), Json));
+	FStarhermitPluckOrder Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Id.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.GameId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.GameName.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.UserId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.ItemKey.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.ItemName.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Price == 9007199254740993LL);
+	CHECK(Value.Status.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.CreatedAt == FDateTime(2026, 1, 2, 3, 4, 5));
+	CHECK(Value.ExpiresAt == FDateTime(2026, 1, 2, 3, 4, 5));
+	CHECK(Value.CompletedAt == FDateTime(2026, 1, 2, 3, 4, 5));
+	CHECK(Value.TransactionId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.GameSlug.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Note.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.DeliveredAt == FDateTime(2026, 1, 2, 3, 4, 5));
+}
+
+TEST(GeneratedModels, PluckOrderCreate)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"itemKey\":\"s\",\"note\":\"s\"}"), Json));
+	FStarhermitPluckOrderCreate Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.ItemKey.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Note.IsSet() && Value.Note.GetValue().Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	FStarhermitJsonValue Written;
+	REQUIRE(FStarhermitJsonValue::Parse(StarhermitToJson(Value), Written));
+	CHECK(Written[TEXT("itemKey")] == Json[TEXT("itemKey")]);
+	CHECK(Written[TEXT("note")] == Json[TEXT("note")]);
+	CHECK_EQ(StarhermitToJson(FStarhermitPluckOrderCreate()).Left(1), TEXT("{"));
+}
+
+TEST(GeneratedModels, PreviewBrowserGameRequest)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"url\":\"s\",\"launchPath\":\"s\"}"), Json));
+	FStarhermitPreviewBrowserGameRequest Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Url.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.LaunchPath.IsSet() && Value.LaunchPath.GetValue().Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	FStarhermitJsonValue Written;
+	REQUIRE(FStarhermitJsonValue::Parse(StarhermitToJson(Value), Written));
+	CHECK(Written[TEXT("url")] == Json[TEXT("url")]);
+	CHECK(Written[TEXT("launchPath")] == Json[TEXT("launchPath")]);
+	CHECK_EQ(StarhermitToJson(FStarhermitPreviewBrowserGameRequest()).Left(1), TEXT("{"));
+}
+
 TEST(GeneratedModels, PublicKeyChallenge)
 {
 	FStarhermitJsonValue Json;
@@ -7028,20 +9011,31 @@ TEST(GeneratedModels, PublicKeyRegistrationReceipt)
 TEST(GeneratedModels, PublicKeyRegistrationRequest)
 {
 	FStarhermitJsonValue Json;
-	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"email\":\"s\",\"keyType\":\"s\",\"keyData\":\"s\",\"userId\":\"00000000-0000-0000-0000-000000000001\"}"), Json));
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"email\":\"s\",\"keyType\":\"s\",\"keyData\":\"s\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"clientLabel\":\"s\"}"), Json));
 	FStarhermitPublicKeyRegistrationRequest Value;
 	StarhermitReadJson(Json, Value);
 	CHECK(Value.Email.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
 	CHECK(Value.KeyType.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
 	CHECK(Value.KeyData.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
 	CHECK(Value.UserId.IsSet() && Value.UserId.GetValue().Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.ClientLabel.IsSet() && Value.ClientLabel.GetValue().Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
 	FStarhermitJsonValue Written;
 	REQUIRE(FStarhermitJsonValue::Parse(StarhermitToJson(Value), Written));
 	CHECK(Written[TEXT("email")] == Json[TEXT("email")]);
 	CHECK(Written[TEXT("keyType")] == Json[TEXT("keyType")]);
 	CHECK(Written[TEXT("keyData")] == Json[TEXT("keyData")]);
 	CHECK(Written[TEXT("userId")] == Json[TEXT("userId")]);
+	CHECK(Written[TEXT("clientLabel")] == Json[TEXT("clientLabel")]);
 	CHECK_EQ(StarhermitToJson(FStarhermitPublicKeyRegistrationRequest()).Left(1), TEXT("{"));
+}
+
+TEST(GeneratedModels, PublicKeyRegistrationStatus)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"status\":\"s\"}"), Json));
+	FStarhermitPublicKeyRegistrationStatus Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Status.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
 }
 
 TEST(GeneratedModels, PublicKeyRegistrationVerified)
@@ -7059,7 +9053,7 @@ TEST(GeneratedModels, PublicKeyRegistrationVerified)
 TEST(GeneratedModels, PublicKeyRevocation)
 {
 	FStarhermitJsonValue Json;
-	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"revoked\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"keyType\":\"s\",\"keyData\":\"s\",\"label\":\"s\",\"fingerprint\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"isRevoked\":true,\"revokedAt\":\"2026-01-02T03:04:05Z\",\"lastUsedAt\":\"2026-01-02T03:04:05Z\",\"metadata\":\"s\"}],\"sessionsEnded\":7}"), Json));
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"revoked\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"keyType\":\"s\",\"keyData\":\"s\",\"label\":\"s\",\"fingerprint\":\"s\",\"createdAt\":\"2026-01-02T03:04:05Z\",\"isRevoked\":true,\"revokedAt\":\"2026-01-02T03:04:05Z\",\"lastUsedAt\":\"2026-01-02T03:04:05Z\",\"lastUsedIp\":\"s\",\"lastUsedUserAgent\":\"s\",\"lastUsedLocation\":\"s\",\"metadata\":\"s\",\"origin\":\"s\",\"approvedByKeyId\":\"00000000-0000-0000-0000-000000000001\"}],\"sessionsEnded\":7}"), Json));
 	FStarhermitPublicKeyRevocation Value;
 	StarhermitReadJson(Json, Value);
 	CHECK(Value.Revoked.Num() == 1);
@@ -7238,6 +9232,131 @@ TEST(GeneratedModels, PublisherUploadTarget)
 	CHECK(Value.FieldKey.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
 }
 
+TEST(GeneratedModels, QrSignInAccount)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"username\":\"s\",\"displayName\":\"s\"}"), Json));
+	FStarhermitQrSignInAccount Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Username.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.DisplayName.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+}
+
+TEST(GeneratedModels, QrSignInApproval)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"requestId\":\"s\",\"matchNumber\":7}"), Json));
+	FStarhermitQrSignInApproval Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.RequestId.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.MatchNumber == 7);
+	FStarhermitJsonValue Written;
+	REQUIRE(FStarhermitJsonValue::Parse(StarhermitToJson(Value), Written));
+	CHECK(Written[TEXT("requestId")] == Json[TEXT("requestId")]);
+	CHECK(Written[TEXT("matchNumber")] == Json[TEXT("matchNumber")]);
+	CHECK_EQ(StarhermitToJson(FStarhermitQrSignInApproval()).Left(1), TEXT("{"));
+}
+
+TEST(GeneratedModels, QrSignInDenial)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"state\":\"s\"}"), Json));
+	FStarhermitQrSignInDenial Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.State.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+}
+
+TEST(GeneratedModels, QrSignInRequestReference)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"requestId\":\"s\"}"), Json));
+	FStarhermitQrSignInRequestReference Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.RequestId.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	FStarhermitJsonValue Written;
+	REQUIRE(FStarhermitJsonValue::Parse(StarhermitToJson(Value), Written));
+	CHECK(Written[TEXT("requestId")] == Json[TEXT("requestId")]);
+	CHECK_EQ(StarhermitToJson(FStarhermitQrSignInRequestReference()).Left(1), TEXT("{"));
+}
+
+TEST(GeneratedModels, QrSignInScan)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"state\":\"s\",\"platform\":\"s\",\"deviceName\":\"s\",\"clientVersion\":\"s\",\"requestedAt\":\"2026-01-02T03:04:05Z\",\"expiresAt\":\"2026-01-02T03:04:05Z\",\"ip\":\"s\",\"location\":\"s\",\"userAgent\":\"s\",\"sameNetwork\":true}"), Json));
+	FStarhermitQrSignInScan Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.State.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Platform.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.DeviceName.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.ClientVersion.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.RequestedAt == FDateTime(2026, 1, 2, 3, 4, 5));
+	CHECK(Value.ExpiresAt == FDateTime(2026, 1, 2, 3, 4, 5));
+	CHECK(Value.Ip.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Location.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.UserAgent.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.bSameNetwork == true);
+}
+
+TEST(GeneratedModels, QrSignInStart)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"requestId\":\"s\",\"pollSecret\":\"s\",\"matchNumber\":7,\"expiresAt\":\"2026-01-02T03:04:05Z\",\"pollIntervalSeconds\":7}"), Json));
+	FStarhermitQrSignInStart Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.RequestId.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.PollSecret.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.MatchNumber == 7);
+	CHECK(Value.ExpiresAt == FDateTime(2026, 1, 2, 3, 4, 5));
+	CHECK(Value.PollIntervalSeconds == 7);
+}
+
+TEST(GeneratedModels, QrSignInStartRequest)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"keyType\":\"s\",\"publicKey\":\"s\",\"deviceName\":\"s\",\"platform\":\"s\",\"clientVersion\":\"s\"}"), Json));
+	FStarhermitQrSignInStartRequest Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.KeyType.IsSet() && Value.KeyType.GetValue().Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.PublicKey.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.DeviceName.IsSet() && Value.DeviceName.GetValue().Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Platform.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.ClientVersion.IsSet() && Value.ClientVersion.GetValue().Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	FStarhermitJsonValue Written;
+	REQUIRE(FStarhermitJsonValue::Parse(StarhermitToJson(Value), Written));
+	CHECK(Written[TEXT("keyType")] == Json[TEXT("keyType")]);
+	CHECK(Written[TEXT("publicKey")] == Json[TEXT("publicKey")]);
+	CHECK(Written[TEXT("deviceName")] == Json[TEXT("deviceName")]);
+	CHECK(Written[TEXT("platform")] == Json[TEXT("platform")]);
+	CHECK(Written[TEXT("clientVersion")] == Json[TEXT("clientVersion")]);
+	CHECK_EQ(StarhermitToJson(FStarhermitQrSignInStartRequest()).Left(1), TEXT("{"));
+}
+
+TEST(GeneratedModels, QrSignInStatus)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"state\":\"s\",\"reason\":\"s\",\"expiresAt\":\"2026-01-02T03:04:05Z\",\"account\":{\"username\":\"s\",\"displayName\":\"s\"}}"), Json));
+	FStarhermitQrSignInStatus Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.State.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.Reason.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.ExpiresAt == FDateTime(2026, 1, 2, 3, 4, 5));
+}
+
+TEST(GeneratedModels, QrSignInStatusRequest)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"requestId\":\"s\",\"pollSecret\":\"s\"}"), Json));
+	FStarhermitQrSignInStatusRequest Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.RequestId.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.PollSecret.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	FStarhermitJsonValue Written;
+	REQUIRE(FStarhermitJsonValue::Parse(StarhermitToJson(Value), Written));
+	CHECK(Written[TEXT("requestId")] == Json[TEXT("requestId")]);
+	CHECK(Written[TEXT("pollSecret")] == Json[TEXT("pollSecret")]);
+	CHECK_EQ(StarhermitToJson(FStarhermitQrSignInStatusRequest()).Left(1), TEXT("{"));
+}
+
 TEST(GeneratedModels, RatingQuery)
 {
 	FStarhermitJsonValue Json;
@@ -7295,6 +9414,39 @@ TEST(GeneratedModels, RatingSummary)
 	CHECK(Value.FriendsCount == 7);
 }
 
+TEST(GeneratedModels, RealtimeAlly)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"participantId\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"alliedWithUserId\":\"00000000-0000-0000-0000-000000000001\",\"guildId\":\"00000000-0000-0000-0000-000000000001\"}"), Json));
+	FStarhermitRealtimeAlly Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.ParticipantId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.UserId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.AlliedWithUserId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+	CHECK(Value.GuildId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
+}
+
+TEST(GeneratedModels, RealtimeAllyJoinRequest)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"ticket\":\"s\"}"), Json));
+	FStarhermitRealtimeAllyJoinRequest Value;
+	StarhermitReadJson(Json, Value);
+	CHECK(Value.Ticket.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	FStarhermitJsonValue Written;
+	REQUIRE(FStarhermitJsonValue::Parse(StarhermitToJson(Value), Written));
+	CHECK(Written[TEXT("ticket")] == Json[TEXT("ticket")]);
+	CHECK_EQ(StarhermitToJson(FStarhermitRealtimeAllyJoinRequest()).Left(1), TEXT("{"));
+}
+
+TEST(GeneratedModels, RealtimeAllyJoinResult)
+{
+	FStarhermitJsonValue Json;
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"room\":{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"alliesMayJoin\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"displayName\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\",\"isCrew\":true,\"crewOwnerId\":\"00000000-0000-0000-0000-000000000001\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7},\"ally\":{\"participantId\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"alliedWithUserId\":\"00000000-0000-0000-0000-000000000001\",\"guildId\":\"00000000-0000-0000-0000-000000000001\"}}"), Json));
+	FStarhermitRealtimeAllyJoinResult Value;
+	StarhermitReadJson(Json, Value);
+}
+
 TEST(GeneratedModels, RealtimeConnectionTicket)
 {
 	FStarhermitJsonValue Json;
@@ -7321,7 +9473,7 @@ TEST(GeneratedModels, RealtimeCreateInviteRequest)
 TEST(GeneratedModels, RealtimeCreateRoomRequest)
 {
 	FStarhermitJsonValue Json;
-	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"gameSlug\":\"s\",\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"metadata\":{\"k\":1},\"aiPlayers\":7,\"name\":\"s\",\"isVisible\":true,\"backfillAiPlayers\":7,\"joinInProgress\":true}"), Json));
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"gameSlug\":\"s\",\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"metadata\":{\"k\":1},\"aiPlayers\":7,\"name\":\"s\",\"isVisible\":true,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"alliesMayJoin\":true}"), Json));
 	FStarhermitRealtimeCreateRoomRequest Value;
 	StarhermitReadJson(Json, Value);
 	CHECK(Value.GameSlug.IsSet() && Value.GameSlug.GetValue().Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
@@ -7334,6 +9486,7 @@ TEST(GeneratedModels, RealtimeCreateRoomRequest)
 	CHECK(Value.bIsVisible.IsSet() && Value.bIsVisible.GetValue() == true);
 	CHECK(Value.BackfillAiPlayers.IsSet() && Value.BackfillAiPlayers.GetValue() == 7);
 	CHECK(Value.bJoinInProgress.IsSet() && Value.bJoinInProgress.GetValue() == true);
+	CHECK(Value.bAlliesMayJoin.IsSet() && Value.bAlliesMayJoin.GetValue() == true);
 	FStarhermitJsonValue Written;
 	REQUIRE(FStarhermitJsonValue::Parse(StarhermitToJson(Value), Written));
 	CHECK(Written[TEXT("gameSlug")] == Json[TEXT("gameSlug")]);
@@ -7346,6 +9499,7 @@ TEST(GeneratedModels, RealtimeCreateRoomRequest)
 	CHECK(Written[TEXT("isVisible")] == Json[TEXT("isVisible")]);
 	CHECK(Written[TEXT("backfillAiPlayers")] == Json[TEXT("backfillAiPlayers")]);
 	CHECK(Written[TEXT("joinInProgress")] == Json[TEXT("joinInProgress")]);
+	CHECK(Written[TEXT("alliesMayJoin")] == Json[TEXT("alliesMayJoin")]);
 	CHECK_EQ(StarhermitToJson(FStarhermitRealtimeCreateRoomRequest()).Left(1), TEXT("{"));
 }
 
@@ -7396,18 +9550,21 @@ TEST(GeneratedModels, RealtimeMatchmakingTicket)
 TEST(GeneratedModels, RealtimeParticipant)
 {
 	FStarhermitJsonValue Json;
-	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\"}"), Json));
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"displayName\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\",\"isCrew\":true,\"crewOwnerId\":\"00000000-0000-0000-0000-000000000001\"}"), Json));
 	FStarhermitRealtimeParticipant Value;
 	StarhermitReadJson(Json, Value);
 	CHECK(Value.Id.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
 	CHECK(Value.UserId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
 	CHECK(Value.Username.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
+	CHECK(Value.DisplayName.Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
 	CHECK(Value.bIsAi == true);
 	CHECK(Value.bIsHost == true);
 	CHECK(Value.Team == 7);
 	CHECK(Value.Slot == 7);
 	CHECK(Value.JoinedAt == FDateTime(2026, 1, 2, 3, 4, 5));
 	CHECK(Value.LeftAt == FDateTime(2026, 1, 2, 3, 4, 5));
+	CHECK(Value.bIsCrew == true);
+	CHECK(Value.CrewOwnerId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
 }
 
 TEST(GeneratedModels, RealtimeQuickJoinRequest)
@@ -7436,7 +9593,7 @@ TEST(GeneratedModels, RealtimeQuickJoinRequest)
 TEST(GeneratedModels, RealtimeRoom)
 {
 	FStarhermitJsonValue Json;
-	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}"), Json));
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"gameSlug\":\"s\",\"hostUserId\":\"00000000-0000-0000-0000-000000000001\",\"status\":\"s\",\"gameSessionId\":\"00000000-0000-0000-0000-000000000001\",\"config\":{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"alliesMayJoin\":true,\"metadata\":{\"k\":1}},\"participants\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"displayName\":\"s\",\"isAi\":true,\"isHost\":true,\"team\":7,\"slot\":7,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"leftAt\":\"2026-01-02T03:04:05Z\",\"isCrew\":true,\"crewOwnerId\":\"00000000-0000-0000-0000-000000000001\"}],\"createdAt\":\"2026-01-02T03:04:05Z\",\"openedAt\":\"2026-01-02T03:04:05Z\",\"startedAt\":\"2026-01-02T03:04:05Z\",\"closedAt\":\"2026-01-02T03:04:05Z\",\"result\":{\"k\":1},\"name\":\"s\",\"joinCode\":\"s\",\"isVisible\":true,\"revision\":7}"), Json));
 	FStarhermitRealtimeRoom Value;
 	StarhermitReadJson(Json, Value);
 	CHECK(Value.Id.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
@@ -7459,7 +9616,7 @@ TEST(GeneratedModels, RealtimeRoom)
 TEST(GeneratedModels, RealtimeRoomConfig)
 {
 	FStarhermitJsonValue Json;
-	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"metadata\":{\"k\":1}}"), Json));
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"teamCount\":7,\"seatsPerTeam\":7,\"backfillAfterSeconds\":7,\"aiPlayers\":7,\"backfillAiPlayers\":7,\"joinInProgress\":true,\"alliesMayJoin\":true,\"metadata\":{\"k\":1}}"), Json));
 	FStarhermitRealtimeRoomConfig Value;
 	StarhermitReadJson(Json, Value);
 	CHECK(Value.TeamCount == 7);
@@ -7468,6 +9625,7 @@ TEST(GeneratedModels, RealtimeRoomConfig)
 	CHECK(Value.AiPlayers == 7);
 	CHECK(Value.BackfillAiPlayers.IsSet() && Value.BackfillAiPlayers.GetValue() == 7);
 	CHECK(Value.bJoinInProgress == true);
+	CHECK(Value.bAlliesMayJoin == true);
 	CHECK(Value.Metadata.IsObject());
 }
 
@@ -7540,7 +9698,7 @@ TEST(GeneratedModels, RealtimeSubmitResultRequest)
 TEST(GeneratedModels, RealtimeUpdateRoomRequest)
 {
 	FStarhermitJsonValue Json;
-	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"name\":\"s\",\"isVisible\":true,\"metadata\":{\"k\":1},\"expectedRevision\":7,\"backfillAiPlayers\":7,\"backfillAllEmptySeats\":true,\"joinInProgress\":true}"), Json));
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"name\":\"s\",\"isVisible\":true,\"metadata\":{\"k\":1},\"expectedRevision\":7,\"backfillAiPlayers\":7,\"backfillAllEmptySeats\":true,\"joinInProgress\":true,\"alliesMayJoin\":true}"), Json));
 	FStarhermitRealtimeUpdateRoomRequest Value;
 	StarhermitReadJson(Json, Value);
 	CHECK(Value.Name.IsSet() && Value.Name.GetValue().Equals(FString(TEXT("s")), ESearchCase::CaseSensitive));
@@ -7550,6 +9708,7 @@ TEST(GeneratedModels, RealtimeUpdateRoomRequest)
 	CHECK(Value.BackfillAiPlayers.IsSet() && Value.BackfillAiPlayers.GetValue() == 7);
 	CHECK(Value.bBackfillAllEmptySeats.IsSet() && Value.bBackfillAllEmptySeats.GetValue() == true);
 	CHECK(Value.bJoinInProgress.IsSet() && Value.bJoinInProgress.GetValue() == true);
+	CHECK(Value.bAlliesMayJoin.IsSet() && Value.bAlliesMayJoin.GetValue() == true);
 	FStarhermitJsonValue Written;
 	REQUIRE(FStarhermitJsonValue::Parse(StarhermitToJson(Value), Written));
 	CHECK(Written[TEXT("name")] == Json[TEXT("name")]);
@@ -7559,6 +9718,7 @@ TEST(GeneratedModels, RealtimeUpdateRoomRequest)
 	CHECK(Written[TEXT("backfillAiPlayers")] == Json[TEXT("backfillAiPlayers")]);
 	CHECK(Written[TEXT("backfillAllEmptySeats")] == Json[TEXT("backfillAllEmptySeats")]);
 	CHECK(Written[TEXT("joinInProgress")] == Json[TEXT("joinInProgress")]);
+	CHECK(Written[TEXT("alliesMayJoin")] == Json[TEXT("alliesMayJoin")]);
 	CHECK_EQ(StarhermitToJson(FStarhermitRealtimeUpdateRoomRequest()).Left(1), TEXT("{"));
 }
 
@@ -8137,7 +10297,7 @@ TEST(GeneratedModels, VoiceMuteChangedEvent)
 TEST(GeneratedModels, VoiceParticipant)
 {
 	FStarhermitJsonValue Json;
-	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isMuted\":true,\"isConnected\":true,\"joinedAt\":\"2026-01-02T03:04:05Z\"}"), Json));
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isMuted\":true,\"isConnected\":true,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"isCrew\":true,\"crewOwnerId\":\"00000000-0000-0000-0000-000000000001\"}"), Json));
 	FStarhermitVoiceParticipant Value;
 	StarhermitReadJson(Json, Value);
 	CHECK(Value.UserId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
@@ -8145,6 +10305,8 @@ TEST(GeneratedModels, VoiceParticipant)
 	CHECK(Value.bIsMuted == true);
 	CHECK(Value.bIsConnected == true);
 	CHECK(Value.JoinedAt == FDateTime(2026, 1, 2, 3, 4, 5));
+	CHECK(Value.bIsCrew == true);
+	CHECK(Value.CrewOwnerId.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));
 }
 
 TEST(GeneratedModels, VoiceParticipantEvent)
@@ -8172,7 +10334,7 @@ TEST(GeneratedModels, VoiceParticipantJoinedEvent)
 TEST(GeneratedModels, VoiceRoom)
 {
 	FStarhermitJsonValue Json;
-	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"conversationId\":\"00000000-0000-0000-0000-000000000001\",\"creatorUserId\":\"00000000-0000-0000-0000-000000000001\",\"codec\":\"s\",\"status\":\"s\",\"maxParticipants\":7,\"createdAt\":\"2026-01-02T03:04:05Z\",\"participants\":[{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isMuted\":true,\"isConnected\":true,\"joinedAt\":\"2026-01-02T03:04:05Z\"}]}"), Json));
+	REQUIRE(FStarhermitJsonValue::Parse(TEXT("{\"id\":\"00000000-0000-0000-0000-000000000001\",\"conversationId\":\"00000000-0000-0000-0000-000000000001\",\"creatorUserId\":\"00000000-0000-0000-0000-000000000001\",\"codec\":\"s\",\"status\":\"s\",\"maxParticipants\":7,\"createdAt\":\"2026-01-02T03:04:05Z\",\"participants\":[{\"userId\":\"00000000-0000-0000-0000-000000000001\",\"username\":\"s\",\"isMuted\":true,\"isConnected\":true,\"joinedAt\":\"2026-01-02T03:04:05Z\",\"isCrew\":true,\"crewOwnerId\":\"00000000-0000-0000-0000-000000000001\"}]}"), Json));
 	FStarhermitVoiceRoom Value;
 	StarhermitReadJson(Json, Value);
 	CHECK(Value.Id.Equals(FString(TEXT("00000000-0000-0000-0000-000000000001")), ESearchCase::CaseSensitive));

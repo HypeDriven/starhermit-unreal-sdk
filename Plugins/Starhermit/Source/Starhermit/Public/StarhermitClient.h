@@ -84,8 +84,9 @@ public:
 	TSharedRef<FStarhermitVoiceConnection> CreateVoiceConnection(const FString& RoomId, EStarhermitVoiceProtocol Protocol);
 	TSharedRef<FStarhermitVoiceConnection> CreateVoiceConnection(const FString& RoomId);
 	/** An authoritative game session's socket; bUseLaunchToken authorises with GameSlug's launch token. */
-	TSharedRef<FStarhermitGameConnection> CreateGameConnection(const FString& SessionId, bool bUseLaunchToken = false, const FString& GameSlug = FString(), const FString& Build = FString());
-	TSharedRef<FStarhermitRealtimeConnection> CreateRealtimeConnection(const FString& RoomId, bool bUseLaunchToken = false, const FString& GameSlug = FString());
+	TSharedRef<FStarhermitGameConnection> CreateGameConnection(const FString& SessionId, bool bUseLaunchToken = false, const FString& GameSlug = FString(), const FString& Build = FString(), int32 MaxMessageBytes = 0);
+	/** A realtime room's socket; bAddressedFrames opens it with ?proto=2, so a host can address frames to chosen participants. */
+	TSharedRef<FStarhermitRealtimeConnection> CreateRealtimeConnection(const FString& RoomId, bool bUseLaunchToken = false, const FString& GameSlug = FString(), bool bAddressedFrames = false);
 	TSharedRef<FStarhermitRelayConnection> CreateRelayConnection(const FString& SessionId, const FString& TitleId, bool bUseLaunchToken = false, const FString& GameSlug = FString());
 	TSharedRef<FStarhermitGameUploadConnection> CreateGameUploadConnection(const FStarhermitGameUploadTarget& Target);
 

@@ -68,6 +68,12 @@
       "source": "ActivityController.cs"
     },
     {
+      "operationId": "Auth.RegistrationStatus",
+      "method": "GET",
+      "path": "/api/v1/auth/public-key/register/{}",
+      "source": "AuthController.cs"
+    },
+    {
       "operationId": "Auth.Register",
       "method": "POST",
       "path": "/api/v1/auth/public-key/register",
@@ -131,6 +137,12 @@
       "operationId": "Auth.OAuthProviders",
       "method": "GET",
       "path": "/api/v1/auth/oauth/providers",
+      "source": "AuthController.cs"
+    },
+    {
+      "operationId": "Auth.GameSignInAvailability",
+      "method": "GET",
+      "path": "/api/v1/auth/games/{}/sign-in/availability",
       "source": "AuthController.cs"
     },
     {
@@ -314,10 +326,88 @@
       "source": "CloudSavesController.cs"
     },
     {
+      "operationId": "Crew.List",
+      "method": "GET",
+      "path": "/api/v1/me/crew",
+      "source": "CrewController.cs"
+    },
+    {
+      "operationId": "Crew.Create",
+      "method": "POST",
+      "path": "/api/v1/me/crew",
+      "source": "CrewController.cs"
+    },
+    {
+      "operationId": "Crew.Get",
+      "method": "GET",
+      "path": "/api/v1/me/crew/{}",
+      "source": "CrewController.cs"
+    },
+    {
+      "operationId": "Crew.Update",
+      "method": "PATCH",
+      "path": "/api/v1/me/crew/{}",
+      "source": "CrewController.cs"
+    },
+    {
+      "operationId": "Crew.Delete",
+      "method": "DELETE",
+      "path": "/api/v1/me/crew/{}",
+      "source": "CrewController.cs"
+    },
+    {
+      "operationId": "Crew.SetAvatar",
+      "method": "PUT",
+      "path": "/api/v1/me/crew/{}/avatar",
+      "source": "CrewController.cs"
+    },
+    {
+      "operationId": "Crew.ClearAvatar",
+      "method": "DELETE",
+      "path": "/api/v1/me/crew/{}/avatar",
+      "source": "CrewController.cs"
+    },
+    {
+      "operationId": "Crew.Session",
+      "method": "POST",
+      "path": "/api/v1/me/crew/{}/session",
+      "source": "CrewController.cs"
+    },
+    {
+      "operationId": "Crew.GetAvatar",
+      "method": "GET",
+      "path": "/api/v1/crew/{}/avatar",
+      "source": "CrewController.cs"
+    },
+    {
       "operationId": "EmailWebhook.Resend",
       "method": "POST",
       "path": "/api/v1/webhooks/email/resend",
       "source": "EmailWebhookController.cs"
+    },
+    {
+      "operationId": "EngineAotCompilers.List",
+      "method": "GET",
+      "path": "/api/v1/engine/aot/compilers",
+      "source": "EngineAotCompilersController.cs"
+    },
+    {
+      "operationId": "EngineAot.Artefact",
+      "method": "GET",
+      "path": "/api/v1/engine/aot/{}/{}/{}",
+      "source": "EngineAotController.cs"
+    },
+    {
+      "operationId": "EngineAot.Signature",
+      "method": "GET",
+      "path": "/api/v1/engine/aot/{}/{}/{}/signature",
+      "source": "EngineAotController.cs"
+    },
+    {
+      "operationId": "EngineReleases.WikiPublished",
+      "method": "POST",
+      "path": "/api/v1/engine/releases/wiki-published",
+      "source": "EngineReleasesController.cs"
     },
     {
       "operationId": "EngineReleases.List",
@@ -330,6 +420,42 @@
       "method": "GET",
       "path": "/api/v1/engine/releases/{}",
       "source": "EngineReleasesController.cs"
+    },
+    {
+      "operationId": "EngineStore.Create",
+      "method": "POST",
+      "path": "/api/v1/engine/store/uploads",
+      "source": "EngineStoreController.cs"
+    },
+    {
+      "operationId": "EngineStore.Put",
+      "method": "PUT",
+      "path": "/api/v1/engine/store/uploads/{}/files/{}",
+      "source": "EngineStoreController.cs"
+    },
+    {
+      "operationId": "EngineStore.PutTar",
+      "method": "POST",
+      "path": "/api/v1/engine/store/uploads/{}/tar",
+      "source": "EngineStoreController.cs"
+    },
+    {
+      "operationId": "EngineStore.Finalize",
+      "method": "POST",
+      "path": "/api/v1/engine/store/uploads/{}/finalize",
+      "source": "EngineStoreController.cs"
+    },
+    {
+      "operationId": "EngineStore.Delete",
+      "method": "DELETE",
+      "path": "/api/v1/engine/store/uploads/{}",
+      "source": "EngineStoreController.cs"
+    },
+    {
+      "operationId": "EngineStore.Index",
+      "method": "GET",
+      "path": "/api/v1/engine/store/index",
+      "source": "EngineStoreController.cs"
     },
     {
       "operationId": "ExternalSoftware.GetLinks",
@@ -476,6 +602,12 @@
       "source": "GameAnalyticsController.cs"
     },
     {
+      "operationId": "GameAnalytics.Performance",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/performance",
+      "source": "GameAnalyticsController.cs"
+    },
+    {
       "operationId": "GameAnalytics.Refunds",
       "method": "GET",
       "path": "/api/v1/me/github-games/{}/analytics/refunds",
@@ -503,12 +635,6 @@
       "operationId": "GameAnalytics.Platforms",
       "method": "GET",
       "path": "/api/v1/me/github-games/{}/analytics/platforms",
-      "source": "GameAnalyticsController.cs"
-    },
-    {
-      "operationId": "GameAnalytics.Performance",
-      "method": "GET",
-      "path": "/api/v1/me/github-games/{}/analytics/performance",
       "source": "GameAnalyticsController.cs"
     },
     {
@@ -572,6 +698,24 @@
       "source": "GameAnalyticsController.cs"
     },
     {
+      "operationId": "GameAotStatus.Status",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/aot",
+      "source": "GameAotStatusController.cs"
+    },
+    {
+      "operationId": "GameAotStatus.Promote",
+      "method": "POST",
+      "path": "/api/v1/me/github-games/{}/aot/staged/promote",
+      "source": "GameAotStatusController.cs"
+    },
+    {
+      "operationId": "GameAotStatus.Discard",
+      "method": "DELETE",
+      "path": "/api/v1/me/github-games/{}/aot/staged",
+      "source": "GameAotStatusController.cs"
+    },
+    {
       "operationId": "GameDiagnostics.Get",
       "method": "GET",
       "path": "/api/v1/games/{}/diagnostics",
@@ -606,6 +750,54 @@
       "method": "GET",
       "path": "/api/v1/game-host/{}/fallback/{}",
       "source": "GameHostAssetsController.cs"
+    },
+    {
+      "operationId": "GameLinks.Check",
+      "method": "GET",
+      "path": "/api/v1/games/{}/links/{}",
+      "source": "GameLinksController.cs"
+    },
+    {
+      "operationId": "GameLinks.OwnerLinks",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/links",
+      "source": "GameLinksController.cs"
+    },
+    {
+      "operationId": "GameLinks.Reviews",
+      "method": "GET",
+      "path": "/api/v1/moderation/links",
+      "source": "GameLinksController.cs"
+    },
+    {
+      "operationId": "GameLinks.ReviewHosts",
+      "method": "GET",
+      "path": "/api/v1/moderation/links/hosts",
+      "source": "GameLinksController.cs"
+    },
+    {
+      "operationId": "GameLinks.DecideMany",
+      "method": "POST",
+      "path": "/api/v1/moderation/links/decisions",
+      "source": "GameLinksController.cs"
+    },
+    {
+      "operationId": "GameLinks.Decide",
+      "method": "PATCH",
+      "path": "/api/v1/moderation/links/{}",
+      "source": "GameLinksController.cs"
+    },
+    {
+      "operationId": "GameLinks.BlockHost",
+      "method": "POST",
+      "path": "/api/v1/moderation/link-hosts",
+      "source": "GameLinksController.cs"
+    },
+    {
+      "operationId": "GameLinks.UnblockHost",
+      "method": "DELETE",
+      "path": "/api/v1/moderation/link-hosts/{}",
+      "source": "GameLinksController.cs"
     },
     {
       "operationId": "GameModeration.Discovery",
@@ -702,6 +894,54 @@
       "method": "PATCH",
       "path": "/api/v1/me/github-games/{}/moderation/reviews/{}",
       "source": "GameModerationController.cs"
+    },
+    {
+      "operationId": "GamePerformance.RegisterProfile",
+      "method": "POST",
+      "path": "/api/v1/games/{}/performance/profiles",
+      "source": "GamePerformanceController.cs"
+    },
+    {
+      "operationId": "GamePerformance.RecordSample",
+      "method": "POST",
+      "path": "/api/v1/games/{}/performance/samples",
+      "source": "GamePerformanceController.cs"
+    },
+    {
+      "operationId": "GamePerformance.Recommend",
+      "method": "POST",
+      "path": "/api/v1/games/{}/performance/recommendation",
+      "source": "GamePerformanceController.cs"
+    },
+    {
+      "operationId": "GamePlucks.Access",
+      "method": "GET",
+      "path": "/api/v1/games/{}/plucks/access",
+      "source": "GamePlucksController.cs"
+    },
+    {
+      "operationId": "GamePlucks.Items",
+      "method": "GET",
+      "path": "/api/v1/games/{}/plucks/items",
+      "source": "GamePlucksController.cs"
+    },
+    {
+      "operationId": "GamePlucks.CreateOrder",
+      "method": "POST",
+      "path": "/api/v1/games/{}/plucks/orders",
+      "source": "GamePlucksController.cs"
+    },
+    {
+      "operationId": "GamePlucks.GetOrder",
+      "method": "GET",
+      "path": "/api/v1/games/{}/plucks/orders/{}",
+      "source": "GamePlucksController.cs"
+    },
+    {
+      "operationId": "GamePlucks.ServerOrders",
+      "method": "GET",
+      "path": "/api/v1/games/{}/server/plucks/orders",
+      "source": "GamePlucksController.cs"
     },
     {
       "operationId": "GameReports.File",
@@ -1160,6 +1400,12 @@
       "source": "GenerationController.cs"
     },
     {
+      "operationId": "GitHubGamePreview.Preview",
+      "method": "POST",
+      "path": "/api/v1/me/github-games/preview",
+      "source": "GitHubGamePreviewController.cs"
+    },
+    {
       "operationId": "GitHubGameRemoteObjects.Limits",
       "method": "GET",
       "path": "/api/v1/me/github-games/{}/limits",
@@ -1424,6 +1670,126 @@
       "source": "GitHubGamesController.cs"
     },
     {
+      "operationId": "Guilds.Create",
+      "method": "POST",
+      "path": "/api/v1/guilds",
+      "source": "GuildsController.cs"
+    },
+    {
+      "operationId": "Guilds.Get",
+      "method": "GET",
+      "path": "/api/v1/guilds/{}",
+      "source": "GuildsController.cs"
+    },
+    {
+      "operationId": "Guilds.Mine",
+      "method": "GET",
+      "path": "/api/v1/me/guild",
+      "source": "GuildsController.cs"
+    },
+    {
+      "operationId": "Guilds.Update",
+      "method": "PATCH",
+      "path": "/api/v1/guilds/{}",
+      "source": "GuildsController.cs"
+    },
+    {
+      "operationId": "Guilds.Delete",
+      "method": "DELETE",
+      "path": "/api/v1/guilds/{}",
+      "source": "GuildsController.cs"
+    },
+    {
+      "operationId": "Guilds.SetLogo",
+      "method": "PUT",
+      "path": "/api/v1/guilds/{}/logo",
+      "source": "GuildsController.cs"
+    },
+    {
+      "operationId": "Guilds.ClearLogo",
+      "method": "DELETE",
+      "path": "/api/v1/guilds/{}/logo",
+      "source": "GuildsController.cs"
+    },
+    {
+      "operationId": "Guilds.GetLogo",
+      "method": "GET",
+      "path": "/api/v1/guilds/{}/logo",
+      "source": "GuildsController.cs"
+    },
+    {
+      "operationId": "Guilds.Leave",
+      "method": "POST",
+      "path": "/api/v1/guilds/{}/leave",
+      "source": "GuildsController.cs"
+    },
+    {
+      "operationId": "Guilds.Kick",
+      "method": "DELETE",
+      "path": "/api/v1/guilds/{}/members/{}",
+      "source": "GuildsController.cs"
+    },
+    {
+      "operationId": "Guilds.SetRole",
+      "method": "PUT",
+      "path": "/api/v1/guilds/{}/members/{}/role",
+      "source": "GuildsController.cs"
+    },
+    {
+      "operationId": "Guilds.TransferOwnership",
+      "method": "POST",
+      "path": "/api/v1/guilds/{}/owner",
+      "source": "GuildsController.cs"
+    },
+    {
+      "operationId": "Guilds.Invite",
+      "method": "POST",
+      "path": "/api/v1/guilds/{}/invites",
+      "source": "GuildsController.cs"
+    },
+    {
+      "operationId": "Guilds.GuildInvites",
+      "method": "GET",
+      "path": "/api/v1/guilds/{}/invites",
+      "source": "GuildsController.cs"
+    },
+    {
+      "operationId": "Guilds.CancelInvite",
+      "method": "DELETE",
+      "path": "/api/v1/guilds/{}/invites/{}",
+      "source": "GuildsController.cs"
+    },
+    {
+      "operationId": "Guilds.Presence",
+      "method": "GET",
+      "path": "/api/v1/guilds/{}/presence",
+      "source": "GuildsController.cs"
+    },
+    {
+      "operationId": "Guilds.JoinMember",
+      "method": "POST",
+      "path": "/api/v1/guilds/{}/members/{}/join",
+      "source": "GuildsController.cs"
+    },
+    {
+      "operationId": "Guilds.MyInvites",
+      "method": "GET",
+      "path": "/api/v1/me/guild-invites",
+      "source": "GuildsController.cs"
+    },
+    {
+      "operationId": "Guilds.Accept",
+      "method": "POST",
+      "path": "/api/v1/guild-invites/{}/accept",
+      "source": "GuildsController.cs"
+    },
+    {
+      "operationId": "Guilds.Decline",
+      "method": "POST",
+      "path": "/api/v1/guild-invites/{}/decline",
+      "source": "GuildsController.cs"
+    },
+    {
       "operationId": "Leaderboards.GetLeaderboards",
       "method": "GET",
       "path": "/api/v1/leaderboards",
@@ -1580,6 +1946,84 @@
       "source": "MePublicKeysController.cs"
     },
     {
+      "operationId": "Plucks.Balance",
+      "method": "GET",
+      "path": "/api/v1/me/plucks",
+      "source": "PlucksController.cs"
+    },
+    {
+      "operationId": "Plucks.Transactions",
+      "method": "GET",
+      "path": "/api/v1/me/plucks/transactions",
+      "source": "PlucksController.cs"
+    },
+    {
+      "operationId": "Plucks.BuyAccess",
+      "method": "POST",
+      "path": "/api/v1/me/plucks/game-access/{}",
+      "source": "PlucksController.cs"
+    },
+    {
+      "operationId": "Plucks.ListOrders",
+      "method": "GET",
+      "path": "/api/v1/me/plucks/orders",
+      "source": "PlucksController.cs"
+    },
+    {
+      "operationId": "Plucks.GetOrder",
+      "method": "GET",
+      "path": "/api/v1/me/plucks/orders/{}",
+      "source": "PlucksController.cs"
+    },
+    {
+      "operationId": "Plucks.ConfirmOrder",
+      "method": "POST",
+      "path": "/api/v1/me/plucks/orders/{}/confirm",
+      "source": "PlucksController.cs"
+    },
+    {
+      "operationId": "Plucks.CancelOrder",
+      "method": "POST",
+      "path": "/api/v1/me/plucks/orders/{}/cancel",
+      "source": "PlucksController.cs"
+    },
+    {
+      "operationId": "Plucks.SetAccessPrice",
+      "method": "PUT",
+      "path": "/api/v1/me/github-games/{}/plucks/access-price",
+      "source": "PlucksController.cs"
+    },
+    {
+      "operationId": "Plucks.ListItems",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/plucks/items",
+      "source": "PlucksController.cs"
+    },
+    {
+      "operationId": "Plucks.PutItem",
+      "method": "PUT",
+      "path": "/api/v1/me/github-games/{}/plucks/items/{}",
+      "source": "PlucksController.cs"
+    },
+    {
+      "operationId": "Plucks.DeleteItem",
+      "method": "DELETE",
+      "path": "/api/v1/me/github-games/{}/plucks/items/{}",
+      "source": "PlucksController.cs"
+    },
+    {
+      "operationId": "Plucks.Sales",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/plucks/sales",
+      "source": "PlucksController.cs"
+    },
+    {
+      "operationId": "Plucks.Grant",
+      "method": "POST",
+      "path": "/api/v1/plucks/grants",
+      "source": "PlucksController.cs"
+    },
+    {
       "operationId": "Presence.Heartbeat",
       "method": "POST",
       "path": "/api/v1/me/heartbeat",
@@ -1712,6 +2156,36 @@
       "source": "PublisherLeaderboardsController.cs"
     },
     {
+      "operationId": "QrSignIn.Start",
+      "method": "POST",
+      "path": "/api/v1/auth/qr/start",
+      "source": "QrSignInController.cs"
+    },
+    {
+      "operationId": "QrSignIn.Status",
+      "method": "POST",
+      "path": "/api/v1/auth/qr/status",
+      "source": "QrSignInController.cs"
+    },
+    {
+      "operationId": "QrSignIn.Scan",
+      "method": "POST",
+      "path": "/api/v1/auth/qr/scan",
+      "source": "QrSignInController.cs"
+    },
+    {
+      "operationId": "QrSignIn.Approve",
+      "method": "POST",
+      "path": "/api/v1/auth/qr/approve",
+      "source": "QrSignInController.cs"
+    },
+    {
+      "operationId": "QrSignIn.Deny",
+      "method": "POST",
+      "path": "/api/v1/auth/qr/deny",
+      "source": "QrSignInController.cs"
+    },
+    {
       "operationId": "Ratings.Rate",
       "method": "PUT",
       "path": "/api/v1/me/ratings",
@@ -1745,6 +2219,18 @@
       "operationId": "Realtime.JoinByCode",
       "method": "POST",
       "path": "/api/v1/realtime/rooms/join-by-code",
+      "source": "RealtimeController.cs"
+    },
+    {
+      "operationId": "Realtime.CrewJoin",
+      "method": "POST",
+      "path": "/api/v1/realtime/rooms/{}/crew-join",
+      "source": "RealtimeController.cs"
+    },
+    {
+      "operationId": "Realtime.AllyJoin",
+      "method": "POST",
+      "path": "/api/v1/realtime/rooms/{}/ally-join",
       "source": "RealtimeController.cs"
     },
     {

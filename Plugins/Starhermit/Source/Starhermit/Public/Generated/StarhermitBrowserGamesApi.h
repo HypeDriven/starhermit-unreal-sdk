@@ -111,6 +111,30 @@ struct STARHERMIT_API FStarhermitBrowserGamesGetAnalyticsLanguagesParams
 	TOptional<FString> To;
 };
 
+/**
+ * Optional parameters of FStarhermitBrowserGamesApi::GetAnalyticsSales. Unset members are not
+ * sent.
+ */
+struct STARHERMIT_API FStarhermitBrowserGamesGetAnalyticsSalesParams
+{
+	/** First day, yyyy-MM-dd, inclusive. (query: `from`) */
+	TOptional<FString> From;
+	/** Last day, yyyy-MM-dd, inclusive (default today). (query: `to`) */
+	TOptional<FString> To;
+};
+
+/**
+ * Optional parameters of FStarhermitBrowserGamesApi::GetAnalyticsMonetization. Unset members are
+ * not sent.
+ */
+struct STARHERMIT_API FStarhermitBrowserGamesGetAnalyticsMonetizationParams
+{
+	/** First day, yyyy-MM-dd, inclusive. (query: `from`) */
+	TOptional<FString> From;
+	/** Last day, yyyy-MM-dd, inclusive (default today). (query: `to`) */
+	TOptional<FString> To;
+};
+
 /** Optional parameters of FStarhermitBrowserGamesApi::UploadBundle. Unset members are not sent. */
 struct STARHERMIT_API FStarhermitBrowserGamesUploadBundleParams
 {
@@ -167,6 +191,15 @@ struct STARHERMIT_API FStarhermitBrowserGamesListModerationReviewsParams
 	TOptional<int32> PageSize;
 };
 
+/** Optional parameters of FStarhermitBrowserGamesApi::GetPluckSales. Unset members are not sent. */
+struct STARHERMIT_API FStarhermitBrowserGamesGetPluckSalesParams
+{
+	/** Only orders paid before this time. (query: `before`) */
+	TOptional<FDateTime> Before;
+	/** How many to return (1-100, default 50). (query: `limit`) */
+	TOptional<int32> Limit;
+};
+
 /** Optional parameters of FStarhermitBrowserGamesApi::ListReports. Unset members are not sent. */
 struct STARHERMIT_API FStarhermitBrowserGamesListReportsParams
 {
@@ -202,7 +235,7 @@ struct STARHERMIT_API FStarhermitBrowserGamesListContainerCrashesParams
 /**
  * Platform-hosted browser games and their owner tools: submission, hosting, uploads, art, release
  * notes, transfers, disabling, remote objects, moderation policy and queues, player reports,
- * analytics and container output.
+ * analytics, Pluck prices and sales, ahead-of-time builds and container output.
  */
 class STARHERMIT_API FStarhermitBrowserGamesApi : public FStarhermitServiceBase
 {
@@ -358,7 +391,47 @@ public:
 	FStarhermitRequestHandle GetAnalyticsLanguages(const FString& GameId, TStarhermitCallback<FStarhermitAnalyticsLanguages> OnComplete) const;
 
 	/**
-	 * Browses everyone's shared games (disabled games only for their owner).
+	 * Reads access sold for Plucks: units, gross, commission and net, per day. 400 for a bad range.
+	 *
+	 * GET /api/v1/me/github-games/{id}/analytics/sales (`analytics.getSales`)
+	 *
+	 * @param GameId The hosted game's id.
+	 * @param Params Optional query parameters and headers.
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle GetAnalyticsSales(const FString& GameId, const FStarhermitBrowserGamesGetAnalyticsSalesParams& Params, TStarhermitCallback<FStarhermitAnalyticsSales> OnComplete) const;
+
+	/** GetAnalyticsSales with every optional parameter unset. */
+	FStarhermitRequestHandle GetAnalyticsSales(const FString& GameId, TStarhermitCallback<FStarhermitAnalyticsSales> OnComplete) const;
+
+	/**
+	 * Reads in-game item purchases, paying players, conversion and revenue per item and per day. 400
+	 * for a bad range.
+	 *
+	 * GET /api/v1/me/github-games/{id}/analytics/monetization (`analytics.getMonetization`)
+	 *
+	 * @param GameId The hosted game's id.
+	 * @param Params Optional query parameters and headers.
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle GetAnalyticsMonetization(const FString& GameId, const FStarhermitBrowserGamesGetAnalyticsMonetizationParams& Params, TStarhermitCallback<FStarhermitAnalyticsMonetization> OnComplete) const;
+
+	/** GetAnalyticsMonetization with every optional parameter unset. */
+	FStarhermitRequestHandle GetAnalyticsMonetization(const FString& GameId, TStarhermitCallback<FStarhermitAnalyticsMonetization> OnComplete) const;
+
+	/**
+	 * Reads frame, script and render time from players' devices, by runtime, GPU and display, with the
+	 * slowest combinations.
+	 *
+	 * GET /api/v1/me/github-games/{id}/analytics/performance (`analytics.getPerformance`)
+	 *
+	 * @param GameId The hosted game's id.
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle GetAnalyticsPerformance(const FString& GameId, TStarhermitCallback<FStarhermitAnalyticsPerformance> OnComplete) const;
+
+	/**
+	 * Browses everyone's shared games (disabled games only for their owner). Readable signed out.
 	 *
 	 * GET /api/v1/github-games (`browserGames.listAll`)
 	 *
@@ -367,8 +440,8 @@ public:
 	FStarhermitRequestHandle ListAll(TStarhermitCallback<TArray<FStarhermitSharedBrowserGame>> OnComplete) const;
 
 	/**
-	 * Reads a shared game's release notes from its starhermit.txt; 404 for a game the caller cannot
-	 * see.
+	 * Reads a shared game's release notes from its starhermit.txt; Readable signed out; 404 for a game
+	 * the caller cannot see.
 	 *
 	 * GET /api/v1/github-games/{id}/release-notes (`browserGames.getReleaseNotes`)
 	 *
@@ -575,8 +648,8 @@ public:
 
 	/**
 	 * Owner: pushes the game's files as one .tar.gz (Content-Type application/gzip): client/ files,
-	 * optionally a server image. 413 with limitBytes, maxBytes and maxPaths when over the game's or
-	 * account's allowance.
+	 * optionally a server image. An update held for its ahead-of-time builds comes back staged (202).
+	 * 413 with limitBytes, maxBytes and maxPaths when over the game's or account's allowance.
 	 *
 	 * POST /api/v1/me/github-games/{id}/bundle (`browserGames.uploadBundle`)
 	 *
@@ -860,6 +933,59 @@ public:
 	FStarhermitRequestHandle PruneRemoteObjects(const FString& GameId, const TArray<uint8>& Data, const FString& ContentType, TStarhermitCallback<FStarhermitBrowserGameRemoteObjectPrune> OnComplete) const;
 
 	/**
+	 * Reads what submitting a URL would add - name, launch page, cover and icon inline - and what is
+	 * missing, without adding it. Shares the submission rate limit (429).
+	 *
+	 * POST /api/v1/me/github-games/preview (`browserGames.preview`)
+	 *
+	 * @param Body The request body.
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle Preview(const FStarhermitPreviewBrowserGameRequest& Body, TStarhermitCallback<FStarhermitBrowserGamePreview> OnComplete) const;
+
+	/**
+	 * Owner: lists the external links the game declares and their review status. Only platform staff
+	 * approve them.
+	 *
+	 * GET /api/v1/me/github-games/{id}/links (`browserGames.getLinks`)
+	 *
+	 * @param GameId The game's id (its uid).
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle GetLinks(const FString& GameId, TStarhermitCallback<TArray<FStarhermitBrowserGameExternalLink>> OnComplete) const;
+
+	/**
+	 * Owner: reads the game's ahead-of-time WebAssembly builds and any update held back for them.
+	 *
+	 * GET /api/v1/me/github-games/{id}/aot (`browserGames.getAotStatus`)
+	 *
+	 * @param GameId The game's id (its uid).
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle GetAotStatus(const FString& GameId, TStarhermitCallback<FStarhermitAotStatus> OnComplete) const;
+
+	/**
+	 * Owner: publishes the held update now; unfinished modules run interpreted until they are built.
+	 * 404 when nothing is held.
+	 *
+	 * POST /api/v1/me/github-games/{id}/aot/staged/promote (`browserGames.promoteStagedUpdate`)
+	 *
+	 * @param GameId The game's id (its uid).
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle PromoteStagedUpdate(const FString& GameId, TStarhermitCallback<FStarhermitAotStatus> OnComplete) const;
+
+	/**
+	 * Owner: drops the held update, leaving the live game as it is. 404 when nothing is held.
+	 *
+	 * DELETE /api/v1/me/github-games/{id}/aot/staged (`browserGames.discardStagedUpdate`)
+	 *
+	 * @param GameId The game's id (its uid).
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle DiscardStagedUpdate(const FString& GameId, TStarhermitCallback<FStarhermitNoContent> OnComplete) const;
+
+	/**
 	 * Reads the owner's moderation policy for a hosted game.
 	 *
 	 * GET /api/v1/me/github-games/{id}/moderation/policy (`moderationOwner.getPolicy`)
@@ -984,6 +1110,64 @@ public:
 	 * @param OnComplete Called once with the result.
 	 */
 	FStarhermitRequestHandle DecideModerationReview(const FString& GameId, const FString& ReviewId, const FStarhermitModerationTriageInput& Body, TStarhermitCallback<FStarhermitModerationReview> OnComplete) const;
+
+	/**
+	 * Owner: prices the game, or makes it free with an unset price.
+	 *
+	 * PUT /api/v1/me/github-games/{gameId}/plucks/access-price (`browserGames.setAccessPrice`)
+	 *
+	 * @param GameId The game's id (its uid).
+	 * @param Body The request body.
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle SetAccessPrice(const FString& GameId, const FStarhermitPluckAccessPriceRequest& Body, TStarhermitCallback<FStarhermitPluckGameAccess> OnComplete) const;
+
+	/**
+	 * Owner: lists the game's items, inactive ones included.
+	 *
+	 * GET /api/v1/me/github-games/{gameId}/plucks/items (`browserGames.getPluckItems`)
+	 *
+	 * @param GameId The game's id (its uid).
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle GetPluckItems(const FString& GameId, TStarhermitCallback<TArray<FStarhermitPluckItem>> OnComplete) const;
+
+	/**
+	 * Owner: creates or replaces an item. 400 for an unusable key, name or price.
+	 *
+	 * PUT /api/v1/me/github-games/{gameId}/plucks/items/{key} (`browserGames.putPluckItem`)
+	 *
+	 * @param GameId The game's id (its uid).
+	 * @param ItemKey The item's key: 1 to 64 of a-z, 0-9, '.', '_' and '-'.
+	 * @param Body The request body.
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle PutPluckItem(const FString& GameId, const FString& ItemKey, const FStarhermitPluckItemRequest& Body, TStarhermitCallback<FStarhermitPluckItem> OnComplete) const;
+
+	/**
+	 * Owner: deletes an item.
+	 *
+	 * DELETE /api/v1/me/github-games/{gameId}/plucks/items/{key} (`browserGames.deletePluckItem`)
+	 *
+	 * @param GameId The game's id (its uid).
+	 * @param ItemKey The item's key: 1 to 64 of a-z, 0-9, '.', '_' and '-'.
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle DeletePluckItem(const FString& GameId, const FString& ItemKey, TStarhermitCallback<FStarhermitNoContent> OnComplete) const;
+
+	/**
+	 * Owner: lists paid item orders, newest first.
+	 *
+	 * GET /api/v1/me/github-games/{gameId}/plucks/sales (`browserGames.getPluckSales`)
+	 *
+	 * @param GameId The game's id (its uid).
+	 * @param Params Optional query parameters and headers.
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle GetPluckSales(const FString& GameId, const FStarhermitBrowserGamesGetPluckSalesParams& Params, TStarhermitCallback<TArray<FStarhermitPluckOrder>> OnComplete) const;
+
+	/** GetPluckSales with every optional parameter unset. */
+	FStarhermitRequestHandle GetPluckSales(const FString& GameId, TStarhermitCallback<TArray<FStarhermitPluckOrder>> OnComplete) const;
 
 	/**
 	 * Lists the player reports filed for a hosted game, one page at a time.

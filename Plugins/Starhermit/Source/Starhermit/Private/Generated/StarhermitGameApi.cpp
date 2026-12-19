@@ -37,7 +37,7 @@ FStarhermitRequestHandle FStarhermitGameApiBase::GetAchievements(TStarhermitCall
 FStarhermitRequestHandle FStarhermitGameApiBase::GetLeaderboards(TStarhermitCallback<TArray<FStarhermitGameLeaderboardDefinition>> OnComplete) const
 {
 	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("games.getLeaderboards"), TEXT("GET"), TEXT("games/{slug}/leaderboards"), {Slug});
-	Request.WithCredential(Credential);
+	Request.WithCredential(Credential == EStarhermitCredential::Account ? EStarhermitCredential::AccountOptional : Credential);
 	Request.WithGameSlug(Slug);
 	return SendModel<TArray<FStarhermitGameLeaderboardDefinition>>(MoveTemp(Request), MoveTemp(OnComplete));
 }
@@ -309,6 +309,14 @@ FStarhermitRequestHandle FStarhermitGameApiBase::ResumeWebhook(const FString& En
 	return SendModel<FStarhermitGameWebhookEndpoint>(MoveTemp(Request), MoveTemp(OnComplete));
 }
 
+FStarhermitRequestHandle FStarhermitGameApiBase::CheckLink(const FString& LinkId, TStarhermitCallback<FStarhermitGameLinkCheck> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("games.checkLink"), TEXT("GET"), TEXT("games/{slug}/links/{id}"), {Slug, LinkId});
+	Request.WithCredential(Credential);
+	Request.WithGameSlug(Slug);
+	return SendModel<FStarhermitGameLinkCheck>(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
 FStarhermitRequestHandle FStarhermitGameApiBase::GetModerationDiscovery(TStarhermitCallback<FStarhermitModerationDiscovery> OnComplete) const
 {
 	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("moderation.getDiscovery"), TEXT("GET"), TEXT("games/{slug}/moderation"), {Slug});
@@ -365,6 +373,68 @@ FStarhermitRequestHandle FStarhermitGameApiBase::GetModerationRemoved(const FSta
 FStarhermitRequestHandle FStarhermitGameApiBase::GetModerationRemoved(TStarhermitCallback<FStarhermitModerationRemoved> OnComplete) const
 {
 	return GetModerationRemoved(FStarhermitGameGetModerationRemovedParams(), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitGameApiBase::RegisterPerformanceProfile(const FStarhermitPerformanceProfileRequest& Body, TStarhermitCallback<FStarhermitPerformanceProfile> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("games.registerPerformanceProfile"), TEXT("POST"), TEXT("games/{slug}/performance/profiles"), {Slug});
+	Request.WithCredential(Credential);
+	Request.WithGameSlug(Slug);
+	Request.AsIdempotent(true);
+	SetBody(Request, Body);
+	return SendModel<FStarhermitPerformanceProfile>(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitGameApiBase::RecordPerformanceSample(const FStarhermitPerformanceSample& Body, TStarhermitCallback<FStarhermitNoContent> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("games.recordPerformanceSample"), TEXT("POST"), TEXT("games/{slug}/performance/samples"), {Slug});
+	Request.WithCredential(Credential);
+	Request.WithGameSlug(Slug);
+	SetBody(Request, Body);
+	return SendNoContent(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitGameApiBase::GetPerformanceRecommendation(const FStarhermitPerformanceRecommendationRequest& Body, TStarhermitCallback<FStarhermitPerformanceRecommendation> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("games.getPerformanceRecommendation"), TEXT("POST"), TEXT("games/{slug}/performance/recommendation"), {Slug});
+	Request.WithCredential(Credential);
+	Request.WithGameSlug(Slug);
+	Request.AsIdempotent(true);
+	SetBody(Request, Body);
+	return SendModel<FStarhermitPerformanceRecommendation>(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitGameApiBase::GetPluckAccess(TStarhermitCallback<FStarhermitPluckGameAccess> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("games.getPluckAccess"), TEXT("GET"), TEXT("games/{slug}/plucks/access"), {Slug});
+	Request.WithCredential(Credential);
+	Request.WithGameSlug(Slug);
+	return SendModel<FStarhermitPluckGameAccess>(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitGameApiBase::GetPluckItems(TStarhermitCallback<TArray<FStarhermitPluckItem>> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("games.getPluckItems"), TEXT("GET"), TEXT("games/{slug}/plucks/items"), {Slug});
+	Request.WithCredential(Credential == EStarhermitCredential::Account ? EStarhermitCredential::AccountOptional : Credential);
+	Request.WithGameSlug(Slug);
+	return SendModel<TArray<FStarhermitPluckItem>>(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitGameApiBase::CreatePluckOrder(const FStarhermitPluckOrderCreate& Body, TStarhermitCallback<FStarhermitPluckOrder> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("games.createPluckOrder"), TEXT("POST"), TEXT("games/{slug}/plucks/orders"), {Slug});
+	Request.WithCredential(Credential);
+	Request.WithGameSlug(Slug);
+	SetBody(Request, Body);
+	return SendModel<FStarhermitPluckOrder>(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitGameApiBase::GetPluckOrder(const FString& OrderId, TStarhermitCallback<FStarhermitPluckOrder> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("games.getPluckOrder"), TEXT("GET"), TEXT("games/{slug}/plucks/orders/{orderId}"), {Slug, OrderId});
+	Request.WithCredential(Credential);
+	Request.WithGameSlug(Slug);
+	return SendModel<FStarhermitPluckOrder>(MoveTemp(Request), MoveTemp(OnComplete));
 }
 
 FStarhermitRequestHandle FStarhermitGameApiBase::FileReport(const FStarhermitReportInput& Body, TStarhermitCallback<FStarhermitReportReceipt> OnComplete) const

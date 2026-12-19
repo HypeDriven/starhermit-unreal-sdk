@@ -129,6 +129,9 @@ model("BrowserGameBundleResult", "What a bundle push changed.", [
     field("filesRemoved", INT, "Files a merge's remove.txt deleted."),
     field("engineVersion", STR, "The engine release the deployed manifest pins.", opt=True),
     field("deployWarning", STR, "A non-fatal warning, e.g. an unknown engine release.", opt=True),
+    field("staged", BOOL, "Whether the update is held back until its WebAssembly is compiled; the live game is unchanged until then."),
+    field("promoteBy", TIME, "When a held update goes live at the latest.", opt=True),
+    field("aotBuildsWaiting", INT, "Builds a held update is waiting for.", opt=True),
 ])
 
 model("BrowserGameFolderUpload", "A game created from an uploaded folder.", [
@@ -331,12 +334,12 @@ model("BrowserGameRemoteObjectPrune", "What a prune released.", [
 
 C = "BrowserGames"
 
-op("browserGames.listAll", "GET", "github-games", client=C, fn="ListAll",
-   doc="Browses everyone's shared games (disabled games only for their owner).",
+op("browserGames.listAll", "GET", "github-games", client=C, fn="ListAll", cred="optional",
+   doc="Browses everyone's shared games (disabled games only for their owner). Readable signed out.",
    returns=LIST("SharedBrowserGame"))
 
-op("browserGames.getReleaseNotes", "GET", "github-games/{id}/release-notes", client=C, fn="GetReleaseNotes",
-   doc="Reads a shared game's release notes from its starhermit.txt; 404 for a game the caller cannot see.",
+op("browserGames.getReleaseNotes", "GET", "github-games/{id}/release-notes", client=C, fn="GetReleaseNotes", cred="optional",
+   doc="Reads a shared game's release notes from its starhermit.txt; Readable signed out; 404 for a game the caller cannot see.",
    path_docs=GAME, returns="BrowserGameReleaseNotes")
 
 op("browserGames.getIcon", "GET", "github-games/{id}/icon", client=C, fn="GetIcon", cred="none",
@@ -415,7 +418,7 @@ op("browserGames.setDeployment", "PUT", "me/github-games/{id}/deployment", clien
    path_docs=GAME, body="SetBrowserGameDeploymentRequest", returns="BrowserGameHosting")
 
 op("browserGames.uploadBundle", "POST", "me/github-games/{id}/bundle", client=C, fn="UploadBundle",
-   doc="Owner: pushes the game's files as one .tar.gz (Content-Type application/gzip): client/ files, optionally a server image. 413 with limitBytes, maxBytes and maxPaths when over the game's or account's allowance.",
+   doc="Owner: pushes the game's files as one .tar.gz (Content-Type application/gzip): client/ files, optionally a server image. An update held for its ahead-of-time builds comes back staged (202). 413 with limitBytes, maxBytes and maxPaths when over the game's or account's allowance.",
    path_docs=GAME, body=BYTES, body_doc="The .tar.gz archive.",
    params=[q("mode", STR, "replace (default: the archive is the whole game) or merge (add/overwrite, delete what remove.txt lists).")],
    returns="BrowserGameBundleResult")
@@ -533,3 +536,97 @@ op("browserGames.pruneRemoteObjects", "POST", "me/github-games/{id}/remote-objec
    doc="Owner: releases now every object the game holds that neither its deployed version nor the body lists, without waiting out retention; players on an older version lose what only it listed.",
    path_docs=GAME, body=BYTES, body_doc="Optionally the starhermit-remote.json of the version about to be published; empty to keep only what the deployed version lists.",
    returns="BrowserGameRemoteObjectPrune")
+
+# ---------------------------------------------------------------------------------------------
+# Preview, external links, ahead-of-time builds
+# ---------------------------------------------------------------------------------------------
+
+model("BrowserGamePreviewImage", "An image sent inline.", [
+    field("contentType", STR, "Its media type."),
+    field("base64", STR, "Its bytes, base64."),
+])
+
+model("BrowserGamePreviewGap", "Something a game's page or manifest lacks.", [
+    field("item", STR, "manifest, name, launch, cover or icon."),
+    field("message", STR, "What is missing."),
+    field("docsUrl", STR, "The documentation page that explains it."),
+])
+
+model("BrowserGamePreview", "What submitting a URL would add.", [
+    field("kind", STR, "github or url."),
+    field("url", STR, "The normalised URL."),
+    field("displayName", STR, "The name the game would get."),
+    field("launchPath", STR, "The page it would open.", opt=True),
+    field("hasManifest", BOOL, "Whether a starhermit.txt was found."),
+    field("cover", "BrowserGamePreviewImage", "Cover art, when it has any.", opt=True),
+    field("icon", "BrowserGamePreviewImage", "Icon, when it has one.", opt=True),
+    field("missing", LIST("BrowserGamePreviewGap"), "What is missing."),
+])
+
+request("PreviewBrowserGameRequest", "A game URL to preview.", [
+    field("url", STR, "A github.com repository URL or a hosted page URL."),
+    field("launchPath", STR, "Page to open for a game without a starhermit.txt.", opt=True),
+])
+
+model("BrowserGameExternalLink", "An external link a game declares, and its review.", [
+    field("id", STR, "The link's id in the manifest."),
+    field("url", STR, "The URL."),
+    field("status", STR, "pending, approved, rejected or revoked."),
+    field("autoReason", STR, "Why an automatic check decided it.", opt=True),
+    field("note", STR, "The reviewer's note.", opt=True),
+])
+
+model("AotBuild", "One ahead-of-time build of a WebAssembly module.", [
+    field("compilerVersion", STR, "Compiler version."),
+    field("target", STR, "Target, e.g. windows-x86_64."),
+    field("state", STR, "pending, signed, interpret (the module runs interpreted) or failed."),
+    field("attempts", INT, "Attempts made."),
+    field("maxAttempts", INT, "Attempts allowed."),
+    field("lastError", STR, "Why the last attempt failed.", opt=True),
+    field("builtAt", TIME, "When it was built.", opt=True),
+    field("moduleKey", STR, "The built artefact's key.", opt=True),
+])
+
+model("AotModule", "A WebAssembly module the game ships, and its builds.", [
+    field("path", STR, "The module's path in the game."),
+    field("wasmSha256", STR, "SHA-256 of the module, hex."),
+    field("builds", LIST("AotBuild"), "Its builds."),
+])
+
+model("AotStagedUpdate", "An update held back until its modules are built.", [
+    field("state", STR, "waiting, or failed when publishing it went wrong."),
+    field("kind", STR, "bundle or repo: where the update came from."),
+    field("commitSha", STR, "The commit it was made from.", opt=True),
+    field("engineVersion", STR, "The engine release it pins.", opt=True),
+    field("createdAt", TIME, "When it was held."),
+    field("promoteBy", TIME, "When it goes live at the latest."),
+    field("unfinished", INT, "Builds still to finish."),
+    field("lastError", STR, "Why its promotion failed.", opt=True),
+    field("modules", LIST("AotModule"), "Its modules."),
+])
+
+model("AotStatus", "A game's ahead-of-time builds.", [
+    field("enabled", BOOL, "Whether the platform builds ahead of time."),
+    field("modules", LIST("AotModule"), "The live game's modules."),
+    field("staged", "AotStagedUpdate", "The update being held, if any.", opt=True),
+])
+
+op("browserGames.preview", "POST", "me/github-games/preview", client=C, fn="Preview",
+   doc="Reads what submitting a URL would add - name, launch page, cover and icon inline - and what is missing, without adding it. Shares the submission rate limit (429).",
+   body="PreviewBrowserGameRequest", returns="BrowserGamePreview")
+
+op("browserGames.getLinks", "GET", "me/github-games/{id}/links", client=C, fn="GetLinks",
+   doc="Owner: lists the external links the game declares and their review status. Only platform staff approve them.",
+   path_docs=GAME, returns=LIST("BrowserGameExternalLink"))
+
+op("browserGames.getAotStatus", "GET", "me/github-games/{id}/aot", client=C, fn="GetAotStatus",
+   doc="Owner: reads the game's ahead-of-time WebAssembly builds and any update held back for them.",
+   path_docs=GAME, returns="AotStatus")
+
+op("browserGames.promoteStagedUpdate", "POST", "me/github-games/{id}/aot/staged/promote", client=C, fn="PromoteStagedUpdate",
+   doc="Owner: publishes the held update now; unfinished modules run interpreted until they are built. 404 when nothing is held.",
+   path_docs=GAME, returns="AotStatus")
+
+op("browserGames.discardStagedUpdate", "DELETE", "me/github-games/{id}/aot/staged", client=C, fn="DiscardStagedUpdate",
+   doc="Owner: drops the held update, leaving the live game as it is. 404 when nothing is held.",
+   path_docs=GAME)

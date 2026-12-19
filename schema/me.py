@@ -109,7 +109,12 @@ model("AccountPublicKey", "A public key the account can sign in with; revoked ke
     field("isRevoked", BOOL, "Whether it has been revoked."),
     field("revokedAt", TIME, "When it was revoked.", opt=True),
     field("lastUsedAt", TIME, "When it last signed in.", opt=True),
+    field("lastUsedIp", STR, "The address it last signed in from.", opt=True),
+    field("lastUsedUserAgent", STR, "The user agent it last signed in with.", opt=True),
+    field("lastUsedLocation", STR, "Roughly where that was.", opt=True),
     field("metadata", STR, "Free-form metadata text.", opt=True),
+    field("origin", STR, "qr for a key approved in a QR sign-in; empty for one attached directly.", opt=True),
+    field("approvedByKeyId", GUID, "The key whose session approved this one; revoking that key revokes this one.", opt=True),
 ])
 
 request("AccountPublicKeyRegistration", "A key to attach immediately.", [

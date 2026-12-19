@@ -71,6 +71,46 @@ TEST(ChatSocket, ConnectsToChatWithTicketOnly)
 	CHECK_EQ(H.Socket().Url, TEXT("wss://api.test/ws/v1/chat?ticket=tkt"));
 }
 
+TEST(ChatSocket, DecodesGuildAndCrewEvents)
+{
+	FProtocolHarness H;
+	auto Chat = MakeShared<FStarhermitChatConnection>(H.Rest.ToSharedRef(), H.Sockets);
+	Chat->Connect();
+	H.Socket().AcceptConnection();
+	FStarhermitGuildInvite Invite;
+	FStarhermitGuildMembershipEvent Joined, Left;
+	FString Updated, Deleted, Crew;
+	FStarhermitCrewBillingStoppedEvent Stopped;
+	int32 Unknown = 0;
+	Chat->OnGuildInviteReceived.AddLambda([&](const FStarhermitGuildInvite& I) { Invite = I; });
+	Chat->OnGuildMemberJoined.AddLambda([&](const FStarhermitGuildMembershipEvent& E) { Joined = E; });
+	Chat->OnGuildMemberLeft.AddLambda([&](const FStarhermitGuildMembershipEvent& E) { Left = E; });
+	Chat->OnGuildUpdated.AddLambda([&](const FString& G) { Updated = G; });
+	Chat->OnGuildDeleted.AddLambda([&](const FString& G) { Deleted = G; });
+	Chat->OnCrewUpdated.AddLambda([&](const FString& C) { Crew = C; });
+	Chat->OnCrewBillingStopped.AddLambda([&](const FStarhermitCrewBillingStoppedEvent& E) { Stopped = E; });
+	Chat->OnUnknownFrame.AddLambda([&](const FString&, const FStarhermitJsonValue&) { ++Unknown; });
+
+	H.Socket().ServerText(TEXT("{\"type\":\"guild_invite\",\"payload\":{\"id\":\"i1\",\"guild\":{\"id\":\"g1\",\"name\":\"Owls\",\"tag\":null,\"memberCount\":4},"
+		"\"from\":{\"userId\":\"u1\",\"displayName\":\"Al\"},\"createdAt\":\"2026-12-01T12:00:00Z\"}}"));
+	H.Socket().ServerText(TEXT("{\"type\":\"guild_member_joined\",\"payload\":{\"guildId\":\"g1\",\"userId\":\"u2\"}}"));
+	H.Socket().ServerText(TEXT("{\"type\":\"guild_member_left\",\"payload\":{\"guildId\":\"g1\",\"userId\":\"u3\",\"reason\":\"kicked\"}}"));
+	H.Socket().ServerText(TEXT("{\"type\":\"guild_updated\",\"payload\":{\"guildId\":\"g1\"}}"));
+	H.Socket().ServerText(TEXT("{\"type\":\"guild_deleted\",\"payload\":{\"guildId\":\"g2\"}}"));
+	H.Socket().ServerText(TEXT("{\"type\":\"crew_updated\",\"payload\":{\"crewId\":\"c1\"}}"));
+	H.Socket().ServerText(TEXT("{\"type\":\"crew_billing_stopped\",\"payload\":{\"crewId\":\"c1\",\"sessionId\":\"s1\",\"reason\":\"balance\"}}"));
+	CHECK_EQ(Invite.Guild.Name, TEXT("Owls"));
+	CHECK_EQ(Invite.From.DisplayName, TEXT("Al"));
+	CHECK_EQ(Joined.UserId, TEXT("u2"));
+	CHECK(Joined.Reason.IsEmpty());
+	CHECK_EQ(Left.Reason, TEXT("kicked"));
+	CHECK_EQ(Updated, TEXT("g1"));
+	CHECK_EQ(Deleted, TEXT("g2"));
+	CHECK_EQ(Crew, TEXT("c1"));
+	CHECK_EQ(Stopped.Reason, TEXT("balance"));
+	CHECK_EQ(Unknown, 0);
+}
+
 TEST(ChatSocket, DecodesMessageEvents)
 {
 	FProtocolHarness H;
@@ -224,6 +264,25 @@ TEST(GameSocket, UrlCarriesSessionAndBuild)
 	auto NoBuild = MakeShared<FStarhermitGameConnection>(H2.Rest.ToSharedRef(), H2.Sockets, SessionGuid);
 	NoBuild->Connect();
 	CHECK_EQ(H2.Socket().Url, FString(TEXT("wss://api.test/ws/v1/games?sessionId=")) + SessionGuid + TEXT("&ticket=tkt"));
+}
+
+TEST(GameSocket, DeclaresItsFrameLimitAndReportsOversizeFrames)
+{
+	FProtocolHarness H;
+	auto Game = MakeShared<FStarhermitGameConnection>(H.Rest.ToSharedRef(), H.Sockets, SessionGuid, false, FString(), FString(), 1048576);
+	Game->Connect();
+	CHECK_EQ(H.Socket().Url, FString(TEXT("wss://api.test/ws/v1/games?sessionId=")) + SessionGuid + TEXT("&maxMessage=1048576&ticket=tkt"));
+	H.Socket().AcceptConnection();
+	int64 FrameBytes = 0, Limit = 0;
+	int32 TooLarge = 0, Errors = 0;
+	Game->OnFrameTooLarge.AddLambda([&](int64 B, int64 L) { ++TooLarge; FrameBytes = B; Limit = L; });
+	Game->OnServerError.AddLambda([&](const FString&) { ++Errors; });
+	H.Socket().ServerText(TEXT("{\"type\":\"error\",\"code\":\"frame_too_large\",\"error\":\"A frame was not sent.\",\"bytes\":2000000,\"limit\":1048576}"));
+	CHECK_EQ(FrameBytes, static_cast<int64>(2000000));
+	CHECK_EQ(Limit, static_cast<int64>(1048576));
+	H.Socket().ServerText(TEXT("{\"type\":\"error\",\"error\":\"Not your turn.\"}"));
+	CHECK_EQ(TooLarge, 1);
+	CHECK_EQ(Errors, 2);
 }
 
 TEST(GameSocket, LaunchCredentialBuysTicketWithLaunchToken)
@@ -421,6 +480,94 @@ TEST(RealtimeSocket, OutboundFramesAreExact)
 	CHECK_EQ(H.Socket().SentText[1], TEXT("{\"type\":\"ready\",\"ready\":true}"));
 	CHECK_EQ(H.Socket().SentText[2], TEXT("{\"type\":\"event\",\"name\":\"round\",\"n\":2}"));
 	CHECK_EQ(H.Socket().SentText[3], TEXT("{\"type\":\"event\"}"));
+}
+
+TEST(RealtimeSocket, AddressedFramesAreExact)
+{
+	FProtocolHarness H;
+	auto Room = MakeShared<FStarhermitRealtimeConnection>(H.Rest.ToSharedRef(), H.Sockets, RoomGuid, false, FString(), true);
+	Room->Connect();
+	CHECK_EQ(H.Socket().Url, FString(TEXT("wss://api.test/ws/v1/realtime?roomId=")) + RoomGuid + TEXT("&proto=2&ticket=tkt"));
+	H.Socket().AcceptConnection();
+
+	TArray<FString> Peer;
+	Peer.Add(PeerGuid);
+	CHECK(Room->SendHostPayload(Bytes({7, 9})));
+	CHECK(Room->SendHostPayload(Bytes({7, 9}), Peer));
+	REQUIRE(H.Socket().SentBinary.Num() == 2);
+	CHECK(H.Socket().SentBinary[0] == Bytes({0, 7, 9}));
+	CHECK(H.Socket().SentBinary[1] == Bytes({1, 0x33, 0x22, 0x11, 0x00, 0x55, 0x44, 0x77, 0x66, 0x88, 0x99, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff, 7, 9}));
+
+	CHECK(Room->SendEventTo(Peer, Json(TEXT("{\"name\":\"deal\",\"to\":\"forged\"}"))));
+	CHECK(Room->SendChatTo(TArray<FString>(), Json(TEXT("{\"text\":\"psst\"}"))));
+	REQUIRE(H.Socket().SentText.Num() == 2);
+	CHECK_EQ(H.Socket().SentText[0], FString(TEXT("{\"type\":\"event\",\"to\":[\"")) + PeerGuid + TEXT("\"],\"name\":\"deal\"}"));
+	CHECK_EQ(H.Socket().SentText[1], TEXT("{\"type\":\"chat\",\"to\":[],\"text\":\"psst\"}"));
+}
+
+TEST(RealtimeSocket, BadAddressesAreRefusedLocally)
+{
+	FProtocolHarness H;
+	auto Room = MakeShared<FStarhermitRealtimeConnection>(H.Rest.ToSharedRef(), H.Sockets, RoomGuid, false, FString(), true);
+	Room->Connect();
+	H.Socket().AcceptConnection();
+	FStarhermitError Error;
+	TArray<FString> NotAGuid;
+	NotAGuid.Add(TEXT("p1"));
+	CHECK(!Room->SendHostPayload(Bytes({1}), NotAGuid, &Error));
+	CHECK(Error.Kind == EStarhermitErrorKind::Protocol);
+	TArray<FString> TooMany;
+	for (int32 I = 0; I <= FStarhermitRealtimeConnection::MaxRecipients; ++I) TooMany.Add(PeerGuid);
+	CHECK(!Room->SendEventTo(TooMany, FStarhermitJsonValue(), &Error));
+
+	FProtocolHarness H1;
+	auto Plain = MakeShared<FStarhermitRealtimeConnection>(H1.Rest.ToSharedRef(), H1.Sockets, RoomGuid);
+	Plain->Connect();
+	H1.Socket().AcceptConnection();
+	CHECK(!Plain->SendHostPayload(Bytes({1}), TArray<FString>(), &Error));
+	CHECK_EQ(H.Socket().SentBinary.Num() + H.Socket().SentText.Num() + H1.Socket().SentBinary.Num(), 0);
+}
+
+TEST(RealtimeSocket, AlliesAndHostedCrew)
+{
+	FProtocolHarness H;
+	auto Room = MakeShared<FStarhermitRealtimeConnection>(H.Rest.ToSharedRef(), H.Sockets, RoomGuid);
+	Room->Connect();
+	H.Socket().AcceptConnection();
+	FStarhermitRealtimeAlly Joined, Left;
+	FString SeatCrew, SeatParticipant, LeaveReason;
+	FStarhermitRealtimeAgentAction Action;
+	Room->OnAllyJoined.AddLambda([&](const FStarhermitRealtimeAlly& A) { Joined = A; });
+	Room->OnAllyLeft.AddLambda([&](const FStarhermitRealtimeAlly& A) { Left = A; });
+	Room->OnAgentSeated.AddLambda([&](const FString& C, const FString& P) { SeatCrew = C; SeatParticipant = P; });
+	Room->OnAgentAction.AddLambda([&](const FStarhermitRealtimeAgentAction& A) { Action = A; });
+	Room->OnAgentLeft.AddLambda([&](const FString&, const FString& R) { LeaveReason = R; });
+
+	H.Socket().ServerText(TEXT("{\"type\":\"ally-joined\",\"participantId\":\"p3\",\"userId\":\"u3\",\"alliedWithUserId\":\"u1\",\"guildId\":\"g1\"}"));
+	CHECK_EQ(Joined.ParticipantId, TEXT("p3"));
+	CHECK_EQ(Joined.AlliedWithUserId, TEXT("u1"));
+	H.Socket().ServerText(TEXT("{\"type\":\"ally-left\",\"participantId\":\"p3\",\"userId\":\"u3\",\"alliedWithUserId\":\"u1\",\"guildId\":null}"));
+	CHECK_EQ(Left.UserId, TEXT("u3"));
+	CHECK(Left.GuildId.IsEmpty());
+	H.Socket().ServerText(TEXT("{\"type\":\"agent-seat\",\"crewId\":\"c1\",\"participantId\":\"p4\"}"));
+	CHECK_EQ(SeatCrew, TEXT("c1"));
+	CHECK_EQ(SeatParticipant, TEXT("p4"));
+	H.Socket().ServerText(TEXT("{\"type\":\"agent-act\",\"crewId\":\"c1\",\"call\":\"k1\",\"tool\":\"move\",\"args\":{\"x\":2}}"));
+	CHECK_EQ(Action.Tool, TEXT("move"));
+	CHECK_EQ(Action.Args[TEXT("x")].AsInt32(), 2);
+	H.Socket().ServerText(TEXT("{\"type\":\"agent-leave\",\"crewId\":\"c1\",\"reason\":\"balance\"}"));
+	CHECK_EQ(LeaveReason, TEXT("balance"));
+
+	CHECK(Room->SendAgentAvailable(true, 2));
+	CHECK(Room->SendAgentTools(TEXT("c1"), Json(TEXT("[{\"name\":\"move\"}]"))));
+	CHECK(!Room->SendAgentTools(TEXT("c1"), Json(TEXT("{}"))));
+	CHECK(Room->SendAgentObservation(TEXT("c1"), 5, Json(TEXT("{\"hp\":3}")), TEXT("Low health.")));
+	CHECK(Room->SendAgentResult(TEXT("c1"), TEXT("k1"), false, TEXT("Blocked.")));
+	REQUIRE(H.Socket().SentText.Num() == 4);
+	CHECK_EQ(H.Socket().SentText[0], FString(TEXT("{\"type\":\"agent-available\",\"available\":true,\"roomId\":\"")) + RoomGuid + TEXT("\",\"max\":2}"));
+	CHECK_EQ(H.Socket().SentText[1], TEXT("{\"type\":\"agent-tools\",\"crewId\":\"c1\",\"tools\":[{\"name\":\"move\"}]}"));
+	CHECK_EQ(H.Socket().SentText[2], TEXT("{\"type\":\"agent-observation\",\"crewId\":\"c1\",\"seq\":5,\"state\":{\"hp\":3},\"summary\":\"Low health.\"}"));
+	CHECK_EQ(H.Socket().SentText[3], TEXT("{\"type\":\"agent-result\",\"crewId\":\"c1\",\"call\":\"k1\",\"ok\":false,\"message\":\"Blocked.\"}"));
 }
 
 TEST(RealtimeSocket, DecodesRosterPresenceAndControlFrames)

@@ -4,11 +4,12 @@
 #include "Core/StarhermitText.h"
 
 FStarhermitRealtimeConnection::FStarhermitRealtimeConnection(TSharedRef<FStarhermitRestClient> InRest, TSharedRef<IStarhermitWebSocketFactory> InFactory,
-	const FString& InRoomId, bool bInUseLaunchToken, const FString& InGameSlug)
+	const FString& InRoomId, bool bInUseLaunchToken, const FString& InGameSlug, bool bInAddressedFrames)
 	: FStarhermitConnection(MoveTemp(InRest), MoveTemp(InFactory), TEXT("realtime"))
 	, RoomId(InRoomId)
 	, GameSlug(InGameSlug)
 	, bUseLaunchToken(bInUseLaunchToken)
+	, bAddressedFrames(bInAddressedFrames)
 {
 }
 
@@ -30,6 +31,7 @@ FString FStarhermitRealtimeConnection::GetGameSlug() const
 void FStarhermitRealtimeConnection::BuildQuery(TArray<TPair<FString, FString>>& Query) const
 {
 	Query.Emplace(FString(TEXT("roomId")), RoomId);
+	if (bAddressedFrames) Query.Emplace(FString(TEXT("proto")), FString(TEXT("2")));
 }
 
 void FStarhermitRealtimeConnection::OnOpened(bool bReconnect)
@@ -40,6 +42,107 @@ void FStarhermitRealtimeConnection::OnOpened(bool bReconnect)
 bool FStarhermitRealtimeConnection::SendPayload(const TArray<uint8>& Payload, FStarhermitError* OutError)
 {
 	return SendBinary(Payload, OutError);
+}
+
+bool FStarhermitRealtimeConnection::CheckRecipients(const TArray<FString>& Recipients, FStarhermitError* OutError) const
+{
+	// The server closes the host's socket on a malformed address, so refuse it here instead.
+	const TCHAR* Problem = nullptr;
+	if (!bAddressedFrames) Problem = TEXT("This realtime socket was opened without addressed frames.");
+	else if (Recipients.Num() > MaxRecipients) Problem = TEXT("An addressed frame names at most 100 participants.");
+	else
+	{
+		for (const FString& Id : Recipients)
+			if (!FStarhermitText::IsGuid(Id)) Problem = TEXT("An addressed frame's recipients must be participant ids.");
+	}
+	if (!Problem) return true;
+	FStarhermitError Error = FStarhermitError::Make(EStarhermitErrorKind::Protocol, Problem);
+	Error.OperationId = TEXT("realtime.send");
+	if (OutError) *OutError = Error;
+	return false;
+}
+
+bool FStarhermitRealtimeConnection::SendHostPayload(const TArray<uint8>& Payload, const TArray<FString>& Recipients, FStarhermitError* OutError)
+{
+	if (!CheckRecipients(Recipients, OutError)) return false;
+	// [count][count x 16-byte participant id][payload]; a count of 0 is everyone.
+	TArray<uint8> Framed;
+	Framed.Reserve(1 + 16 * Recipients.Num() + Payload.Num());
+	Framed.Add(static_cast<uint8>(Recipients.Num()));
+	for (const FString& Id : Recipients)
+	{
+		uint8 Guid[16];
+		FStarhermitText::GuidToDotNetBytes(Id, Guid);
+		Framed.Append(Guid, 16);
+	}
+	Framed.Append(Payload);
+	return SendBinary(Framed, OutError);
+}
+
+bool FStarhermitRealtimeConnection::SendEventTo(const TArray<FString>& Recipients, const FStarhermitJsonValue& Members, FStarhermitError* OutError)
+{
+	return CheckRecipients(Recipients, OutError) && SendControl(TEXT("event"), Members, OutError, &Recipients);
+}
+
+bool FStarhermitRealtimeConnection::SendChatTo(const TArray<FString>& Recipients, const FStarhermitJsonValue& Members, FStarhermitError* OutError)
+{
+	return CheckRecipients(Recipients, OutError) && SendControl(TEXT("chat"), Members, OutError, &Recipients);
+}
+
+bool FStarhermitRealtimeConnection::SendAgentAvailable(bool bAvailable, int32 Max, FStarhermitError* OutError)
+{
+	FStarhermitJsonWriter Writer;
+	Writer.BeginObject();
+	Writer.Key(TEXT("type")).Value(TEXT("agent-available"));
+	Writer.Key(TEXT("available")).Value(bAvailable);
+	Writer.Key(TEXT("roomId")).Value(RoomId);
+	Writer.Key(TEXT("max")).Value(Max);
+	Writer.EndObject();
+	return SendText(Writer.Take(), OutError);
+}
+
+bool FStarhermitRealtimeConnection::SendAgentTools(const FString& CrewId, const FStarhermitJsonValue& Tools, FStarhermitError* OutError)
+{
+	if (!Tools.IsArray())
+	{
+		FStarhermitError Error = FStarhermitError::Make(EStarhermitErrorKind::Protocol, TEXT("A crew member's tools must be a JSON array."));
+		Error.OperationId = TEXT("realtime.send");
+		if (OutError) *OutError = Error;
+		return false;
+	}
+	FStarhermitJsonWriter Writer;
+	Writer.BeginObject();
+	Writer.Key(TEXT("type")).Value(TEXT("agent-tools"));
+	Writer.Key(TEXT("crewId")).Value(CrewId);
+	Writer.Key(TEXT("tools")).Value(Tools);
+	Writer.EndObject();
+	return SendText(Writer.Take(), OutError);
+}
+
+bool FStarhermitRealtimeConnection::SendAgentObservation(const FString& CrewId, int64 Sequence, const FStarhermitJsonValue& State, const FString& Summary, FStarhermitError* OutError)
+{
+	FStarhermitJsonWriter Writer;
+	Writer.BeginObject();
+	Writer.Key(TEXT("type")).Value(TEXT("agent-observation"));
+	Writer.Key(TEXT("crewId")).Value(CrewId);
+	Writer.Key(TEXT("seq")).Value(Sequence);
+	if (!State.IsMissing()) Writer.Key(TEXT("state")).Value(State);
+	Writer.Key(TEXT("summary")).Value(Summary);
+	Writer.EndObject();
+	return SendText(Writer.Take(), OutError);
+}
+
+bool FStarhermitRealtimeConnection::SendAgentResult(const FString& CrewId, const FString& Call, bool bAccepted, const FString& Message, FStarhermitError* OutError)
+{
+	FStarhermitJsonWriter Writer;
+	Writer.BeginObject();
+	Writer.Key(TEXT("type")).Value(TEXT("agent-result"));
+	Writer.Key(TEXT("crewId")).Value(CrewId);
+	Writer.Key(TEXT("call")).Value(Call);
+	Writer.Key(TEXT("ok")).Value(bAccepted);
+	Writer.Key(TEXT("message")).Value(Message);
+	Writer.EndObject();
+	return SendText(Writer.Take(), OutError);
 }
 
 bool FStarhermitRealtimeConnection::SendChat(const FStarhermitJsonValue& Members, FStarhermitError* OutError)
@@ -59,7 +162,7 @@ bool FStarhermitRealtimeConnection::SendReady(bool bReady, FStarhermitError* Out
 	return SendControl(TEXT("ready"), FStarhermitJsonValue::MakeObject(MoveTemp(Members)), OutError);
 }
 
-bool FStarhermitRealtimeConnection::SendControl(const TCHAR* Type, const FStarhermitJsonValue& Members, FStarhermitError* OutError)
+bool FStarhermitRealtimeConnection::SendControl(const TCHAR* Type, const FStarhermitJsonValue& Members, FStarhermitError* OutError, const TArray<FString>* Recipients)
 {
 	if (!Members.IsMissing() && !Members.IsNull() && !Members.IsObject())
 	{
@@ -71,8 +174,15 @@ bool FStarhermitRealtimeConnection::SendControl(const TCHAR* Type, const FStarhe
 	FStarhermitJsonWriter Writer;
 	Writer.BeginObject();
 	Writer.Key(TEXT("type")).Value(Type);
+	if (Recipients)
+	{
+		Writer.Key(TEXT("to")).BeginArray();
+		for (const FString& Id : *Recipients) Writer.Value(Id);
+		Writer.EndArray();
+	}
 	for (const FStarhermitJsonValue::FMember& Member : Members.GetMembers())
 	{
+		if (Recipients && Member.Key.Equals(TEXT("to"), ESearchCase::CaseSensitive)) continue;
 		// The server stamps "from" itself and discards any a client sets.
 		if (Member.Key.Equals(TEXT("type"), ESearchCase::CaseSensitive) || Member.Key.Equals(TEXT("from"), ESearchCase::CaseSensitive)) continue;
 		Writer.Key(Member.Key).Value(Member.Value);
@@ -132,6 +242,30 @@ void FStarhermitRealtimeConnection::HandleText(const FString& Text)
 		// The server closes every socket of the room (1000) right after this frame.
 		bAutoReconnect = false;
 		OnResult.Broadcast(Result);
+	}
+	else if (Is(TEXT("ally-joined")) || Is(TEXT("ally-left")))
+	{
+		FStarhermitRealtimeAlly Ally;
+		StarhermitReadJson(Frame, Ally);
+		if (Is(TEXT("ally-joined"))) OnAllyJoined.Broadcast(Ally);
+		else OnAllyLeft.Broadcast(Ally);
+	}
+	else if (Is(TEXT("agent-seat")))
+	{
+		OnAgentSeated.Broadcast(Frame[TEXT("crewId")].AsString(), Frame[TEXT("participantId")].AsString());
+	}
+	else if (Is(TEXT("agent-act")))
+	{
+		FStarhermitRealtimeAgentAction Action;
+		StarhermitReadJson(Frame[TEXT("crewId")], Action.CrewId);
+		StarhermitReadJson(Frame[TEXT("call")], Action.Call);
+		StarhermitReadJson(Frame[TEXT("tool")], Action.Tool);
+		Action.Args = Frame[TEXT("args")];
+		OnAgentAction.Broadcast(Action);
+	}
+	else if (Is(TEXT("agent-leave")))
+	{
+		OnAgentLeft.Broadcast(Frame[TEXT("crewId")].AsString(), Frame[TEXT("reason")].AsString());
 	}
 	else if (Is(TEXT("event")) || Is(TEXT("chat")) || Is(TEXT("ready")))
 	{

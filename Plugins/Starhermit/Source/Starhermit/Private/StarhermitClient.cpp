@@ -148,18 +148,18 @@ TSharedRef<FStarhermitVoiceConnection> FStarhermitClient::CreateVoiceConnection(
 	return CreateVoiceConnection(RoomId, EStarhermitVoiceProtocol::V2);
 }
 
-TSharedRef<FStarhermitGameConnection> FStarhermitClient::CreateGameConnection(const FString& SessionId, bool bUseLaunchToken, const FString& GameSlug, const FString& Build)
+TSharedRef<FStarhermitGameConnection> FStarhermitClient::CreateGameConnection(const FString& SessionId, bool bUseLaunchToken, const FString& GameSlug, const FString& Build, int32 MaxMessageBytes)
 {
 	const FString Slug = GameSlug.IsEmpty() ? GetOptions().GameSlug : GameSlug;
-	TSharedRef<FStarhermitGameConnection> Connection = MakeShared<FStarhermitGameConnection>(Rest, GetSocketFactory(), SessionId, bUseLaunchToken, Slug, Build);
+	TSharedRef<FStarhermitGameConnection> Connection = MakeShared<FStarhermitGameConnection>(Rest, GetSocketFactory(), SessionId, bUseLaunchToken, Slug, Build, MaxMessageBytes);
 	TrackConnection(Connection);
 	return Connection;
 }
 
-TSharedRef<FStarhermitRealtimeConnection> FStarhermitClient::CreateRealtimeConnection(const FString& RoomId, bool bUseLaunchToken, const FString& GameSlug)
+TSharedRef<FStarhermitRealtimeConnection> FStarhermitClient::CreateRealtimeConnection(const FString& RoomId, bool bUseLaunchToken, const FString& GameSlug, bool bAddressedFrames)
 {
 	const FString Slug = GameSlug.IsEmpty() ? GetOptions().GameSlug : GameSlug;
-	TSharedRef<FStarhermitRealtimeConnection> Connection = MakeShared<FStarhermitRealtimeConnection>(Rest, GetSocketFactory(), RoomId, bUseLaunchToken, Slug);
+	TSharedRef<FStarhermitRealtimeConnection> Connection = MakeShared<FStarhermitRealtimeConnection>(Rest, GetSocketFactory(), RoomId, bUseLaunchToken, Slug, bAddressedFrames);
 	TrackConnection(Connection);
 	return Connection;
 }

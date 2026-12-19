@@ -7,6 +7,15 @@
 #include "Core/StarhermitService.h"
 #include "Generated/StarhermitModels.h"
 
+/** Optional parameters of FStarhermitGameServerApi::GetPluckOrders. Unset members are not sent. */
+struct STARHERMIT_API FStarhermitGameServerGetPluckOrdersParams
+{
+	/** Only orders paid after this time. (query: `since`) */
+	TOptional<FDateTime> Since;
+	/** How many to return (1-500, default 100). (query: `limit`) */
+	TOptional<int32> Limit;
+};
+
 /**
  * A dedicated game server's view of its game, authorised by a server token exchanged from the
  * deployment's refresh key.
@@ -43,6 +52,20 @@ public:
 	 * @param OnComplete Called once with the result.
 	 */
 	FStarhermitRequestHandle GetSession(const FString& SessionId, TStarhermitCallback<FStarhermitGameSessionDetail> OnComplete) const;
+
+	/**
+	 * Lists this game's paid orders, oldest first: the delivery feed. Pass the last completedAt
+	 * handled as Since.
+	 *
+	 * GET /api/v1/games/{slug}/server/plucks/orders (`gameServer.getPluckOrders`)
+	 *
+	 * @param Params Optional query parameters and headers.
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle GetPluckOrders(const FStarhermitGameServerGetPluckOrdersParams& Params, TStarhermitCallback<TArray<FStarhermitPluckOrder>> OnComplete) const;
+
+	/** GetPluckOrders with every optional parameter unset. */
+	FStarhermitRequestHandle GetPluckOrders(TStarhermitCallback<TArray<FStarhermitPluckOrder>> OnComplete) const;
 
 protected:
 	FString Slug;

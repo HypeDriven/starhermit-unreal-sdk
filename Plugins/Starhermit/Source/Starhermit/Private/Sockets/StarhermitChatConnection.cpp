@@ -78,5 +78,39 @@ void FStarhermitChatConnection::HandleText(const FString& Text)
 		OnGameInviteReceived.Broadcast(Invite);
 		return;
 	}
+	if (Type.Equals(TEXT("guild_invite"), ESearchCase::CaseSensitive))
+	{
+		FStarhermitGuildInvite Invite;
+		StarhermitReadJson(Payload, Invite);
+		OnGuildInviteReceived.Broadcast(Invite);
+		return;
+	}
+	if (Type.Equals(TEXT("guild_member_joined"), ESearchCase::CaseSensitive) || Type.Equals(TEXT("guild_member_left"), ESearchCase::CaseSensitive))
+	{
+		FStarhermitGuildMembershipEvent Event;
+		StarhermitReadJson(Payload, Event);
+		if (Type.Equals(TEXT("guild_member_joined"), ESearchCase::CaseSensitive)) OnGuildMemberJoined.Broadcast(Event);
+		else OnGuildMemberLeft.Broadcast(Event);
+		return;
+	}
+	if (Type.Equals(TEXT("guild_updated"), ESearchCase::CaseSensitive) || Type.Equals(TEXT("guild_deleted"), ESearchCase::CaseSensitive))
+	{
+		const FString GuildId = Payload[TEXT("guildId")].AsString();
+		if (Type.Equals(TEXT("guild_updated"), ESearchCase::CaseSensitive)) OnGuildUpdated.Broadcast(GuildId);
+		else OnGuildDeleted.Broadcast(GuildId);
+		return;
+	}
+	if (Type.Equals(TEXT("crew_updated"), ESearchCase::CaseSensitive))
+	{
+		OnCrewUpdated.Broadcast(Payload[TEXT("crewId")].AsString());
+		return;
+	}
+	if (Type.Equals(TEXT("crew_billing_stopped"), ESearchCase::CaseSensitive))
+	{
+		FStarhermitCrewBillingStoppedEvent Event;
+		StarhermitReadJson(Payload, Event);
+		OnCrewBillingStopped.Broadcast(Event);
+		return;
+	}
 	OnUnknownFrame.Broadcast(Type, Frame);
 }

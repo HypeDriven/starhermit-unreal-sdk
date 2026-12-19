@@ -148,4 +148,80 @@ public:
 	 * @param OnComplete Called once with the result.
 	 */
 	FStarhermitRequestHandle IssueConnectionTicket(TStarhermitCallback<FStarhermitRealtimeConnectionTicket> OnComplete) const;
+
+	/**
+	 * Reads where a registration stands while the emailed link is waited for: pending, expired, or
+	 * unknown (confirmed or never existed: try signing in once).
+	 *
+	 * GET /api/v1/auth/public-key/register/{registrationId} (`auth.getRegistrationStatus`)
+	 *
+	 * @param RegistrationId The id BeginPublicKeyRegistration returned.
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle GetRegistrationStatus(const FString& RegistrationId, TStarhermitCallback<FStarhermitPublicKeyRegistrationStatus> OnComplete) const;
+
+	/**
+	 * Checks whether a game offers StarHermit sign-in. Refused with the chooser's own 404 when not,
+	 * with code game_not_verified when its owner is not verified.
+	 *
+	 * GET /api/v1/auth/games/{gameId}/sign-in/availability (`auth.getGameSignInAvailability`)
+	 *
+	 * @param GameId The game's id.
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle GetGameSignInAvailability(const FString& GameId, TStarhermitCallback<FStarhermitGameSignInAvailability> OnComplete) const;
+
+	/**
+	 * New device: opens a QR sign-in request for its public key (201). Show the request id as a QR
+	 * code with the match number, poll GetQrSignInStatus, and once approved call SignInWithPublicKey.
+	 * 409 key_already_registered: just sign in; 429 too_many_pending.
+	 *
+	 * POST /api/v1/auth/qr/start (`auth.startQrSignIn`)
+	 *
+	 * @param Body The request body.
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle StartQrSignIn(const FStarhermitQrSignInStartRequest& Body, TStarhermitCallback<FStarhermitQrSignInStart> OnComplete) const;
+
+	/**
+	 * New device: reads where its request stands. Poll no faster than pollIntervalSeconds.
+	 *
+	 * POST /api/v1/auth/qr/status (`auth.getQrSignInStatus`)
+	 *
+	 * @param Body The request body.
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle GetQrSignInStatus(const FStarhermitQrSignInStatusRequest& Body, TStarhermitCallback<FStarhermitQrSignInStatus> OnComplete) const;
+
+	/**
+	 * Signed-in device: claims a scanned request and describes the device asking. 404 when it is
+	 * unknown, expired or claimed by someone else, 410 once it is decided.
+	 *
+	 * POST /api/v1/auth/qr/scan (`auth.scanQrSignIn`)
+	 *
+	 * @param Body The request body.
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle ScanQrSignIn(const FStarhermitQrSignInRequestReference& Body, TStarhermitCallback<FStarhermitQrSignInScan> OnComplete) const;
+
+	/**
+	 * Signed-in device: approves with the number the new device shows, attaching its key to the
+	 * caller's account. 422 wrong_number ends the request; 409 key_limit or key_already_registered.
+	 *
+	 * POST /api/v1/auth/qr/approve (`auth.approveQrSignIn`)
+	 *
+	 * @param Body The request body.
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle ApproveQrSignIn(const FStarhermitQrSignInApproval& Body, TStarhermitCallback<FStarhermitAccountPublicKey> OnComplete) const;
+
+	/**
+	 * Signed-in device: turns a scanned request down.
+	 *
+	 * POST /api/v1/auth/qr/deny (`auth.denyQrSignIn`)
+	 *
+	 * @param Body The request body.
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle DenyQrSignIn(const FStarhermitQrSignInRequestReference& Body, TStarhermitCallback<FStarhermitQrSignInDenial> OnComplete) const;
 };

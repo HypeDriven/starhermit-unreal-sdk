@@ -78,8 +78,8 @@ public:
 	FStarhermitRequestHandle GetEntries(const FString& LeaderboardId, TStarhermitCallback<FStarhermitLeaderboardEntryPage> OnComplete) const;
 
 	/**
-	 * Submits a score and returns the caller's ranked entry. 400 when the board is inactive or
-	 * game-owned (only the game's server writes those) or the score is out of range.
+	 * Retired by the platform: always fails with 410 client_scores_retired. Scores are written only by
+	 * a game's server logic. Kept so existing code compiles.
 	 *
 	 * POST /api/v1/leaderboards/{id}/submit (`leaderboards.submitScore`)
 	 *

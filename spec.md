@@ -1,11 +1,11 @@
 # Starhermit Unreal Engine SDK
 
-Status: **implemented**, version 0.1.0. This document describes what the plugin does today.
+Status: **implemented**, version 0.2.0. This document describes what the plugin does today.
 
 Plugin: `Plugins/Starhermit` (`Starhermit.uplugin`), one Runtime module `Starhermit`.
 API baseline: Starhermit REST API v1 and WebSocket API v1, inventoried from the backend source on
-2026-10-26 (through the voice protocol v2, game disable / owner pass, game details banner, tags and
-links, achievement activity, remote objects, moderation, reports and analytics changes).
+2026-12-19 (through guilds and ally drop-in, AI Crew, Plucks, QR sign-in, performance telemetry,
+external links, ahead-of-time builds, addressed realtime frames and negotiated game frame limits).
 
 ## 1. What this is
 
@@ -14,13 +14,13 @@ of the Starhermit platform. It ships:
 
 - Sign-in (public key, OAuth redirect, emailed-link redemption), session persistence through an
   injected token store, and one coordinated token refresh.
-- Typed REST clients for all 273 client-facing operations: player, social, catalog, game, game owner
+- Typed REST clients for all 340 client-facing operations: player, social, catalog, game, game owner
   and publisher.
 - Six WebSocket connections: chat, voice (protocol v1 and v2), authoritative game sessions, realtime
   rooms, peer relay and streamed game uploads.
 - Engine integration: a `UGameInstanceSubsystem`, project settings, Blueprint latent nodes, and
   adapters over FHttpModule, the WebSockets module, FTSTicker, UE_LOG and ISocketSubsystem.
-- 677 unit tests that run without the engine, a syntax check of the engine integration against
+- 826 unit tests that run without the engine, a syntax check of the engine integration against
   stubbed engine APIs, and a coverage gate that fails when a backend operation has no mapping.
 
 The SDK does not implement platform rules locally. Authorization, entitlements, membership, scores,
@@ -70,7 +70,7 @@ Docs/api-coverage.md
 `Reconfigure` rebuilds it with extra adapters (token store, signer, telemetry).
 
 Service accessors (from the generated `FStarhermitApiSet`): `Auth()`, `Me()`, `Friends()`, `Chat()`,
-`Voice()`, `Relay()`, `Software()`, `Entitlements()`, `Activity()`, `Ratings()`, `Wishlist()`,
+`Voice()`, `Relay()`, `Software()`, `Entitlements()`, `Activity()`, `Ratings()`, `Wishlist()`, `Guilds()`, `Crew()`, `Plucks()`,
 `CloudSaves()`, `Achievements()`, `Leaderboards()`, `Games()`, `Game(Slug)`, `GameServer(Slug)`,
 `RealtimeRooms()`, `BrowserGames()`, `Publishers()`, `Time()`, `EngineReleases()`.
 
@@ -101,7 +101,7 @@ whose shape the game or the server owns (session results, settings values, signa
 `FStarhermitError.Kind` is `Api`, `Transport`, `Timeout`, `Cancelled`, `Serialization`, `Protocol` or
 `FeatureUnavailable`. An API refusal carries the status, the server's message, the machine-readable
 `ErrorCode` (`rate_limited`, `cloud_save_quota_exceeded`, ...), the request id, `RetryAfterSeconds`,
-`Limit`/`Used`/`LimitKey` from the body, validation errors by field, `CurrentETag` on a `412`, and the
+`Limit`/`Used`/`LimitKey` from the body, `Price` on a `402 purchase_required`, validation errors by field, `CurrentETag` on a `412`, and the
 redacted, size-capped body. `IsQuotaExceeded()` covers `413` and `507`: a quota, never an outage.
 
 `code` is redacted by name (OAuth authorization codes travel under it), so the API's own error code is
@@ -185,6 +185,11 @@ sign-out, OAuth providers, game sign-in completion and connection tickets - and 
 - `VerifyRegistrationAndSignIn`, `RefreshSession`, `AdoptSession`, and `SignOut`, which forgets the
   session locally first and revokes the refresh token best-effort.
 
+QR sign-in is a set of operations, not a flow: the new device calls `StartQrSignIn` with its public key,
+shows the request id and match number, polls `GetQrSignInStatus`, and once approved signs in with
+`SignInWithPublicKey`; a signed-in device calls `ScanQrSignIn`, then `ApproveQrSignIn` with the number or
+`DenyQrSignIn`. `GetRegistrationStatus` follows an emailed registration the same way.
+
 Flows report an `FStarhermitSessionInfo` (user id, authentication method, expiry); tokens stay inside
 the session manager.
 
@@ -196,10 +201,20 @@ the session manager.
 - `Friends()`: requests, friends list with permitted presence, removal.
 - `Chat()`: conversations, invitations, joinable rooms, participants, read markers, unread totals,
   paged messages, send, edit, delete. `FStarhermitChatConnection` raises typed events for messages,
-  conversations, participants, reads, chat invites and game invites, an unknown-frame fallback, and
+  conversations, participants, reads, chat invites, game invites, guild invites and changes, and AI Crew
+  changes (updated, hosted billing stopped), an unknown-frame fallback, and
   a resynchronize event after a reconnect.
 - `Voice()`: rooms - create, join-or-create for a conversation, list, read, join, leave, mute, the
   host's server mute, close.
+- `Guilds()`: create, read, rename, delete, logo, roles, ownership, invites, leave and removal, guild
+  mates' presence, and `JoinMember`, which issues the ticket `RealtimeRooms().AllyJoin` redeems.
+- `Crew()`: the account's AI Crew members, their pictures, and `CreateSession`, which mints a crew token:
+  a launch token whose subject is the crew member. To play as one, give that token to a second client
+  (`GetCredentials().SetLaunchToken`) and use its launch-scoped calls and sockets, starting with
+  `RealtimeRooms().WithLaunchToken(Slug).CrewJoin`. Voice sockets have no launch-scoped form here, so a
+  crew member cannot speak in voice through this SDK.
+- `Plucks()`: balance, history, buying access to a game, and confirming or cancelling the orders games
+  create. Spending needs an OAuth session, which the server enforces.
 
 ### 8.1 Voice connection (protocol v1 and v2)
 
@@ -246,15 +261,19 @@ checked against the FIPS-197 and NIST GCM vectors and an independent implementat
   upload of `{dataBase64}` with optional `If-Match` / `If-None-Match` so a write that lost to another
   device fails with `412` instead of overwriting, and delete. A game's launch token may read and write
   its own slot (`CloudSaves().WithLaunchToken(Slug)`); deleting needs the account session.
-- `Achievements()` (definitions of a title), `Leaderboards()` (definitions, ranked pages, submission).
+- `Achievements()` (definitions of a title), `Leaderboards()` (definitions, ranked pages). `SubmitScore`
+  and its Blueprint node remain for source compatibility, but the platform retired client submission: they
+  always fail with `410 client_scores_retired`.
 
 ## 10. Authoritative games
 
 `Game(Slug)` covers metadata and standing, launch tokens, achievements, leaderboards, linked
 achievements, sessions (list, read, recovery, leave, AI), queues and matchmaking (all or named queues,
 status, cancel), invites, replays, controls, the player settings document (whole and per key), and
-moderation (discovery, checks and polling, decision lookup, flags, takedown feed) and reports (file,
-list own). The owner's diagnostics and webhooks on the game's route always use the account session.
+moderation (discovery, checks and polling, decision lookup, flags, takedown feed), reports (file,
+list own), Plucks (access, items, creating and reading an order the player then confirms), checking a
+declared external link before opening it, and performance telemetry (register a settings profile, report
+samples, read a recommendation). Leaderboards and Pluck items are readable signed out. The owner's diagnostics and webhooks on the game's route always use the account session.
 
 `WithLaunchToken()` returns a client that authorises with the game's launch token; `MintLaunchToken`
 stores one. The backend's scope fence, not the SDK, decides what a launch token may call.
@@ -263,20 +282,32 @@ stores one. The backend's scope fence, not the SDK, decides what a launch token 
 
 `GameServer(Slug).SignIn(RefreshKey)` exchanges the deployment's refresh key (sent as
 `X-Starhermit-Refresh-Key`, redacted) for a server token kept in the scoped store, used by the server
-operations.
+operations (reconciling sessions, the paid-order delivery feed).
 
 `FStarhermitGameConnection` sends `{"type":"cmd","data":...}` commands and realtime input and raises
 game frames, achievements, presence, errors, membership, `resumed` (with `lostMs`), `paused` and
 `abandoned` (which stops reconnection). It never resends a command after an ambiguous drop.
+An optional `MaxMessageBytes` is declared as `?maxMessage=`; a frame the server drops for exceeding the
+limit raises `OnFrameTooLarge`.
 
 ## 11. Realtime rooms and peer relay
 
 `RealtimeRooms()`: create, browse, join by code, joined rooms, own room, invites, quick-join, read,
 update (compare-and-swap on the revision; `409` on a stale one), open, start, leave, seats, results,
-matchmaking. `FStarhermitRealtimeConnection` sends chat, ready and event frames and binary payloads,
+matchmaking, ally drop-in by ticket and crew join. `FStarhermitRealtimeConnection` sends chat, ready and event frames and binary payloads,
 and raises roster, presence, result and peer frames plus binary payloads attributed by the 16-byte
-sender prefix. The server sends a fresh roster first on every connection; a result or a closed room
+sender prefix, and players dropping in beside an ally or leaving (`OnAllyJoined`, `OnAllyLeft`). The
+server sends a fresh roster first on every connection; a result or a closed room
 stops reconnection.
+
+Opened with `bAddressedFrames` (`?proto=2`), a host can name who receives a frame: `SendHostPayload`,
+`SendEventTo` and `SendChatTo`, at most 100 participants. A malformed address is refused locally, because
+the server closes the socket for one. The host of such a socket sends all its binary through
+`SendHostPayload`, which adds the header the server expects.
+
+For hosted AI Crew, the owner's game publishes each seat's tools and observations and answers its actions
+with the `SendAgent*` methods and `OnAgentSeated`, `OnAgentAction` and `OnAgentLeft`. The SDK carries these
+frames; checking an action against the game's rules is the game's job.
 
 `Relay()`: list, create, read, join, close. `FStarhermitRelayConnection` carries opaque binary both
 ways; since the backend removes a player from the relay when their socket ends, it rejoins over REST
@@ -289,7 +320,10 @@ and folder upload, URL moves, removal and restore, transfers as pending offers (
 accept, decline, cancel), disabling a game and minting an owner pass, per-game limits, platform-hosted
 remote objects (missing-object query, whole or `Content-Range` part upload, prune), live sessions, owner
 achievements and leaderboards, rating resets, moderation policy, flags and reviews with evidence
-downloads, player reports, container logs and crashes, and the built analytics reports.
+downloads, player reports, container logs and crashes, the built analytics reports (sales, monetization and
+performance included), previewing a URL before submitting it, the review status of external links, Pluck
+prices, items and sales, and ahead-of-time builds. An update held until its WebAssembly is compiled comes
+back `bStaged`; `GetAotStatus`, `PromoteStagedUpdate` and `DiscardStagedUpdate` follow it.
 
 `FStarhermitGameUploadConnection` streams a bundle over `ws/v1/game-upload`: it waits for the server's
 `ready` (mode and allowance), refuses locally an archive over the allowance, streams chunks paced by
@@ -310,7 +344,7 @@ and records the offset; `GetServerNow` applies it. Advisory only.
 - HTTPS and WSS outside an explicitly declared development endpoint; never in a shipping build.
 - Redaction is structural - by header, query-parameter and JSON member name at every depth - so a
   credential the SDK has never seen is still removed: tokens, tickets, keys, signatures, signed URLs,
-  join codes, webhook secrets, the server refresh-key header and the voice UDP key. URL fragments are
+  join codes, QR sign-in request ids and poll secrets, webhook secrets, the server refresh-key header and the voice UDP key. URL fragments are
   dropped from logs.
 - The plugin ships no store that claims to be secure: the default token store is in memory; a game
   supplies a platform store through `Reconfigure`.
@@ -326,14 +360,14 @@ refreshes, the last error, each connection's state, queue depth and reconnect co
 
 ## 16. Generation and coverage
 
-`schema/*.py` (DSL documented in `schema/dsl.py`) describes 273 operations, 271 models and 22
+`schema/*.py` (DSL documented in `schema/dsl.py`) describes 340 operations, 345 models and 25
 clients. `tools/generate_sdk.py` writes `Generated/` and `tests/unit/Generated/GeneratedApiTests.cpp`;
 `--check` fails on drift. `tools/generate_coverage.py` reads the backend's controllers exactly as the
 Unity SDK's tool does and the plugin's C++ (`FStarhermitRequest::Make(TEXT(id), TEXT(verb),
 TEXT(route))` calls) and writes `contracts/coverage-manifest.json`, `contracts/api-v1-operations.json`
-and `Docs/api-coverage.md`. Of 336 backend operations, 273 are mapped, 6 are WebSocket routes served by
-connection classes, and 57 are classified with a reason: browser pages and redirects, server-to-server
-hooks, the game host's nginx callbacks, and routes the backend has not built (generation, and the
+and `Docs/api-coverage.md`. Of 417 backend operations, 340 are mapped, 6 are WebSocket routes served by
+connection classes, and 71 are classified with a reason: browser pages and redirects, server-to-server
+hooks, staff and operator routes, engine release publishing and ahead-of-time artefacts, the game host's nginx callbacks, and routes the backend has not built (generation, and the
 analytics reports and event ingestion that answer 501). `--check` fails on any unmapped operation and on
 any SDK mapping to a route the backend lacks.
 
@@ -344,14 +378,14 @@ any SDK mapping to a route the backend lacks.
 `tools/verify.sh` runs, without Unreal Engine:
 
 - **Generation drift check**: the committed generated code equals what the schema produces.
-- **677 unit tests**, compiled with g++ as C++17 and again as C++20 (`-Wall -Wextra -Werror`) against
+- **826 unit tests**, compiled with g++ as C++17 and again as C++20 (`-Wall -Wextra -Werror`) against
   `tests/stubs/CoreMinimal.h`, a stand-in for the UE core types that mirrors the semantics code could
   depend on (case-insensitive `FString ==` and `TMap<FString,...>` keys):
-  - 273 generated operation tests: every operation through the real pipeline against a fake
+  - 340 generated operation tests: every operation through the real pipeline against a fake
     transport, checking verb, URL, credential, body and response decoding.
-  - 271 generated model tests: every model's codec on a fully populated document, and write/read
+  - 345 generated model tests: every model's codec on a fully populated document, and write/read
     round trips for request models.
-  - 133 hand-written tests: JSON, text encodings, redaction, retry, the pipeline (refresh coordination,
+  - 141 hand-written tests: JSON, text encodings, redaction, retry, the pipeline (refresh coordination,
     one replay, concurrent refresh sharing, retries, Retry-After, typed errors, cancellation,
     credentials), the socket state machine (tickets, fallback, queueing, reconnection, policy closes,
     timeouts), all six protocols, voice codecs against the specification's vectors, AES-GCM against
@@ -366,7 +400,7 @@ any SDK mapping to a route the backend lacks.
 
 Not verified here, because no engine is installed:
 
-- UnrealHeaderTool over the plugin's `USTRUCT`/`UCLASS`/`UENUM` declarations (271 models plus the
+- UnrealHeaderTool over the plugin's `USTRUCT`/`UCLASS`/`UENUM` declarations (345 models plus the
   types, settings, subsystem and Blueprint nodes) and a real module build on any platform.
 - The engine adapters against the real engine APIs: the stubs mirror UE 5.x signatures as documented,
   so a signature that differs in some engine version is not caught. FHttpModule timeout reporting is

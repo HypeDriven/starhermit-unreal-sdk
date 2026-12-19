@@ -50,7 +50,7 @@ op("games.getInfo", "GET", "games/{slug}", client="Game", fn="GetInfo", cred="cl
    returns="GameInfo")
 
 op("games.acquireLaunchToken", "POST", "games/{slug}/launch-token", client="Game", fn="AcquireLaunchToken", cred="client",
-   doc="Mints a launch token scoped to this game. A launch token may renew itself, but only until the renewal chain's ceiling (403: sign in again); 403 for a suspended account, 404 for a missing or disabled game.",
+   doc="Mints a launch token scoped to this game. A launch token may renew itself, but only until the renewal chain's ceiling (403: sign in again); 402 purchase_required (with the price on the error) for a game priced in Plucks the caller has not bought, 403 for a suspended account, 404 for a missing or disabled game.",
    returns="GameLaunchToken")
 
 op("gameServer.authenticate", "POST", "games/{slug}/server/token", client="GameServer", fn="Authenticate", cred="none",
@@ -108,8 +108,8 @@ op("games.getAchievements", "GET", "games/{slug}/achievements", client="Game", f
    doc="Lists the game's achievements with the caller's unlock state. Unlocks are granted only by the game's server logic.",
    returns=LIST("GameAchievement"))
 
-op("games.getLeaderboards", "GET", "games/{slug}/leaderboards", client="Game", fn="GetLeaderboards", cred="client",
-   doc="Lists the game's active owner-created leaderboards. Scores are submitted only by the game's server logic.",
+op("games.getLeaderboards", "GET", "games/{slug}/leaderboards", client="Game", fn="GetLeaderboards", cred="client-optional",
+   doc="Lists the game's active owner-created leaderboards. Readable signed out. Scores are submitted only by the game's server logic.",
    returns=LIST("GameLeaderboardDefinition"))
 
 op("games.getLinkedAchievements", "GET", "games/{slug}/linked-achievements/{otherSlug}", client="Game",
@@ -522,3 +522,17 @@ op("games.resumeWebhook", "POST", "games/{slug}/webhooks/{endpointId}/resume", c
    doc="Clears the breaker on a disabled endpoint after fixing it.",
    path_docs={"endpointId": ("EndpointId", "The endpoint's id.")},
    returns="GameWebhookEndpoint")
+
+
+# ---- External links -----------------------------------------------------------------------------
+
+model("GameLinkCheck", "Whether a link the game declares may be opened now.", [
+    field("id", STR, "The link's id in the game's manifest."),
+    field("url", STR, "The declared URL."),
+    field("status", STR, "approved when it may be opened; otherwise pending, rejected or revoked."),
+])
+
+op("games.checkLink", "GET", "games/{slug}/links/{id}", client="Game", fn="CheckLink", cred="client",
+   doc="Checks a declared external link just before opening it; open it only when approved. 404 link_unknown when the game declares no such link.",
+   path_docs={"id": ("LinkId", "The link's id in the game's manifest.")},
+   returns="GameLinkCheck")

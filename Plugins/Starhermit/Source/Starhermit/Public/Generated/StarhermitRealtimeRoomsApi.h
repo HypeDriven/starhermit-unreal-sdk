@@ -53,8 +53,8 @@ public:
 	FStarhermitRealtimeRoomsApi WithLaunchToken(const FString& Slug) const { return FStarhermitRealtimeRoomsApi(Rest, EStarhermitCredential::Launch, Slug); }
 
 	/**
-	 * Creates a room hosted by the caller, seating any requested AI players at once. 409 when the
-	 * caller is already in an active room.
+	 * Creates a room hosted by the caller, seating any requested AI players at once. 409
+	 * active_room_elsewhere while the caller is connected to another room.
 	 *
 	 * POST /api/v1/realtime/rooms (`realtime.createRoom`)
 	 *
@@ -87,6 +87,30 @@ public:
 	 * @param OnComplete Called once with the result.
 	 */
 	FStarhermitRequestHandle JoinByCode(const FStarhermitRealtimeJoinByCodeRequest& Body, TStarhermitCallback<FStarhermitRealtimeRoom> OnComplete) const;
+
+	/**
+	 * Drops in beside a guild mate with a ticket from Guilds().JoinMember, even in a private or
+	 * running room. The ticket is spent whatever the answer: 403 ally_ticket_invalid or
+	 * allies_not_allowed, 409 room_full.
+	 *
+	 * POST /api/v1/realtime/rooms/{roomId}/ally-join (`realtime.allyJoin`)
+	 *
+	 * @param RoomId The room's id.
+	 * @param Body The request body.
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle AllyJoin(const FString& RoomId, const FStarhermitRealtimeAllyJoinRequest& Body, TStarhermitCallback<FStarhermitRealtimeAllyJoinResult> OnComplete) const;
+
+	/**
+	 * Seats an AI Crew member on its owner's team; call it launch-scoped with a crew token
+	 * (Crew().CreateSession). 403 not_crew, crew_owner_absent or agents_not_allowed, 409 room_full.
+	 *
+	 * POST /api/v1/realtime/rooms/{roomId}/crew-join (`realtime.crewJoin`)
+	 *
+	 * @param RoomId The room's id.
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle CrewJoin(const FString& RoomId, TStarhermitCallback<FStarhermitRealtimeRoom> OnComplete) const;
 
 	/**
 	 * Host only: enters the lobby's whole roster into matchmaking as one party. 409 unless the room is

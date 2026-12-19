@@ -675,6 +675,7 @@ FStarhermitError FStarhermitRestClient::MakeApiError(
 		int64 Number;
 		if (Json[TEXT("limit")].IsNumber() && Json[TEXT("limit")].TryGetInt64(Number)) Error.Limit = Number;
 		if (Json[TEXT("used")].IsNumber() && Json[TEXT("used")].TryGetInt64(Number)) Error.Used = Number;
+		if (Json[TEXT("price")].IsNumber() && Json[TEXT("price")].TryGetInt64(Number)) Error.Price = Number;
 		Error.LimitKey = Json[TEXT("limitKey")].AsString();
 		if (Error.CurrentETag.IsEmpty()) Error.CurrentETag = Json[TEXT("etag")].AsString();
 		if (Error.RequestId.IsEmpty()) Error.RequestId = Json[TEXT("traceId")].AsString();

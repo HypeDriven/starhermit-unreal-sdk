@@ -45,6 +45,23 @@ struct STARHERMIT_API FStarhermitRealtimeControlFrame
 	FStarhermitJsonValue Frame;
 };
 
+/** A hosted AI Crew member's action: the "agent-act" frame. Check it as any player's input. */
+struct STARHERMIT_API FStarhermitRealtimeAgentAction
+{
+	/** The crew member acting. (wire: `crewId`) */
+	FString CrewId;
+	/** Answer with SendAgentResult under this id. (wire: `call`) */
+	FString Call;
+	/** One of the tools the seat published. (wire: `tool`) */
+	FString Tool;
+	/** The tool's arguments. (wire: `args`) */
+	FStarhermitJsonValue Args;
+};
+
+DECLARE_MULTICAST_DELEGATE_OneParam(FOnStarhermitRealtimeAlly, const FStarhermitRealtimeAlly&);
+DECLARE_MULTICAST_DELEGATE_TwoParams(FOnStarhermitRealtimeAgentSeat, const FString& /* CrewId */, const FString& /* ParticipantId */);
+DECLARE_MULTICAST_DELEGATE_OneParam(FOnStarhermitRealtimeAgentAct, const FStarhermitRealtimeAgentAction&);
+DECLARE_MULTICAST_DELEGATE_TwoParams(FOnStarhermitRealtimeAgentLeave, const FString& /* CrewId */, const FString& /* Reason */);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FOnStarhermitRealtimeBinary, const FString& /* SenderParticipantId */, const TArray<uint8>& /* Payload */);
 DECLARE_MULTICAST_DELEGATE_OneParam(FOnStarhermitRealtimeRoster, const FStarhermitRealtimeRoster&);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FOnStarhermitRealtimePresence, const FString& /* UserId */, bool /* bOnline */);
@@ -71,6 +88,14 @@ DECLARE_MULTICAST_DELEGATE_TwoParams(FOnStarhermitRealtimeUnknownFrame, const FS
  * with a 2x burst; 10 guest control frames/min) and a newer connection superseding this one.
  * Server-side size caps (defaults 8 KB binary, 4 KB text) close with 1009.
  *
+ * Addressed frames (bInAddressedFrames, ?proto=2) let the host name who receives a frame. On such a
+ * socket every binary frame the host sends must carry a target header, so a host sends binary with
+ * SendHostPayload and never SendPayload; a guest keeps using SendPayload. Receiving is unchanged, and
+ * nobody learns who else a frame went to. The host itself still sees everything.
+ *
+ * Hosted AI Crew: the SendAgent* methods and OnAgent* events are the owner's game and the platform
+ * talking about the owner's own crew members seated in this room; they are never relayed.
+ *
  * Membership may change while the socket is down. The server pushes a fresh roster as the first
  * frame of every connection, so a reconnect needs no REST refetch; OnReconnected marks the moment.
  * After "result", or a roster whose status is Closed, the room is over and reconnection stops.
@@ -80,6 +105,8 @@ class STARHERMIT_API FStarhermitRealtimeConnection : public FStarhermitConnectio
 public:
 	/** Bytes in the server's sender prefix on every inbound binary frame. */
 	static constexpr int32 SenderPrefixBytes = 16;
+	/** Most participants one addressed frame may name. */
+	static constexpr int32 MaxRecipients = 100;
 
 	/**
 	 * @param InRest The client whose credentials authenticate the socket.
@@ -87,15 +114,41 @@ public:
 	 * @param InRoomId The room to attach to.
 	 * @param bInUseLaunchToken Connect with the launch token for InGameSlug instead of the account.
 	 * @param InGameSlug The game whose launch token to use; empty uses the options' GameSlug.
+	 * @param bInAddressedFrames Open with ?proto=2, so a host can address frames to chosen participants.
 	 */
 	FStarhermitRealtimeConnection(TSharedRef<FStarhermitRestClient> InRest, TSharedRef<IStarhermitWebSocketFactory> InFactory,
-		const FString& InRoomId, bool bInUseLaunchToken = false, const FString& InGameSlug = FString());
+		const FString& InRoomId, bool bInUseLaunchToken = false, const FString& InGameSlug = FString(), bool bInAddressedFrames = false);
 
 	/** The room this connection attaches to. */
 	const FString& GetRoomId() const { return RoomId; }
 
-	/** Sends a binary payload into the room, bytes untouched. */
+	/** Sends a binary payload into the room, bytes untouched. Not for the host of an addressed-frames socket: use SendHostPayload. */
 	bool SendPayload(const TArray<uint8>& Payload, FStarhermitError* OutError = nullptr);
+
+	/**
+	 * Host of an addressed-frames socket: sends a binary payload to the named participants, or to
+	 * everyone when Recipients is empty. Refused locally for more than MaxRecipients, for an id that is
+	 * not a GUID, or on a socket opened without addressed frames.
+	 */
+	bool SendHostPayload(const TArray<uint8>& Payload, const TArray<FString>& Recipients = TArray<FString>(), FStarhermitError* OutError = nullptr);
+
+	/** Host of an addressed-frames socket: SendEvent to the named participants only. An empty list reaches nobody. */
+	bool SendEventTo(const TArray<FString>& Recipients, const FStarhermitJsonValue& Members, FStarhermitError* OutError = nullptr);
+
+	/** Host of an addressed-frames socket: SendChat to the named participants only. An empty list reaches nobody. */
+	bool SendChatTo(const TArray<FString>& Recipients, const FStarhermitJsonValue& Members, FStarhermitError* OutError = nullptr);
+
+	/** Asks the platform to seat the local player's hosted AI Crew here (at most Max), or to dismiss them. */
+	bool SendAgentAvailable(bool bAvailable, int32 Max = 1, FStarhermitError* OutError = nullptr);
+
+	/** Publishes what a seated crew member can do: an array of {name, description, parameters}, at most 32 tools and 32 KB. */
+	bool SendAgentTools(const FString& CrewId, const FStarhermitJsonValue& Tools, FStarhermitError* OutError = nullptr);
+
+	/** Sends what a crew member sees: state of at most 16 KB and a summary of at most 2,000 characters. The newest wins. */
+	bool SendAgentObservation(const FString& CrewId, int64 Sequence, const FStarhermitJsonValue& State, const FString& Summary, FStarhermitError* OutError = nullptr);
+
+	/** Answers an OnAgentAction: whether the game accepted it, and why not. */
+	bool SendAgentResult(const FString& CrewId, const FString& Call, bool bAccepted, const FString& Message = FString(), FStarhermitError* OutError = nullptr);
 
 	/** Sends {"type":"chat",...Members}. Members must be an object (or missing); "type" and "from" in it are dropped. */
 	bool SendChat(const FStarhermitJsonValue& Members, FStarhermitError* OutError = nullptr);
@@ -122,6 +175,16 @@ public:
 	FOnStarhermitRealtimeControl OnReadyFrame;
 	/** "ready", decoded: the sender and its "ready" member (false when absent). */
 	FOnStarhermitRealtimeReady OnReadyChanged;
+	/** "ally-joined": a player dropped in beside a guild mate (after the roster that seats them). */
+	FOnStarhermitRealtimeAlly OnAllyJoined;
+	/** "ally-left": that player left. */
+	FOnStarhermitRealtimeAlly OnAllyLeft;
+	/** "agent-seat": a hosted crew member of the local player took a seat; publish its tools. */
+	FOnStarhermitRealtimeAgentSeat OnAgentSeated;
+	/** "agent-act": a hosted crew member acts. */
+	FOnStarhermitRealtimeAgentAct OnAgentAction;
+	/** "agent-leave": a hosted crew member stopped (dismissed, ended, balance or owner_left). */
+	FOnStarhermitRealtimeAgentLeave OnAgentLeft;
 	/** Raised after a reconnect handshake; the roster that follows is current. */
 	FOnStarhermitRealtimeReconnected OnReconnected;
 	/** Any text frame this SDK version does not know, preserved whole. */
@@ -137,9 +200,11 @@ protected:
 	virtual void OnOpened(bool bReconnect) override;
 
 private:
-	bool SendControl(const TCHAR* Type, const FStarhermitJsonValue& Members, FStarhermitError* OutError);
+	bool SendControl(const TCHAR* Type, const FStarhermitJsonValue& Members, FStarhermitError* OutError, const TArray<FString>* Recipients = nullptr);
+	bool CheckRecipients(const TArray<FString>& Recipients, FStarhermitError* OutError) const;
 
 	FString RoomId;
 	FString GameSlug;
 	bool bUseLaunchToken = false;
+	bool bAddressedFrames = false;
 };

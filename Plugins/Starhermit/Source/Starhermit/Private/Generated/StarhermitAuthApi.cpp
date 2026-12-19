@@ -102,3 +102,58 @@ FStarhermitRequestHandle FStarhermitAuthApiBase::IssueConnectionTicket(TStarherm
 	Request.WithCredential(EStarhermitCredential::Account);
 	return SendModel<FStarhermitRealtimeConnectionTicket>(MoveTemp(Request), MoveTemp(OnComplete));
 }
+
+FStarhermitRequestHandle FStarhermitAuthApiBase::GetRegistrationStatus(const FString& RegistrationId, TStarhermitCallback<FStarhermitPublicKeyRegistrationStatus> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("auth.getRegistrationStatus"), TEXT("GET"), TEXT("auth/public-key/register/{registrationId}"), {RegistrationId});
+	Request.WithCredential(EStarhermitCredential::None);
+	return SendModel<FStarhermitPublicKeyRegistrationStatus>(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitAuthApiBase::GetGameSignInAvailability(const FString& GameId, TStarhermitCallback<FStarhermitGameSignInAvailability> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("auth.getGameSignInAvailability"), TEXT("GET"), TEXT("auth/games/{gameId}/sign-in/availability"), {GameId});
+	Request.WithCredential(EStarhermitCredential::None);
+	return SendModel<FStarhermitGameSignInAvailability>(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitAuthApiBase::StartQrSignIn(const FStarhermitQrSignInStartRequest& Body, TStarhermitCallback<FStarhermitQrSignInStart> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("auth.startQrSignIn"), TEXT("POST"), TEXT("auth/qr/start"));
+	Request.WithCredential(EStarhermitCredential::None);
+	SetBody(Request, Body);
+	return SendModel<FStarhermitQrSignInStart>(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitAuthApiBase::GetQrSignInStatus(const FStarhermitQrSignInStatusRequest& Body, TStarhermitCallback<FStarhermitQrSignInStatus> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("auth.getQrSignInStatus"), TEXT("POST"), TEXT("auth/qr/status"));
+	Request.WithCredential(EStarhermitCredential::None);
+	Request.AsIdempotent(true);
+	SetBody(Request, Body);
+	return SendModel<FStarhermitQrSignInStatus>(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitAuthApiBase::ScanQrSignIn(const FStarhermitQrSignInRequestReference& Body, TStarhermitCallback<FStarhermitQrSignInScan> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("auth.scanQrSignIn"), TEXT("POST"), TEXT("auth/qr/scan"));
+	Request.WithCredential(EStarhermitCredential::Account);
+	SetBody(Request, Body);
+	return SendModel<FStarhermitQrSignInScan>(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitAuthApiBase::ApproveQrSignIn(const FStarhermitQrSignInApproval& Body, TStarhermitCallback<FStarhermitAccountPublicKey> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("auth.approveQrSignIn"), TEXT("POST"), TEXT("auth/qr/approve"));
+	Request.WithCredential(EStarhermitCredential::Account);
+	SetBody(Request, Body);
+	return SendModel<FStarhermitAccountPublicKey>(MoveTemp(Request), MoveTemp(OnComplete), TEXT("publicKey"));
+}
+
+FStarhermitRequestHandle FStarhermitAuthApiBase::DenyQrSignIn(const FStarhermitQrSignInRequestReference& Body, TStarhermitCallback<FStarhermitQrSignInDenial> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("auth.denyQrSignIn"), TEXT("POST"), TEXT("auth/qr/deny"));
+	Request.WithCredential(EStarhermitCredential::Account);
+	SetBody(Request, Body);
+	return SendModel<FStarhermitQrSignInDenial>(MoveTemp(Request), MoveTemp(OnComplete));
+}

@@ -10,9 +10,9 @@ backend at `../starhermit`. It is the Unreal counterpart of the Unity SDK at
 `../starhermit-unity-sdk`, which is the reference design: same operation ids, same classification
 of not-for-client routes, same pipeline rules (refresh, retries, redaction, tickets).
 
-The plugin is implemented: 273 of the backend's 336 operations are mapped to typed methods, the 6
-WebSocket routes have connection classes and the other 57 are classified with reasons (0 unmapped);
-677 unit tests pass. `spec.md` describes what the plugin does; this file describes how to work on it.
+The plugin is implemented: 340 of the backend's 417 operations are mapped to typed methods, the 6
+WebSocket routes have connection classes and the other 71 are classified with reasons (0 unmapped);
+826 unit tests pass. `spec.md` describes what the plugin does; this file describes how to work on it.
 
 ## Commands
 
@@ -130,7 +130,7 @@ Unknown members are ignored; the raw body stays reachable through the result's r
   `Ok(new { things = list })` with one member -> `returns=LIST("Thing"), unwrap="things"`.
 - Credentials: `[AllowAnonymous]` -> `cred="none"` (`"optional"` when the action reads the user if
   present). Routes under `games/{slug}` a launch token may reach -> `cred="client"` on the Game
-  client; owner-only routes -> `"account"`; dedicated-server routes -> `"server"`.
+  client, or `"client-optional"` when a signed-out player may read them too; owner-only routes -> `"account"`; dedicated-server routes -> `"server"`.
 - Raw request bodies (`Request.Body`) -> `body=BYTES` (caller supplies bytes and content type) or
   `body=JSON`. Binary downloads (`File(...)`) -> `returns=BYTES`.
 - Model names are PascalCase nouns without `Dto`, unique across all of schema/; prefix generic

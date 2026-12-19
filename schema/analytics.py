@@ -3,8 +3,8 @@ me/github-games/{id}/analytics on BrowserGames. Anyone but the owner gets 404; r
 (429). Aggregates only. Days are yyyy-MM-dd strings; ranges default to the last days ending today and
 a range that is backwards or too long is 400.
 
-Only the built reports are mapped: the others (sales, monetization, refunds, wishlists, traffic,
-regions, platforms, performance, benchmarks, events, funnels, export) and POST
+Only the built reports are mapped: the others (refunds, wishlists, traffic, regions, platforms,
+benchmarks, events, funnels, export) and POST
 games/{slug}/analytics/events answer 501 not_implemented until the platform has their data; the
 catalog says which reports are available."""
 from dsl import *
@@ -293,3 +293,130 @@ op("analytics.getStability", "GET", ROOT + "/stability", client="BrowserGames", 
 op("analytics.getLanguages", "GET", ROOT + "/languages", client="BrowserGames", fn="GetAnalyticsLanguages",
    doc="Reads the platform language of the players in a range. 400 for a bad range.",
    path_docs=GAME_ID, params=_range(), returns="AnalyticsLanguages")
+
+
+# ---- Money (whole Plucks) -----------------------------------------------------------------------
+
+model("AnalyticsMoneyDay", "One day's sales, in Plucks.", [
+    field("day", STR, "The day, yyyy-MM-dd."),
+    field("units", INT, "Sales."),
+    field("gross", INT64, "What players paid."),
+    field("fee", INT64, "The platform's commission."),
+    field("net", INT64, "What the owner received."),
+])
+
+model("AnalyticsSales", "Access sold to a priced game.", [
+    field("from", STR, "First day, yyyy-MM-dd."),
+    field("to", STR, "Last day, yyyy-MM-dd."),
+    field("currency", STR, "The currency."),
+    field("currentPrice", INT64, "Today's price; unset while the game is free.", opt=True),
+    field("units", INT, "Sales."),
+    field("gross", INT64, "What players paid."),
+    field("fee", INT64, "The platform's commission."),
+    field("net", INT64, "What the owner received."),
+    field("days", LIST("AnalyticsMoneyDay"), "Per day."),
+])
+
+model("AnalyticsItemSales", "One item's sales.", [
+    field("itemKey", STR, "The item."),
+    field("units", INT, "Sales."),
+    field("gross", INT64, "What players paid."),
+    field("net", INT64, "What the owner received."),
+])
+
+model("AnalyticsMonetization", "In-game item purchases.", [
+    field("from", STR, "First day, yyyy-MM-dd."),
+    field("to", STR, "Last day, yyyy-MM-dd."),
+    field("currency", STR, "The currency."),
+    field("purchases", INT, "Purchases."),
+    field("payingPlayers", INT, "Distinct players who paid."),
+    field("activePlayers", INT, "Distinct players in the range."),
+    field("conversion", DOUBLE, "Share of active players who paid.", opt=True),
+    field("gross", INT64, "What players paid."),
+    field("fee", INT64, "The platform's commission."),
+    field("net", INT64, "What the owner received."),
+    field("revenuePerPayingPlayer", DOUBLE, "Revenue per paying player.", opt=True),
+    field("items", LIST("AnalyticsItemSales"), "Per item."),
+    field("days", LIST("AnalyticsMoneyDay"), "Per day."),
+])
+
+
+# ---- Performance --------------------------------------------------------------------------------
+
+_TIMES = [
+    field("frameAvgMs", DOUBLE, "Mean frame time.", opt=True),
+    field("frameP95Ms", DOUBLE, "95th percentile frame time.", opt=True),
+    field("scriptAvgMs", DOUBLE, "Mean script time.", opt=True),
+    field("scriptP95Ms", DOUBLE, "95th percentile script time.", opt=True),
+    field("renderP95Ms", DOUBLE, "95th percentile render time.", opt=True),
+]
+
+
+def _group(key, doc):
+    return [
+        field(key, STR, doc),
+    ] + (_RUNTIME if key == "gpu" else []) + [
+        field("environments", INT, "Distinct hardware and display combinations."),
+        field("samples", INT64, "Samples."),
+        field("samplesSinceUpdate", INT64, "Samples since the last deploy."),
+    ] + _TIMES + [
+        field("cpuLoad", DOUBLE, "CPU load, 0 to 1.", opt=True),
+        field("gpuLoad", DOUBLE, "GPU load, 0 to 1.", opt=True),
+        field("cappedShare", DOUBLE, "Share of samples that ran at their frame cap.", opt=True),
+    ]
+
+
+_RUNTIME = [field("runtime", STR, "The runtime.")]
+
+model("AnalyticsPerformanceTotals", "Performance across every player. Times are milliseconds.", [
+    field("profiles", INT, "Distinct settings and hardware combinations."),
+    field("environments", INT, "Distinct hardware and display combinations."),
+    field("samples", INT64, "Samples."),
+    field("samplesSinceUpdate", INT64, "Samples since the last deploy."),
+] + _TIMES + [
+    field("cappedShare", DOUBLE, "Share of samples that ran at their frame cap.", opt=True),
+])
+
+model("AnalyticsPerformanceRuntime", "Performance on one runtime.", _group("runtime", "The runtime, e.g. web or windows."))
+model("AnalyticsPerformanceGpu", "Performance on one GPU.", _group("gpu", "The GPU."))
+model("AnalyticsPerformanceDisplay", "Performance at one display class.", _group("displayClass", "The display class, e.g. 1080p."))
+
+model("AnalyticsPerformanceProfile", "One settings and hardware combination.", [
+    field("profileId", STR, "The profile."),
+    field("runtime", STR, "The runtime."),
+    field("cpu", STR, "CPU."),
+    field("cpuCores", INT, "CPU cores.", opt=True),
+    field("gpu", STR, "GPU."),
+    field("memoryGb", INT, "System memory.", opt=True),
+    field("browser", STR, "Browser family.", opt=True),
+    field("displayClass", STR, "Display class.", opt=True),
+    field("refreshHz", INT, "Refresh rate.", opt=True),
+    field("graphicsApi", STR, "Graphics API.", opt=True),
+    field("engineVersion", STR, "Engine version.", opt=True),
+    field("settings", JSON, "The settings."),
+    field("samples", INT64, "Samples."),
+] + _TIMES + [
+    field("heldCapFps", INT, "Highest frame cap held.", opt=True),
+])
+
+model("AnalyticsPerformance", "How fast the game runs on players' devices, weighted toward the latest deploy.", [
+    field("gameUpdatedAt", TIME, "The deploy the figures follow.", opt=True),
+    field("totals", "AnalyticsPerformanceTotals", "Across every player."),
+    field("byRuntime", LIST("AnalyticsPerformanceRuntime"), "Per runtime."),
+    field("byGpu", LIST("AnalyticsPerformanceGpu"), "Per GPU."),
+    field("byDisplay", LIST("AnalyticsPerformanceDisplay"), "Per display class."),
+    field("slowest", LIST("AnalyticsPerformanceProfile"), "The slowest combinations."),
+    field("scriptHeavy", LIST("AnalyticsPerformanceProfile"), "The combinations where scripts cost most."),
+])
+
+op("analytics.getSales", "GET", ROOT + "/sales", client="BrowserGames", fn="GetAnalyticsSales",
+   doc="Reads access sold for Plucks: units, gross, commission and net, per day. 400 for a bad range.",
+   path_docs=GAME_ID, params=_range(), returns="AnalyticsSales")
+
+op("analytics.getMonetization", "GET", ROOT + "/monetization", client="BrowserGames", fn="GetAnalyticsMonetization",
+   doc="Reads in-game item purchases, paying players, conversion and revenue per item and per day. 400 for a bad range.",
+   path_docs=GAME_ID, params=_range(), returns="AnalyticsMonetization")
+
+op("analytics.getPerformance", "GET", ROOT + "/performance", client="BrowserGames", fn="GetAnalyticsPerformance",
+   doc="Reads frame, script and render time from players' devices, by runtime, GPU and display, with the slowest combinations.",
+   path_docs=GAME_ID, returns="AnalyticsPerformance")

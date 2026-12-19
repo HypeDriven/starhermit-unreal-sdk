@@ -1,6 +1,6 @@
 # Contract notes
 
-Findings from mapping this plugin against the backend (`../starhermit`, 2026-10-26). The backend is
+Findings from mapping this plugin against the backend (`../starhermit`, 2026-12-19). The backend is
 authoritative for wire compatibility, so the plugin follows it as it is; these are the places where
 doing so costs a client more than it should, and the places where the reference Unity SDK and the
 backend disagree.
@@ -35,11 +35,17 @@ backend disagree.
    generation refusals; elsewhere a client can only match on status. (Same finding as the Unity SDK.)
 10. **`revoked` means two things**: a count from `POST auth/public-key/revoke/confirm`, a key list from
     `DELETE me/public-keys/...`. (Same finding as the Unity SDK.)
+11. **`POST leaderboards/{id}/submit` is still routed but always answers 410.** Every SDK has to keep or
+    drop a method that cannot succeed; removing the route would settle it.
+12. **QR sign-in's `requestId` is a secret under an innocent name.** Elsewhere a request id is a support
+    reference meant to be logged; this one lets its holder claim the sign-in.
 
 ## Where the Unity SDK lags the backend
 
 This plugin follows the backend in each case.
 
+- **Everything since 2026-10-26.** Guilds, AI Crew, Plucks, QR sign-in, performance telemetry, external
+  links, ahead-of-time builds and the sales, monetization and performance reports.
 - **Voice events.** The relay sends `{"event":"voice.<name>","data":{...}}`; the Unity voice
   connection reads a `type` member and so never decodes them. It also predates protocol v2.
 - **Relay reconnection.** The backend removes a player from the relay when their socket ends and

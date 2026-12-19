@@ -38,6 +38,8 @@ namespace
 		TEXT("refreshkey"), TEXT("signedurl"), TEXT("signed_url"), TEXT("signature"), TEXT("uploadurl"),
 		TEXT("upload_url"), TEXT("downloadurl"), TEXT("download_url"), TEXT("url"), TEXT("ticket"),
 		TEXT("joincode"), TEXT("join_code"), TEXT("pass"), TEXT("ownerpass"),
+		// A QR sign-in: the request id lets whoever holds it claim the request, the poll secret reads it.
+		TEXT("requestid"), TEXT("pollsecret"),
 		// Voice protocol v2 hands each connection its UDP transport key as udp.key.
 		TEXT("key"),
 		nullptr};

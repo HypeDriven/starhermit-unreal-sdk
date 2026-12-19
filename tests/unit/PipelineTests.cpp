@@ -269,6 +269,14 @@ TEST(Pipeline, ErrorBodiesAreTypedAndRedacted)
 	CHECK_EQ(Error.OperationId, TEXT("test.get"));
 }
 
+TEST(Pipeline, PurchaseRequiredCarriesThePrice)
+{
+	const TArray<uint8> Body = FStarhermitText::ToUtf8(TEXT("{\"error\":\"This game costs 500 PLK; buy access to play it.\",\"code\":\"purchase_required\",\"price\":500}"));
+	const FStarhermitError Error = FStarhermitRestClient::MakeApiError(402, {}, Body, TEXT("POST"), TEXT("u"), TEXT("x.y"), FDateTime(), 1000);
+	CHECK_EQ(Error.ErrorCode, TEXT("purchase_required"));
+	CHECK(Error.Price.IsSet() && Error.Price.GetValue() == 500);
+}
+
 TEST(Pipeline, OauthCodeIsNeverReadAsErrorCode)
 {
 	const TArray<uint8> Body = FStarhermitText::ToUtf8(TEXT("{\"error\":\"The code was rejected.\",\"code\":\"4/0AY0e-g7abc\"}"));

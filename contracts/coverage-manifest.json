@@ -1,9 +1,9 @@
 {
   "apiVersion": "v1",
   "generatedFrom": "Platform.Api controllers",
-  "operationCount": 336,
-  "mappedCount": 273,
-  "classifiedCount": 57,
+  "operationCount": 417,
+  "mappedCount": 340,
+  "classifiedCount": 71,
   "socketRouteCount": 6,
   "unmappedCount": 0,
   "operations": [
@@ -104,6 +104,14 @@
       "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitAuthApi.cpp"
     },
     {
+      "operationId": "Auth.GameSignInAvailability",
+      "method": "GET",
+      "path": "/api/v1/auth/games/{}/sign-in/availability",
+      "source": "AuthController.cs",
+      "sdkOperation": "auth.getGameSignInAvailability",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitAuthApi.cpp"
+    },
+    {
       "operationId": "Auth.Logout",
       "method": "POST",
       "path": "/api/v1/auth/logout",
@@ -152,6 +160,14 @@
       "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitAuthApi.cpp"
     },
     {
+      "operationId": "Auth.RegistrationStatus",
+      "method": "GET",
+      "path": "/api/v1/auth/public-key/register/{}",
+      "source": "AuthController.cs",
+      "sdkOperation": "auth.getRegistrationStatus",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitAuthApi.cpp"
+    },
+    {
       "operationId": "Auth.RequestKeyRevocation",
       "method": "POST",
       "path": "/api/v1/auth/public-key/revoke-request",
@@ -173,6 +189,46 @@
       "path": "/api/v1/auth/public-key/verify",
       "source": "AuthController.cs",
       "sdkOperation": "auth.verifyPublicKeyRegistration",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitAuthApi.cpp"
+    },
+    {
+      "operationId": "QrSignIn.Approve",
+      "method": "POST",
+      "path": "/api/v1/auth/qr/approve",
+      "source": "QrSignInController.cs",
+      "sdkOperation": "auth.approveQrSignIn",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitAuthApi.cpp"
+    },
+    {
+      "operationId": "QrSignIn.Deny",
+      "method": "POST",
+      "path": "/api/v1/auth/qr/deny",
+      "source": "QrSignInController.cs",
+      "sdkOperation": "auth.denyQrSignIn",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitAuthApi.cpp"
+    },
+    {
+      "operationId": "QrSignIn.Scan",
+      "method": "POST",
+      "path": "/api/v1/auth/qr/scan",
+      "source": "QrSignInController.cs",
+      "sdkOperation": "auth.scanQrSignIn",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitAuthApi.cpp"
+    },
+    {
+      "operationId": "QrSignIn.Start",
+      "method": "POST",
+      "path": "/api/v1/auth/qr/start",
+      "source": "QrSignInController.cs",
+      "sdkOperation": "auth.startQrSignIn",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitAuthApi.cpp"
+    },
+    {
+      "operationId": "QrSignIn.Status",
+      "method": "POST",
+      "path": "/api/v1/auth/qr/status",
+      "source": "QrSignInController.cs",
+      "sdkOperation": "auth.getQrSignInStatus",
       "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitAuthApi.cpp"
     },
     {
@@ -336,6 +392,14 @@
       "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitChatApi.cpp"
     },
     {
+      "operationId": "Crew.GetAvatar",
+      "method": "GET",
+      "path": "/api/v1/crew/{}/avatar",
+      "source": "CrewController.cs",
+      "sdkOperation": "crew.getAvatar",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitCrewApi.cpp"
+    },
+    {
       "operationId": "EngineReleases.List",
       "method": "GET",
       "path": "/api/v1/engine/releases",
@@ -464,6 +528,14 @@
       "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
     },
     {
+      "operationId": "GameLinks.Check",
+      "method": "GET",
+      "path": "/api/v1/games/{}/links/{}",
+      "source": "GameLinksController.cs",
+      "sdkOperation": "games.checkLink",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
       "operationId": "Games.CancelMatchmaking",
       "method": "DELETE",
       "path": "/api/v1/games/{}/matchmaking",
@@ -536,6 +608,62 @@
       "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
     },
     {
+      "operationId": "GamePerformance.RegisterProfile",
+      "method": "POST",
+      "path": "/api/v1/games/{}/performance/profiles",
+      "source": "GamePerformanceController.cs",
+      "sdkOperation": "games.registerPerformanceProfile",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "GamePerformance.Recommend",
+      "method": "POST",
+      "path": "/api/v1/games/{}/performance/recommendation",
+      "source": "GamePerformanceController.cs",
+      "sdkOperation": "games.getPerformanceRecommendation",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "GamePerformance.RecordSample",
+      "method": "POST",
+      "path": "/api/v1/games/{}/performance/samples",
+      "source": "GamePerformanceController.cs",
+      "sdkOperation": "games.recordPerformanceSample",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "GamePlucks.Access",
+      "method": "GET",
+      "path": "/api/v1/games/{}/plucks/access",
+      "source": "GamePlucksController.cs",
+      "sdkOperation": "games.getPluckAccess",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "GamePlucks.Items",
+      "method": "GET",
+      "path": "/api/v1/games/{}/plucks/items",
+      "source": "GamePlucksController.cs",
+      "sdkOperation": "games.getPluckItems",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "GamePlucks.CreateOrder",
+      "method": "POST",
+      "path": "/api/v1/games/{}/plucks/orders",
+      "source": "GamePlucksController.cs",
+      "sdkOperation": "games.createPluckOrder",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "GamePlucks.GetOrder",
+      "method": "GET",
+      "path": "/api/v1/games/{}/plucks/orders/{}",
+      "source": "GamePlucksController.cs",
+      "sdkOperation": "games.getPluckOrder",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
       "operationId": "Games.Queues",
       "method": "GET",
       "path": "/api/v1/games/{}/queues",
@@ -574,6 +702,14 @@
       "source": "GameReportsController.cs",
       "sdkOperation": "games.getMyReports",
       "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameApi.cpp"
+    },
+    {
+      "operationId": "GamePlucks.ServerOrders",
+      "method": "GET",
+      "path": "/api/v1/games/{}/server/plucks/orders",
+      "source": "GamePlucksController.cs",
+      "sdkOperation": "gameServer.getPluckOrders",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGameServerApi.cpp"
     },
     {
       "operationId": "Games.GetServerSession",
@@ -760,6 +896,150 @@
       "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
     },
     {
+      "operationId": "Guilds.Accept",
+      "method": "POST",
+      "path": "/api/v1/guild-invites/{}/accept",
+      "source": "GuildsController.cs",
+      "sdkOperation": "guilds.acceptInvite",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGuildsApi.cpp"
+    },
+    {
+      "operationId": "Guilds.Decline",
+      "method": "POST",
+      "path": "/api/v1/guild-invites/{}/decline",
+      "source": "GuildsController.cs",
+      "sdkOperation": "guilds.declineInvite",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGuildsApi.cpp"
+    },
+    {
+      "operationId": "Guilds.Create",
+      "method": "POST",
+      "path": "/api/v1/guilds",
+      "source": "GuildsController.cs",
+      "sdkOperation": "guilds.create",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGuildsApi.cpp"
+    },
+    {
+      "operationId": "Guilds.Delete",
+      "method": "DELETE",
+      "path": "/api/v1/guilds/{}",
+      "source": "GuildsController.cs",
+      "sdkOperation": "guilds.delete",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGuildsApi.cpp"
+    },
+    {
+      "operationId": "Guilds.Get",
+      "method": "GET",
+      "path": "/api/v1/guilds/{}",
+      "source": "GuildsController.cs",
+      "sdkOperation": "guilds.get",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGuildsApi.cpp"
+    },
+    {
+      "operationId": "Guilds.Update",
+      "method": "PATCH",
+      "path": "/api/v1/guilds/{}",
+      "source": "GuildsController.cs",
+      "sdkOperation": "guilds.update",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGuildsApi.cpp"
+    },
+    {
+      "operationId": "Guilds.GuildInvites",
+      "method": "GET",
+      "path": "/api/v1/guilds/{}/invites",
+      "source": "GuildsController.cs",
+      "sdkOperation": "guilds.getGuildInvites",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGuildsApi.cpp"
+    },
+    {
+      "operationId": "Guilds.Invite",
+      "method": "POST",
+      "path": "/api/v1/guilds/{}/invites",
+      "source": "GuildsController.cs",
+      "sdkOperation": "guilds.invite",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGuildsApi.cpp"
+    },
+    {
+      "operationId": "Guilds.CancelInvite",
+      "method": "DELETE",
+      "path": "/api/v1/guilds/{}/invites/{}",
+      "source": "GuildsController.cs",
+      "sdkOperation": "guilds.cancelInvite",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGuildsApi.cpp"
+    },
+    {
+      "operationId": "Guilds.Leave",
+      "method": "POST",
+      "path": "/api/v1/guilds/{}/leave",
+      "source": "GuildsController.cs",
+      "sdkOperation": "guilds.leave",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGuildsApi.cpp"
+    },
+    {
+      "operationId": "Guilds.ClearLogo",
+      "method": "DELETE",
+      "path": "/api/v1/guilds/{}/logo",
+      "source": "GuildsController.cs",
+      "sdkOperation": "guilds.clearLogo",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGuildsApi.cpp"
+    },
+    {
+      "operationId": "Guilds.GetLogo",
+      "method": "GET",
+      "path": "/api/v1/guilds/{}/logo",
+      "source": "GuildsController.cs",
+      "sdkOperation": "guilds.getLogo",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGuildsApi.cpp"
+    },
+    {
+      "operationId": "Guilds.SetLogo",
+      "method": "PUT",
+      "path": "/api/v1/guilds/{}/logo",
+      "source": "GuildsController.cs",
+      "sdkOperation": "guilds.setLogo",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGuildsApi.cpp"
+    },
+    {
+      "operationId": "Guilds.Kick",
+      "method": "DELETE",
+      "path": "/api/v1/guilds/{}/members/{}",
+      "source": "GuildsController.cs",
+      "sdkOperation": "guilds.removeMember",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGuildsApi.cpp"
+    },
+    {
+      "operationId": "Guilds.JoinMember",
+      "method": "POST",
+      "path": "/api/v1/guilds/{}/members/{}/join",
+      "source": "GuildsController.cs",
+      "sdkOperation": "guilds.joinMember",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGuildsApi.cpp"
+    },
+    {
+      "operationId": "Guilds.SetRole",
+      "method": "PUT",
+      "path": "/api/v1/guilds/{}/members/{}/role",
+      "source": "GuildsController.cs",
+      "sdkOperation": "guilds.setRole",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGuildsApi.cpp"
+    },
+    {
+      "operationId": "Guilds.TransferOwnership",
+      "method": "POST",
+      "path": "/api/v1/guilds/{}/owner",
+      "source": "GuildsController.cs",
+      "sdkOperation": "guilds.transferOwnership",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGuildsApi.cpp"
+    },
+    {
+      "operationId": "Guilds.Presence",
+      "method": "GET",
+      "path": "/api/v1/guilds/{}/presence",
+      "source": "GuildsController.cs",
+      "sdkOperation": "guilds.getPresence",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGuildsApi.cpp"
+    },
+    {
       "operationId": "Leaderboards.GetLeaderboards",
       "method": "GET",
       "path": "/api/v1/leaderboards",
@@ -880,6 +1160,70 @@
       "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitCloudSavesApi.cpp"
     },
     {
+      "operationId": "Crew.List",
+      "method": "GET",
+      "path": "/api/v1/me/crew",
+      "source": "CrewController.cs",
+      "sdkOperation": "crew.list",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitCrewApi.cpp"
+    },
+    {
+      "operationId": "Crew.Create",
+      "method": "POST",
+      "path": "/api/v1/me/crew",
+      "source": "CrewController.cs",
+      "sdkOperation": "crew.create",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitCrewApi.cpp"
+    },
+    {
+      "operationId": "Crew.Delete",
+      "method": "DELETE",
+      "path": "/api/v1/me/crew/{}",
+      "source": "CrewController.cs",
+      "sdkOperation": "crew.delete",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitCrewApi.cpp"
+    },
+    {
+      "operationId": "Crew.Get",
+      "method": "GET",
+      "path": "/api/v1/me/crew/{}",
+      "source": "CrewController.cs",
+      "sdkOperation": "crew.get",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitCrewApi.cpp"
+    },
+    {
+      "operationId": "Crew.Update",
+      "method": "PATCH",
+      "path": "/api/v1/me/crew/{}",
+      "source": "CrewController.cs",
+      "sdkOperation": "crew.update",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitCrewApi.cpp"
+    },
+    {
+      "operationId": "Crew.ClearAvatar",
+      "method": "DELETE",
+      "path": "/api/v1/me/crew/{}/avatar",
+      "source": "CrewController.cs",
+      "sdkOperation": "crew.clearAvatar",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitCrewApi.cpp"
+    },
+    {
+      "operationId": "Crew.SetAvatar",
+      "method": "PUT",
+      "path": "/api/v1/me/crew/{}/avatar",
+      "source": "CrewController.cs",
+      "sdkOperation": "crew.setAvatar",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitCrewApi.cpp"
+    },
+    {
+      "operationId": "Crew.Session",
+      "method": "POST",
+      "path": "/api/v1/me/crew/{}/session",
+      "source": "CrewController.cs",
+      "sdkOperation": "crew.createSession",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitCrewApi.cpp"
+    },
+    {
       "operationId": "MeEntitlements.GetEntitlements",
       "method": "GET",
       "path": "/api/v1/me/entitlements",
@@ -997,6 +1341,14 @@
       "path": "/api/v1/me/github-games",
       "source": "GitHubGamesController.cs",
       "sdkOperation": "browserGames.submit",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GitHubGamePreview.Preview",
+      "method": "POST",
+      "path": "/api/v1/me/github-games/preview",
+      "source": "GitHubGamePreviewController.cs",
+      "sdkOperation": "browserGames.preview",
       "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
     },
     {
@@ -1136,11 +1488,27 @@
       "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
     },
     {
+      "operationId": "GameAnalytics.Monetization",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/monetization",
+      "source": "GameAnalyticsController.cs",
+      "sdkOperation": "analytics.getMonetization",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
       "operationId": "GameAnalytics.Overview",
       "method": "GET",
       "path": "/api/v1/me/github-games/{}/analytics/overview",
       "source": "GameAnalyticsController.cs",
       "sdkOperation": "analytics.getOverview",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameAnalytics.Performance",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/performance",
+      "source": "GameAnalyticsController.cs",
+      "sdkOperation": "analytics.getPerformance",
       "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
     },
     {
@@ -1176,11 +1544,43 @@
       "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
     },
     {
+      "operationId": "GameAnalytics.Sales",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/analytics/sales",
+      "source": "GameAnalyticsController.cs",
+      "sdkOperation": "analytics.getSales",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
       "operationId": "GameAnalytics.Stability",
       "method": "GET",
       "path": "/api/v1/me/github-games/{}/analytics/stability",
       "source": "GameAnalyticsController.cs",
       "sdkOperation": "analytics.getStability",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameAotStatus.Status",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/aot",
+      "source": "GameAotStatusController.cs",
+      "sdkOperation": "browserGames.getAotStatus",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameAotStatus.Discard",
+      "method": "DELETE",
+      "path": "/api/v1/me/github-games/{}/aot/staged",
+      "source": "GameAotStatusController.cs",
+      "sdkOperation": "browserGames.discardStagedUpdate",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "GameAotStatus.Promote",
+      "method": "POST",
+      "path": "/api/v1/me/github-games/{}/aot/staged/promote",
+      "source": "GameAotStatusController.cs",
+      "sdkOperation": "browserGames.promoteStagedUpdate",
       "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
     },
     {
@@ -1312,6 +1712,14 @@
       "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
     },
     {
+      "operationId": "GameLinks.OwnerLinks",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/links",
+      "source": "GameLinksController.cs",
+      "sdkOperation": "browserGames.getLinks",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
       "operationId": "GameModeration.ListFlags",
       "method": "GET",
       "path": "/api/v1/me/github-games/{}/moderation/flags",
@@ -1405,6 +1813,46 @@
       "path": "/api/v1/me/github-games/{}/players/{}/elo",
       "source": "GitHubGamesController.cs",
       "sdkOperation": "browserGames.resetPlayerElo",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "Plucks.SetAccessPrice",
+      "method": "PUT",
+      "path": "/api/v1/me/github-games/{}/plucks/access-price",
+      "source": "PlucksController.cs",
+      "sdkOperation": "browserGames.setAccessPrice",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "Plucks.ListItems",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/plucks/items",
+      "source": "PlucksController.cs",
+      "sdkOperation": "browserGames.getPluckItems",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "Plucks.DeleteItem",
+      "method": "DELETE",
+      "path": "/api/v1/me/github-games/{}/plucks/items/{}",
+      "source": "PlucksController.cs",
+      "sdkOperation": "browserGames.deletePluckItem",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "Plucks.PutItem",
+      "method": "PUT",
+      "path": "/api/v1/me/github-games/{}/plucks/items/{}",
+      "source": "PlucksController.cs",
+      "sdkOperation": "browserGames.putPluckItem",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
+    },
+    {
+      "operationId": "Plucks.Sales",
+      "method": "GET",
+      "path": "/api/v1/me/github-games/{}/plucks/sales",
+      "source": "PlucksController.cs",
+      "sdkOperation": "browserGames.getPluckSales",
       "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
     },
     {
@@ -1520,6 +1968,22 @@
       "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitBrowserGamesApi.cpp"
     },
     {
+      "operationId": "Guilds.Mine",
+      "method": "GET",
+      "path": "/api/v1/me/guild",
+      "source": "GuildsController.cs",
+      "sdkOperation": "guilds.getMine",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGuildsApi.cpp"
+    },
+    {
+      "operationId": "Guilds.MyInvites",
+      "method": "GET",
+      "path": "/api/v1/me/guild-invites",
+      "source": "GuildsController.cs",
+      "sdkOperation": "guilds.getMyInvites",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitGuildsApi.cpp"
+    },
+    {
       "operationId": "Presence.Heartbeat",
       "method": "POST",
       "path": "/api/v1/me/heartbeat",
@@ -1558,6 +2022,62 @@
       "source": "MeController.cs",
       "sdkOperation": "me.getLanguage",
       "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitMeApi.cpp"
+    },
+    {
+      "operationId": "Plucks.Balance",
+      "method": "GET",
+      "path": "/api/v1/me/plucks",
+      "source": "PlucksController.cs",
+      "sdkOperation": "plucks.getBalance",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPlucksApi.cpp"
+    },
+    {
+      "operationId": "Plucks.BuyAccess",
+      "method": "POST",
+      "path": "/api/v1/me/plucks/game-access/{}",
+      "source": "PlucksController.cs",
+      "sdkOperation": "plucks.buyGameAccess",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPlucksApi.cpp"
+    },
+    {
+      "operationId": "Plucks.ListOrders",
+      "method": "GET",
+      "path": "/api/v1/me/plucks/orders",
+      "source": "PlucksController.cs",
+      "sdkOperation": "plucks.getOrders",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPlucksApi.cpp"
+    },
+    {
+      "operationId": "Plucks.GetOrder",
+      "method": "GET",
+      "path": "/api/v1/me/plucks/orders/{}",
+      "source": "PlucksController.cs",
+      "sdkOperation": "plucks.getOrder",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPlucksApi.cpp"
+    },
+    {
+      "operationId": "Plucks.CancelOrder",
+      "method": "POST",
+      "path": "/api/v1/me/plucks/orders/{}/cancel",
+      "source": "PlucksController.cs",
+      "sdkOperation": "plucks.cancelOrder",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPlucksApi.cpp"
+    },
+    {
+      "operationId": "Plucks.ConfirmOrder",
+      "method": "POST",
+      "path": "/api/v1/me/plucks/orders/{}/confirm",
+      "source": "PlucksController.cs",
+      "sdkOperation": "plucks.confirmOrder",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPlucksApi.cpp"
+    },
+    {
+      "operationId": "Plucks.Transactions",
+      "method": "GET",
+      "path": "/api/v1/me/plucks/transactions",
+      "source": "PlucksController.cs",
+      "sdkOperation": "plucks.getTransactions",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitPlucksApi.cpp"
     },
     {
       "operationId": "Me.GetPrivacy",
@@ -1936,6 +2456,22 @@
       "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRealtimeRoomsApi.cpp"
     },
     {
+      "operationId": "Realtime.AllyJoin",
+      "method": "POST",
+      "path": "/api/v1/realtime/rooms/{}/ally-join",
+      "source": "RealtimeController.cs",
+      "sdkOperation": "realtime.allyJoin",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRealtimeRoomsApi.cpp"
+    },
+    {
+      "operationId": "Realtime.CrewJoin",
+      "method": "POST",
+      "path": "/api/v1/realtime/rooms/{}/crew-join",
+      "source": "RealtimeController.cs",
+      "sdkOperation": "realtime.crewJoin",
+      "sdkSource": "Plugins/Starhermit/Source/Starhermit/Private/Generated/StarhermitRealtimeRoomsApi.cpp"
+    },
+    {
       "operationId": "Realtime.CreateInvite",
       "method": "POST",
       "path": "/api/v1/realtime/rooms/{}/invites",
@@ -2236,6 +2772,76 @@
       "classification": "Opened from the verification email: a confirm page that changes nothing. Redeemed by Auth().VerifyPublicKeyRegistration (POST)."
     },
     {
+      "operationId": "EngineAotCompilers.List",
+      "method": "GET",
+      "path": "/api/v1/engine/aot/compilers",
+      "source": "EngineAotCompilersController.cs",
+      "classification": "Read by the StarHermit engine runtime and its release tooling to load ahead-of-time WebAssembly artefacts, not by a game client."
+    },
+    {
+      "operationId": "EngineAot.Artefact",
+      "method": "GET",
+      "path": "/api/v1/engine/aot/{}/{}/{}",
+      "source": "EngineAotController.cs",
+      "classification": "Read by the StarHermit engine runtime and its release tooling to load ahead-of-time WebAssembly artefacts, not by a game client."
+    },
+    {
+      "operationId": "EngineAot.Signature",
+      "method": "GET",
+      "path": "/api/v1/engine/aot/{}/{}/{}/signature",
+      "source": "EngineAotController.cs",
+      "classification": "Read by the StarHermit engine runtime and its release tooling to load ahead-of-time WebAssembly artefacts, not by a game client."
+    },
+    {
+      "operationId": "EngineReleases.WikiPublished",
+      "method": "POST",
+      "path": "/api/v1/engine/releases/wiki-published",
+      "source": "EngineReleasesController.cs",
+      "classification": "Server-to-server: a signed GitHub webhook that starts an engine archive pass."
+    },
+    {
+      "operationId": "EngineStore.Index",
+      "method": "GET",
+      "path": "/api/v1/engine/store/index",
+      "source": "EngineStoreController.cs",
+      "classification": "Engine release publishing: carries an engine store upload token, never a user's session. Not a game client's."
+    },
+    {
+      "operationId": "EngineStore.Create",
+      "method": "POST",
+      "path": "/api/v1/engine/store/uploads",
+      "source": "EngineStoreController.cs",
+      "classification": "Engine release publishing: carries an engine store upload token, never a user's session. Not a game client's."
+    },
+    {
+      "operationId": "EngineStore.Delete",
+      "method": "DELETE",
+      "path": "/api/v1/engine/store/uploads/{}",
+      "source": "EngineStoreController.cs",
+      "classification": "Engine release publishing: carries an engine store upload token, never a user's session. Not a game client's."
+    },
+    {
+      "operationId": "EngineStore.Put",
+      "method": "PUT",
+      "path": "/api/v1/engine/store/uploads/{}/files/{}",
+      "source": "EngineStoreController.cs",
+      "classification": "Engine release publishing: carries an engine store upload token, never a user's session. Not a game client's."
+    },
+    {
+      "operationId": "EngineStore.Finalize",
+      "method": "POST",
+      "path": "/api/v1/engine/store/uploads/{}/finalize",
+      "source": "EngineStoreController.cs",
+      "classification": "Engine release publishing: carries an engine store upload token, never a user's session. Not a game client's."
+    },
+    {
+      "operationId": "EngineStore.PutTar",
+      "method": "POST",
+      "path": "/api/v1/engine/store/uploads/{}/tar",
+      "source": "EngineStoreController.cs",
+      "classification": "Engine release publishing: carries an engine store upload token, never a user's session. Not a game client's."
+    },
+    {
       "operationId": "GameHostAssets.CachePolicy",
       "method": "GET",
       "path": "/api/v1/game-host/{}/cache-policy",
@@ -2467,20 +3073,6 @@
       "classification": "Not built: the owner check, then 501 not_implemented (GameAnalyticsController). BrowserGames().GetAnalyticsCatalog reports when it ships. Reachable through FStarhermitClient::SendRaw."
     },
     {
-      "operationId": "GameAnalytics.Monetization",
-      "method": "GET",
-      "path": "/api/v1/me/github-games/{}/analytics/monetization",
-      "source": "GameAnalyticsController.cs",
-      "classification": "Not built: the owner check, then 501 not_implemented (GameAnalyticsController). BrowserGames().GetAnalyticsCatalog reports when it ships. Reachable through FStarhermitClient::SendRaw."
-    },
-    {
-      "operationId": "GameAnalytics.Performance",
-      "method": "GET",
-      "path": "/api/v1/me/github-games/{}/analytics/performance",
-      "source": "GameAnalyticsController.cs",
-      "classification": "Not built: the owner check, then 501 not_implemented (GameAnalyticsController). BrowserGames().GetAnalyticsCatalog reports when it ships. Reachable through FStarhermitClient::SendRaw."
-    },
-    {
       "operationId": "GameAnalytics.Platforms",
       "method": "GET",
       "path": "/api/v1/me/github-games/{}/analytics/platforms",
@@ -2498,13 +3090,6 @@
       "operationId": "GameAnalytics.Regions",
       "method": "GET",
       "path": "/api/v1/me/github-games/{}/analytics/regions",
-      "source": "GameAnalyticsController.cs",
-      "classification": "Not built: the owner check, then 501 not_implemented (GameAnalyticsController). BrowserGames().GetAnalyticsCatalog reports when it ships. Reachable through FStarhermitClient::SendRaw."
-    },
-    {
-      "operationId": "GameAnalytics.Sales",
-      "method": "GET",
-      "path": "/api/v1/me/github-games/{}/analytics/sales",
       "source": "GameAnalyticsController.cs",
       "classification": "Not built: the owner check, then 501 not_implemented (GameAnalyticsController). BrowserGames().GetAnalyticsCatalog reports when it ships. Reachable through FStarhermitClient::SendRaw."
     },
@@ -2577,6 +3162,55 @@
       "path": "/api/v1/me/github-games/{}/generation/usage",
       "source": "GenerationController.cs",
       "classification": "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "GameLinks.BlockHost",
+      "method": "POST",
+      "path": "/api/v1/moderation/link-hosts",
+      "source": "GameLinksController.cs",
+      "classification": "Platform staff only (moderation permission and an OAuth session). Owners read their links' status with BrowserGames().GetLinks. Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "GameLinks.UnblockHost",
+      "method": "DELETE",
+      "path": "/api/v1/moderation/link-hosts/{}",
+      "source": "GameLinksController.cs",
+      "classification": "Platform staff only (moderation permission and an OAuth session). Owners read their links' status with BrowserGames().GetLinks. Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "GameLinks.Reviews",
+      "method": "GET",
+      "path": "/api/v1/moderation/links",
+      "source": "GameLinksController.cs",
+      "classification": "Platform staff only (moderation permission and an OAuth session). Owners read their links' status with BrowserGames().GetLinks. Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "GameLinks.DecideMany",
+      "method": "POST",
+      "path": "/api/v1/moderation/links/decisions",
+      "source": "GameLinksController.cs",
+      "classification": "Platform staff only (moderation permission and an OAuth session). Owners read their links' status with BrowserGames().GetLinks. Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "GameLinks.ReviewHosts",
+      "method": "GET",
+      "path": "/api/v1/moderation/links/hosts",
+      "source": "GameLinksController.cs",
+      "classification": "Platform staff only (moderation permission and an OAuth session). Owners read their links' status with BrowserGames().GetLinks. Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "GameLinks.Decide",
+      "method": "PATCH",
+      "path": "/api/v1/moderation/links/{}",
+      "source": "GameLinksController.cs",
+      "classification": "Platform staff only (moderation permission and an OAuth session). Owners read their links' status with BrowserGames().GetLinks. Reachable through FStarhermitClient::SendRaw."
+    },
+    {
+      "operationId": "Plucks.Grant",
+      "method": "POST",
+      "path": "/api/v1/plucks/grants",
+      "source": "PlucksController.cs",
+      "classification": "Operators only: mints Plucks (superadmin and an OAuth session). Reachable through FStarhermitClient::SendRaw."
     },
     {
       "operationId": "EmailWebhook.Resend",

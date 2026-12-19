@@ -10,6 +10,8 @@ model("VoiceParticipant", "A participant currently in a voice room.", [
     field("isMuted", BOOL, "The participant's own mute (the host's server mute is not reported here)."),
     field("isConnected", BOOL, "Whether the participant has a live voice socket."),
     field("joinedAt", TIME, "When they joined."),
+    field("isCrew", BOOL, "Whether this is an AI Crew member."),
+    field("crewOwnerId", GUID, "The player a crew member belongs to.", opt=True),
 ])
 
 model("VoiceRoom", "A voice room and its current participants.", [

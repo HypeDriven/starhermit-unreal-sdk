@@ -1,12 +1,15 @@
 // Copyright (c) 2026 Starhermit. MIT License.
 #include "Sockets/StarhermitGameConnection.h"
 
+#include "Core/StarhermitText.h"
+
 FStarhermitGameConnection::FStarhermitGameConnection(TSharedRef<FStarhermitRestClient> InRest, TSharedRef<IStarhermitWebSocketFactory> InFactory,
-	const FString& InSessionId, bool bInUseLaunchToken, const FString& InGameSlug, const FString& InBuild)
+	const FString& InSessionId, bool bInUseLaunchToken, const FString& InGameSlug, const FString& InBuild, int32 InMaxMessageBytes)
 	: FStarhermitConnection(MoveTemp(InRest), MoveTemp(InFactory), TEXT("games"))
 	, SessionId(InSessionId)
 	, GameSlug(InGameSlug)
 	, Build(InBuild)
+	, MaxMessageBytes(InMaxMessageBytes)
 	, bUseLaunchToken(bInUseLaunchToken)
 {
 }
@@ -30,6 +33,7 @@ void FStarhermitGameConnection::BuildQuery(TArray<TPair<FString, FString>>& Quer
 {
 	Query.Emplace(FString(TEXT("sessionId")), SessionId);
 	if (!Build.IsEmpty()) Query.Emplace(FString(TEXT("build")), Build);
+	if (MaxMessageBytes > 0) Query.Emplace(FString(TEXT("maxMessage")), FStarhermitText::FromInt64(MaxMessageBytes));
 }
 
 void FStarhermitGameConnection::OnOpened(bool bReconnect)
@@ -116,6 +120,8 @@ void FStarhermitGameConnection::HandleText(const FString& Text)
 	}
 	else if (Is(TEXT("error")))
 	{
+		if (Frame[TEXT("code")].AsString().Equals(TEXT("frame_too_large"), ESearchCase::CaseSensitive))
+			OnFrameTooLarge.Broadcast(Frame[TEXT("bytes")].AsInt64(), Frame[TEXT("limit")].AsInt64());
 		OnServerError.Broadcast(Frame[TEXT("error")].AsString(TEXT("The game server refused the frame.")));
 	}
 	else if (Is(TEXT("membership")))

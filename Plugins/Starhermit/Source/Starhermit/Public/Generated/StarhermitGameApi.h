@@ -34,8 +34,9 @@ struct STARHERMIT_API FStarhermitGameGetModerationRemovedParams
 
 /**
  * Everything one authoritative game exposes to a player: metadata, launch tokens, sessions,
- * matchmaking, invites, replays, controls, settings, moderation, reports, and the owner's webhook
- * and diagnostics tools on the game's own route.
+ * matchmaking, invites, replays, controls, settings, moderation, reports, Pluck orders, external
+ * links, performance telemetry, and the owner's webhook and diagnostics tools on the game's own
+ * route.
  *
  * Operations marked as game-scoped carry this client's credential: the account session by default,
  * or the game's launch token after WithLaunchToken().
@@ -65,8 +66,9 @@ public:
 
 	/**
 	 * Mints a launch token scoped to this game. A launch token may renew itself, but only until the
-	 * renewal chain's ceiling (403: sign in again); 403 for a suspended account, 404 for a missing or
-	 * disabled game.
+	 * renewal chain's ceiling (403: sign in again); 402 purchase_required (with the price on the
+	 * error) for a game priced in Plucks the caller has not bought, 403 for a suspended account, 404
+	 * for a missing or disabled game.
 	 *
 	 * POST /api/v1/games/{slug}/launch-token (`games.acquireLaunchToken`)
 	 *
@@ -85,8 +87,8 @@ public:
 	FStarhermitRequestHandle GetAchievements(TStarhermitCallback<TArray<FStarhermitGameAchievement>> OnComplete) const;
 
 	/**
-	 * Lists the game's active owner-created leaderboards. Scores are submitted only by the game's
-	 * server logic.
+	 * Lists the game's active owner-created leaderboards. Readable signed out. Scores are submitted
+	 * only by the game's server logic.
 	 *
 	 * GET /api/v1/games/{slug}/leaderboards (`games.getLeaderboards`)
 	 *
@@ -416,6 +418,17 @@ public:
 	FStarhermitRequestHandle ResumeWebhook(const FString& EndpointId, TStarhermitCallback<FStarhermitGameWebhookEndpoint> OnComplete) const;
 
 	/**
+	 * Checks a declared external link just before opening it; open it only when approved. 404
+	 * link_unknown when the game declares no such link.
+	 *
+	 * GET /api/v1/games/{slug}/links/{id} (`games.checkLink`)
+	 *
+	 * @param LinkId The link's id in the game's manifest.
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle CheckLink(const FString& LinkId, TStarhermitCallback<FStarhermitGameLinkCheck> OnComplete) const;
+
+	/**
 	 * Reads whether moderation is available for this game, its policy version, the kinds and contexts
 	 * it accepts and its limits. 429 with Retry-After past the read rate.
 	 *
@@ -484,6 +497,79 @@ public:
 
 	/** GetModerationRemoved with every optional parameter unset. */
 	FStarhermitRequestHandle GetModerationRemoved(TStarhermitCallback<FStarhermitModerationRemoved> OnComplete) const;
+
+	/**
+	 * Registers the current settings on the current hardware; the same combination always answers the
+	 * same ids. Call it at start and on every settings or display change. 429 past the game's profile
+	 * cap.
+	 *
+	 * POST /api/v1/games/{slug}/performance/profiles (`games.registerPerformanceProfile`)
+	 *
+	 * @param Body The request body.
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle RegisterPerformanceProfile(const FStarhermitPerformanceProfileRequest& Body, TStarhermitCallback<FStarhermitPerformanceProfile> OnComplete) const;
+
+	/**
+	 * Reports one window of measurements. 404 for a profile this game never registered, 400 for an
+	 * impossible timing.
+	 *
+	 * POST /api/v1/games/{slug}/performance/samples (`games.recordPerformanceSample`)
+	 *
+	 * @param Body The request body.
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle RecordPerformanceSample(const FStarhermitPerformanceSample& Body, TStarhermitCallback<FStarhermitNoContent> OnComplete) const;
+
+	/**
+	 * Reads the settings players on this hardware hold a frame rate with.
+	 *
+	 * POST /api/v1/games/{slug}/performance/recommendation (`games.getPerformanceRecommendation`)
+	 *
+	 * @param Body The request body.
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle GetPerformanceRecommendation(const FStarhermitPerformanceRecommendationRequest& Body, TStarhermitCallback<FStarhermitPerformanceRecommendation> OnComplete) const;
+
+	/**
+	 * Reads whether the caller may play this game and what access costs. Minting a launch token for a
+	 * game not yet bought answers 402 purchase_required.
+	 *
+	 * GET /api/v1/games/{slug}/plucks/access (`games.getPluckAccess`)
+	 *
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle GetPluckAccess(TStarhermitCallback<FStarhermitPluckGameAccess> OnComplete) const;
+
+	/**
+	 * Lists the items this game sells. Readable signed out.
+	 *
+	 * GET /api/v1/games/{slug}/plucks/items (`games.getPluckItems`)
+	 *
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle GetPluckItems(TStarhermitCallback<TArray<FStarhermitPluckItem>> OnComplete) const;
+
+	/**
+	 * Asks the player to buy an item; they confirm on the platform (Plucks().ConfirmOrder). 404 for an
+	 * unknown item, 400 invalid_note, 429 too_many_pending_orders.
+	 *
+	 * POST /api/v1/games/{slug}/plucks/orders (`games.createPluckOrder`)
+	 *
+	 * @param Body The request body.
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle CreatePluckOrder(const FStarhermitPluckOrderCreate& Body, TStarhermitCallback<FStarhermitPluckOrder> OnComplete) const;
+
+	/**
+	 * Reads an order this game made for the caller, to learn whether it was paid.
+	 *
+	 * GET /api/v1/games/{slug}/plucks/orders/{orderId} (`games.getPluckOrder`)
+	 *
+	 * @param OrderId The order's id.
+	 * @param OnComplete Called once with the result.
+	 */
+	FStarhermitRequestHandle GetPluckOrder(const FString& OrderId, TStarhermitCallback<FStarhermitPluckOrder> OnComplete) const;
 
 	/**
 	 * Files a crash or bug report for the game, attachments included as base64. Answers 201; 413 past

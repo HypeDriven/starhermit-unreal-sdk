@@ -145,17 +145,52 @@ FStarhermitRequestHandle FStarhermitBrowserGamesApi::GetAnalyticsLanguages(const
 	return GetAnalyticsLanguages(GameId, FStarhermitBrowserGamesGetAnalyticsLanguagesParams(), MoveTemp(OnComplete));
 }
 
+FStarhermitRequestHandle FStarhermitBrowserGamesApi::GetAnalyticsSales(const FString& GameId, const FStarhermitBrowserGamesGetAnalyticsSalesParams& Params, TStarhermitCallback<FStarhermitAnalyticsSales> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("analytics.getSales"), TEXT("GET"), TEXT("me/github-games/{id}/analytics/sales"), {GameId});
+	Request.WithCredential(EStarhermitCredential::Account);
+	Request.AddQuery(TEXT("from"), Params.From);
+	Request.AddQuery(TEXT("to"), Params.To);
+	return SendModel<FStarhermitAnalyticsSales>(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitBrowserGamesApi::GetAnalyticsSales(const FString& GameId, TStarhermitCallback<FStarhermitAnalyticsSales> OnComplete) const
+{
+	return GetAnalyticsSales(GameId, FStarhermitBrowserGamesGetAnalyticsSalesParams(), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitBrowserGamesApi::GetAnalyticsMonetization(const FString& GameId, const FStarhermitBrowserGamesGetAnalyticsMonetizationParams& Params, TStarhermitCallback<FStarhermitAnalyticsMonetization> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("analytics.getMonetization"), TEXT("GET"), TEXT("me/github-games/{id}/analytics/monetization"), {GameId});
+	Request.WithCredential(EStarhermitCredential::Account);
+	Request.AddQuery(TEXT("from"), Params.From);
+	Request.AddQuery(TEXT("to"), Params.To);
+	return SendModel<FStarhermitAnalyticsMonetization>(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitBrowserGamesApi::GetAnalyticsMonetization(const FString& GameId, TStarhermitCallback<FStarhermitAnalyticsMonetization> OnComplete) const
+{
+	return GetAnalyticsMonetization(GameId, FStarhermitBrowserGamesGetAnalyticsMonetizationParams(), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitBrowserGamesApi::GetAnalyticsPerformance(const FString& GameId, TStarhermitCallback<FStarhermitAnalyticsPerformance> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("analytics.getPerformance"), TEXT("GET"), TEXT("me/github-games/{id}/analytics/performance"), {GameId});
+	Request.WithCredential(EStarhermitCredential::Account);
+	return SendModel<FStarhermitAnalyticsPerformance>(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
 FStarhermitRequestHandle FStarhermitBrowserGamesApi::ListAll(TStarhermitCallback<TArray<FStarhermitSharedBrowserGame>> OnComplete) const
 {
 	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("browserGames.listAll"), TEXT("GET"), TEXT("github-games"));
-	Request.WithCredential(EStarhermitCredential::Account);
+	Request.WithCredential(EStarhermitCredential::AccountOptional);
 	return SendModel<TArray<FStarhermitSharedBrowserGame>>(MoveTemp(Request), MoveTemp(OnComplete));
 }
 
 FStarhermitRequestHandle FStarhermitBrowserGamesApi::GetReleaseNotes(const FString& GameId, TStarhermitCallback<FStarhermitBrowserGameReleaseNotes> OnComplete) const
 {
 	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("browserGames.getReleaseNotes"), TEXT("GET"), TEXT("github-games/{id}/release-notes"), {GameId});
-	Request.WithCredential(EStarhermitCredential::Account);
+	Request.WithCredential(EStarhermitCredential::AccountOptional);
 	return SendModel<FStarhermitBrowserGameReleaseNotes>(MoveTemp(Request), MoveTemp(OnComplete));
 }
 
@@ -489,6 +524,42 @@ FStarhermitRequestHandle FStarhermitBrowserGamesApi::PruneRemoteObjects(const FS
 	return SendModel<FStarhermitBrowserGameRemoteObjectPrune>(MoveTemp(Request), MoveTemp(OnComplete));
 }
 
+FStarhermitRequestHandle FStarhermitBrowserGamesApi::Preview(const FStarhermitPreviewBrowserGameRequest& Body, TStarhermitCallback<FStarhermitBrowserGamePreview> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("browserGames.preview"), TEXT("POST"), TEXT("me/github-games/preview"));
+	Request.WithCredential(EStarhermitCredential::Account);
+	SetBody(Request, Body);
+	return SendModel<FStarhermitBrowserGamePreview>(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitBrowserGamesApi::GetLinks(const FString& GameId, TStarhermitCallback<TArray<FStarhermitBrowserGameExternalLink>> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("browserGames.getLinks"), TEXT("GET"), TEXT("me/github-games/{id}/links"), {GameId});
+	Request.WithCredential(EStarhermitCredential::Account);
+	return SendModel<TArray<FStarhermitBrowserGameExternalLink>>(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitBrowserGamesApi::GetAotStatus(const FString& GameId, TStarhermitCallback<FStarhermitAotStatus> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("browserGames.getAotStatus"), TEXT("GET"), TEXT("me/github-games/{id}/aot"), {GameId});
+	Request.WithCredential(EStarhermitCredential::Account);
+	return SendModel<FStarhermitAotStatus>(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitBrowserGamesApi::PromoteStagedUpdate(const FString& GameId, TStarhermitCallback<FStarhermitAotStatus> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("browserGames.promoteStagedUpdate"), TEXT("POST"), TEXT("me/github-games/{id}/aot/staged/promote"), {GameId});
+	Request.WithCredential(EStarhermitCredential::Account);
+	return SendModel<FStarhermitAotStatus>(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitBrowserGamesApi::DiscardStagedUpdate(const FString& GameId, TStarhermitCallback<FStarhermitNoContent> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("browserGames.discardStagedUpdate"), TEXT("DELETE"), TEXT("me/github-games/{id}/aot/staged"), {GameId});
+	Request.WithCredential(EStarhermitCredential::Account);
+	return SendNoContent(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
 FStarhermitRequestHandle FStarhermitBrowserGamesApi::GetModerationPolicy(const FString& GameId, TStarhermitCallback<FStarhermitModerationPolicy> OnComplete) const
 {
 	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("moderationOwner.getPolicy"), TEXT("GET"), TEXT("me/github-games/{id}/moderation/policy"), {GameId});
@@ -576,6 +647,50 @@ FStarhermitRequestHandle FStarhermitBrowserGamesApi::DecideModerationReview(cons
 	Request.WithCredential(EStarhermitCredential::Account);
 	SetBody(Request, Body);
 	return SendModel<FStarhermitModerationReview>(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitBrowserGamesApi::SetAccessPrice(const FString& GameId, const FStarhermitPluckAccessPriceRequest& Body, TStarhermitCallback<FStarhermitPluckGameAccess> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("browserGames.setAccessPrice"), TEXT("PUT"), TEXT("me/github-games/{gameId}/plucks/access-price"), {GameId});
+	Request.WithCredential(EStarhermitCredential::Account);
+	SetBody(Request, Body);
+	return SendModel<FStarhermitPluckGameAccess>(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitBrowserGamesApi::GetPluckItems(const FString& GameId, TStarhermitCallback<TArray<FStarhermitPluckItem>> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("browserGames.getPluckItems"), TEXT("GET"), TEXT("me/github-games/{gameId}/plucks/items"), {GameId});
+	Request.WithCredential(EStarhermitCredential::Account);
+	return SendModel<TArray<FStarhermitPluckItem>>(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitBrowserGamesApi::PutPluckItem(const FString& GameId, const FString& ItemKey, const FStarhermitPluckItemRequest& Body, TStarhermitCallback<FStarhermitPluckItem> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("browserGames.putPluckItem"), TEXT("PUT"), TEXT("me/github-games/{gameId}/plucks/items/{key}"), {GameId, ItemKey});
+	Request.WithCredential(EStarhermitCredential::Account);
+	SetBody(Request, Body);
+	return SendModel<FStarhermitPluckItem>(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitBrowserGamesApi::DeletePluckItem(const FString& GameId, const FString& ItemKey, TStarhermitCallback<FStarhermitNoContent> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("browserGames.deletePluckItem"), TEXT("DELETE"), TEXT("me/github-games/{gameId}/plucks/items/{key}"), {GameId, ItemKey});
+	Request.WithCredential(EStarhermitCredential::Account);
+	return SendNoContent(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitBrowserGamesApi::GetPluckSales(const FString& GameId, const FStarhermitBrowserGamesGetPluckSalesParams& Params, TStarhermitCallback<TArray<FStarhermitPluckOrder>> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("browserGames.getPluckSales"), TEXT("GET"), TEXT("me/github-games/{gameId}/plucks/sales"), {GameId});
+	Request.WithCredential(EStarhermitCredential::Account);
+	Request.AddQuery(TEXT("before"), Params.Before);
+	Request.AddQuery(TEXT("limit"), Params.Limit);
+	return SendModel<TArray<FStarhermitPluckOrder>>(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitBrowserGamesApi::GetPluckSales(const FString& GameId, TStarhermitCallback<TArray<FStarhermitPluckOrder>> OnComplete) const
+{
+	return GetPluckSales(GameId, FStarhermitBrowserGamesGetPluckSalesParams(), MoveTemp(OnComplete));
 }
 
 FStarhermitRequestHandle FStarhermitBrowserGamesApi::ListReports(const FString& GameId, const FStarhermitBrowserGamesListReportsParams& Params, TStarhermitCallback<FStarhermitReportSummaryPage> OnComplete) const

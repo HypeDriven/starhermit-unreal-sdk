@@ -177,9 +177,9 @@ def validate(reg):
             errors.append(f"{where}: bad method {o.method}")
         if o.path.startswith("/") or o.path.startswith("api/"):
             errors.append(f"{where}: path must be relative to api/v1/")
-        if o.cred not in CREDENTIALS and o.cred != "client":
+        if o.cred not in CREDENTIALS and o.cred not in ("client", "client-optional"):
             errors.append(f"{where}: bad cred {o.cred}")
-        if o.cred == "client" and not reg.clients[o.client].credential_member:
+        if o.cred in ("client", "client-optional") and not reg.clients[o.client].credential_member:
             errors.append(f"{where}: cred=client on a client without a credential member")
         check_type(o.returns, where)
         if o.body is not None and o.body not in (BYTES, JSON):
@@ -626,12 +626,14 @@ def render_client_cpp(c, ops, reg):
         out.append(f"\tFStarhermitRequest Request = FStarhermitRequest::Make({cpp_string(o.id)}, {cpp_string(o.method)}, {cpp_string(o.path)}{arglist});")
         if o.cred == "client":
             out.append("\tRequest.WithCredential(Credential);")
+        elif o.cred == "client-optional":
+            out.append("\tRequest.WithCredential(Credential == EStarhermitCredential::Account ? EStarhermitCredential::AccountOptional : Credential);")
         else:
             out.append(f"\tRequest.WithCredential({CREDENTIALS[o.cred]});")
         if any(s[0] == "slug" for s in c.scope):
             slug = next(s[1] for s in c.scope if s[0] == "slug")
             out.append(f"\tRequest.WithGameSlug({slug});")
-        elif o.cred == "client":
+        elif o.cred in ("client", "client-optional"):
             out.append("\tRequest.WithGameSlug(LaunchSlug);")
         if o.idempotent is not None:
             out.append(f"\tRequest.AsIdempotent({'true' if o.idempotent else 'false'});")
@@ -872,7 +874,7 @@ def render_tests(reg):
             out.append('\tCHECK(H.Transport->Header(0, TEXT("Authorization")).IsEmpty());')
         elif cred in ("launch", "server"):
             out.append('\tCHECK_EQ(H.Transport->Header(0, TEXT("Authorization")), TEXT("Bearer launch-token"));')
-        elif cred in ("account", "client", "optional"):
+        elif cred in ("account", "client", "client-optional", "optional"):
             out.append('\tCHECK(H.Transport->Header(0, TEXT("Authorization")).StartsWith(TEXT("Bearer ey")));')
         if o.body is not None and o.body not in (BYTES,):
             out.append("\tFStarhermitJsonValue SentBody;")

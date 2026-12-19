@@ -44,6 +44,23 @@ FStarhermitRequestHandle FStarhermitRealtimeRoomsApi::JoinByCode(const FStarherm
 	return SendModel<FStarhermitRealtimeRoom>(MoveTemp(Request), MoveTemp(OnComplete));
 }
 
+FStarhermitRequestHandle FStarhermitRealtimeRoomsApi::AllyJoin(const FString& RoomId, const FStarhermitRealtimeAllyJoinRequest& Body, TStarhermitCallback<FStarhermitRealtimeAllyJoinResult> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("realtime.allyJoin"), TEXT("POST"), TEXT("realtime/rooms/{roomId}/ally-join"), {RoomId});
+	Request.WithCredential(Credential);
+	Request.WithGameSlug(LaunchSlug);
+	SetBody(Request, Body);
+	return SendModel<FStarhermitRealtimeAllyJoinResult>(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitRealtimeRoomsApi::CrewJoin(const FString& RoomId, TStarhermitCallback<FStarhermitRealtimeRoom> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("realtime.crewJoin"), TEXT("POST"), TEXT("realtime/rooms/{roomId}/crew-join"), {RoomId});
+	Request.WithCredential(Credential);
+	Request.WithGameSlug(LaunchSlug);
+	return SendModel<FStarhermitRealtimeRoom>(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
 FStarhermitRequestHandle FStarhermitRealtimeRoomsApi::MatchmakeRoom(const FString& RoomId, const FStarhermitRealtimeRoomsMatchmakeRoomParams& Params, TStarhermitCallback<FStarhermitRealtimeMatchmakingTicket> OnComplete) const
 {
 	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("realtime.matchmakeRoom"), TEXT("POST"), TEXT("realtime/rooms/{roomId}/matchmake"), {RoomId});

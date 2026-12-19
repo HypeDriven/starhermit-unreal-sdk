@@ -25,3 +25,18 @@ FStarhermitRequestHandle FStarhermitGameServerApiBase::GetSession(const FString&
 	Request.WithGameSlug(Slug);
 	return SendModel<FStarhermitGameSessionDetail>(MoveTemp(Request), MoveTemp(OnComplete));
 }
+
+FStarhermitRequestHandle FStarhermitGameServerApiBase::GetPluckOrders(const FStarhermitGameServerGetPluckOrdersParams& Params, TStarhermitCallback<TArray<FStarhermitPluckOrder>> OnComplete) const
+{
+	FStarhermitRequest Request = FStarhermitRequest::Make(TEXT("gameServer.getPluckOrders"), TEXT("GET"), TEXT("games/{slug}/server/plucks/orders"), {Slug});
+	Request.WithCredential(EStarhermitCredential::Server);
+	Request.WithGameSlug(Slug);
+	Request.AddQuery(TEXT("since"), Params.Since);
+	Request.AddQuery(TEXT("limit"), Params.Limit);
+	return SendModel<TArray<FStarhermitPluckOrder>>(MoveTemp(Request), MoveTemp(OnComplete));
+}
+
+FStarhermitRequestHandle FStarhermitGameServerApiBase::GetPluckOrders(TStarhermitCallback<TArray<FStarhermitPluckOrder>> OnComplete) const
+{
+	return GetPluckOrders(FStarhermitGameServerGetPluckOrdersParams(), MoveTemp(OnComplete));
+}

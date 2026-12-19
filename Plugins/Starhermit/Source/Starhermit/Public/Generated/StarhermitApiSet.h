@@ -11,14 +11,17 @@
 #include "Generated/StarhermitBrowserGamesApi.h"
 #include "Generated/StarhermitChatApi.h"
 #include "Generated/StarhermitCloudSavesApi.h"
+#include "Generated/StarhermitCrewApi.h"
 #include "Generated/StarhermitEngineReleasesApi.h"
 #include "Generated/StarhermitEntitlementsApi.h"
 #include "Generated/StarhermitFriendsApi.h"
 #include "Api/StarhermitGameApi.h"
 #include "Api/StarhermitGameServerApi.h"
 #include "Generated/StarhermitGamesApi.h"
+#include "Generated/StarhermitGuildsApi.h"
 #include "Generated/StarhermitLeaderboardsApi.h"
 #include "Generated/StarhermitMeApi.h"
+#include "Generated/StarhermitPlucksApi.h"
 #include "Generated/StarhermitPublishersApi.h"
 #include "Generated/StarhermitRatingsApi.h"
 #include "Generated/StarhermitRealtimeRoomsApi.h"
@@ -53,7 +56,7 @@ public:
 	/**
 	 * Platform-hosted browser games and their owner tools: submission, hosting, uploads, art, release
 	 * notes, transfers, disabling, remote objects, moderation policy and queues, player reports,
-	 * analytics and container output.
+	 * analytics, Pluck prices and sales, ahead-of-time builds and container output.
 	 */
 	FStarhermitBrowserGamesApi& BrowserGames() const { return *BrowserGamesClient; }
 
@@ -65,6 +68,9 @@ public:
 
 	/** Versioned cloud saves: metadata, conditional upload and download, delete. */
 	FStarhermitCloudSavesApi& CloudSaves() const { return *CloudSavesClient; }
+
+	/** The AI Crew members the account owns, and the tokens that bring one into a game. */
+	FStarhermitCrewApi& Crew() const { return *CrewClient; }
 
 	/**
 	 * The engine releases the developer wiki publishes: what a script game pins with engine.version,
@@ -80,8 +86,9 @@ public:
 
 	/**
 	 * Everything one authoritative game exposes to a player: metadata, launch tokens, sessions,
-	 * matchmaking, invites, replays, controls, settings, moderation, reports, and the owner's webhook
-	 * and diagnostics tools on the game's own route.
+	 * matchmaking, invites, replays, controls, settings, moderation, reports, Pluck orders, external
+	 * links, performance telemetry, and the owner's webhook and diagnostics tools on the game's own
+	 * route.
 	 */
 	FStarhermitGameApi Game(const FString& Slug) const { return FStarhermitGameApi(ApiRest, Slug); }
 
@@ -94,6 +101,12 @@ public:
 	/** Routes that span games, such as the cross-game invite inbox. Per-game routes live on Game(slug). */
 	FStarhermitGamesApi& Games() const { return *GamesClient; }
 
+	/**
+	 * Guilds: the guild, roster and roles, logo, invites, and dropping in beside a guild mate. Live
+	 * events arrive on FStarhermitChatConnection.
+	 */
+	FStarhermitGuildsApi& Guilds() const { return *GuildsClient; }
+
 	/** Leaderboard definitions, entries with server-assigned ranks, and score submission. */
 	FStarhermitLeaderboardsApi& Leaderboards() const { return *LeaderboardsClient; }
 
@@ -102,6 +115,12 @@ public:
 	 * and public keys.
 	 */
 	FStarhermitMeApi& Me() const { return *MeClient; }
+
+	/**
+	 * The signed-in account's Plucks (the platform currency): balance, history, game access and the
+	 * orders games ask it to approve.
+	 */
+	FStarhermitPlucksApi& Plucks() const { return *PlucksClient; }
 
 	/**
 	 * Publisher accounts: members, titles, builds, analytics, entitlements and achievement and
@@ -150,12 +169,15 @@ protected:
 	TSharedRef<FStarhermitBrowserGamesApi> BrowserGamesClient;
 	TSharedRef<FStarhermitChatApi> ChatClient;
 	TSharedRef<FStarhermitCloudSavesApi> CloudSavesClient;
+	TSharedRef<FStarhermitCrewApi> CrewClient;
 	TSharedRef<FStarhermitEngineReleasesApi> EngineReleasesClient;
 	TSharedRef<FStarhermitEntitlementsApi> EntitlementsClient;
 	TSharedRef<FStarhermitFriendsApi> FriendsClient;
 	TSharedRef<FStarhermitGamesApi> GamesClient;
+	TSharedRef<FStarhermitGuildsApi> GuildsClient;
 	TSharedRef<FStarhermitLeaderboardsApi> LeaderboardsClient;
 	TSharedRef<FStarhermitMeApi> MeClient;
+	TSharedRef<FStarhermitPlucksApi> PlucksClient;
 	TSharedRef<FStarhermitPublishersApi> PublishersClient;
 	TSharedRef<FStarhermitRatingsApi> RatingsClient;
 	TSharedRef<FStarhermitRealtimeRoomsApi> RealtimeRoomsClient;

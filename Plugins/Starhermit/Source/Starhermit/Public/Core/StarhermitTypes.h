@@ -127,6 +127,9 @@ struct STARHERMIT_API FStarhermitError
 	/** How much of the limit is used, from the body's "used". */
 	TOptional<int64> Used;
 
+	/** On a 402 purchase_required: what access to the game costs, in Plucks. */
+	TOptional<int64> Price;
+
 	/** Validation failures keyed by wire field name. */
 	TMap<FString, TArray<FString>> ValidationErrors;
 

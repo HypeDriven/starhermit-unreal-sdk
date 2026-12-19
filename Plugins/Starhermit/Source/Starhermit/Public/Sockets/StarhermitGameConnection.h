@@ -52,6 +52,7 @@ DECLARE_MULTICAST_DELEGATE_OneParam(FOnStarhermitGameFrame, const FStarhermitJso
 DECLARE_MULTICAST_DELEGATE_OneParam(FOnStarhermitGameAchievement, const FStarhermitGameAchievementUnlock&);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FOnStarhermitGamePresence, const FString& /* UserId */, bool /* bOnline */);
 DECLARE_MULTICAST_DELEGATE_OneParam(FOnStarhermitGameServerError, const FString& /* Error */);
+DECLARE_MULTICAST_DELEGATE_TwoParams(FOnStarhermitGameFrameTooLarge, int64 /* FrameBytes */, int64 /* LimitBytes */);
 DECLARE_MULTICAST_DELEGATE_OneParam(FOnStarhermitGameMembership, const FStarhermitGameMembershipChange&);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FOnStarhermitGameResumed, const FString& /* SessionId */, int64 /* LostMilliseconds */);
 DECLARE_MULTICAST_DELEGATE_OneParam(FOnStarhermitGameSessionNotice, const FStarhermitGameSessionNotice&);
@@ -60,7 +61,7 @@ DECLARE_MULTICAST_DELEGATE(FOnStarhermitGameReconnected);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FOnStarhermitGameUnknownFrame, const FString& /* Type */, const FStarhermitJsonValue& /* Frame */);
 
 /**
- * The authoritative game-session socket, ws/v1/games?sessionId=...[&build=...].
+ * The authoritative game-session socket, ws/v1/games?sessionId=...[&build=...][&maxMessage=...].
  *
  * Commands go up as {"type":"cmd","data":{...}}; nothing is relayed to other players directly - the
  * game's script or container decides what each participant receives, delivered as {"type":"game",
@@ -76,6 +77,9 @@ DECLARE_MULTICAST_DELEGATE_TwoParams(FOnStarhermitGameUnknownFrame, const FStrin
  * reconnection. After "abandoned" the session is over, so reconnection is switched off; after
  * "paused" the socket is closed and the reconnect is what resumes the world.
  *
+ * The server never sends a frame larger than this connection's limit - maxMessage, capped by the
+ * deployment - and says so with a frame_too_large error in its place (OnFrameTooLarge).
+ *
  * A command is never resent after an ambiguous drop: the server may already have applied it.
  */
 class STARHERMIT_API FStarhermitGameConnection : public FStarhermitConnection
@@ -88,9 +92,10 @@ public:
 	 * @param bInUseLaunchToken Connect with the launch token for InGameSlug instead of the account.
 	 * @param InGameSlug The game whose launch token to use; empty uses the options' GameSlug.
 	 * @param InBuild Optional build id (GET /games/{slug} buildId) the client was made against; sent as ?build=.
+	 * @param InMaxMessageBytes Largest frame this client can read, sent as ?maxMessage= (the server clamps it to 16 KB - 16 MB); 0 takes the deployment's ceiling.
 	 */
 	FStarhermitGameConnection(TSharedRef<FStarhermitRestClient> InRest, TSharedRef<IStarhermitWebSocketFactory> InFactory,
-		const FString& InSessionId, bool bInUseLaunchToken = false, const FString& InGameSlug = FString(), const FString& InBuild = FString());
+		const FString& InSessionId, bool bInUseLaunchToken = false, const FString& InGameSlug = FString(), const FString& InBuild = FString(), int32 InMaxMessageBytes = 0);
 
 	/** The session this connection attaches to. */
 	const FString& GetSessionId() const { return SessionId; }
@@ -114,6 +119,8 @@ public:
 	FOnStarhermitGamePresence OnPresenceChanged;
 	/** "error": the server refused a command or a frame ({"type":"error","error":"..."}). */
 	FOnStarhermitGameServerError OnServerError;
+	/** "error" with code "frame_too_large": a frame was dropped because it exceeded this connection's limit. OnServerError is raised too. */
+	FOnStarhermitGameFrameTooLarge OnFrameTooLarge;
 	/** "membership": a player joined or left the running session. */
 	FOnStarhermitGameMembership OnMembershipChanged;
 	/** "resumed": the game server was restored or handed off; discard local prediction (LostMilliseconds bounds the rewind). */
@@ -139,5 +146,6 @@ private:
 	FString SessionId;
 	FString GameSlug;
 	FString Build;
+	int32 MaxMessageBytes = 0;
 	bool bUseLaunchToken = false;
 };

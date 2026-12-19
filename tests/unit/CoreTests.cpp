@@ -216,6 +216,14 @@ TEST(Redactor, JsonMembersAtEveryDepth)
 	CHECK(Out.Contains(TEXT("\"n\""), ESearchCase::CaseSensitive));
 }
 
+TEST(Redactor, QrSignInSecrets)
+{
+	const FString Out = FStarhermitRedactor::RedactBody(TEXT("{\"requestId\":\"claim-me\",\"pollSecret\":\"poll-me\",\"matchNumber\":42}"), 1000);
+	CHECK(!Out.Contains(TEXT("claim-me"), ESearchCase::CaseSensitive));
+	CHECK(!Out.Contains(TEXT("poll-me"), ESearchCase::CaseSensitive));
+	CHECK(Out.Contains(TEXT("42")));
+}
+
 TEST(Redactor, BodyIsCapped)
 {
 	FString Long;

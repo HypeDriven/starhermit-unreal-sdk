@@ -12,6 +12,11 @@ DECLARE_MULTICAST_DELEGATE_OneParam(FOnStarhermitChatParticipantRemoved, const F
 DECLARE_MULTICAST_DELEGATE_OneParam(FOnStarhermitChatConversationRead, const FStarhermitChatConversationReadEvent&);
 DECLARE_MULTICAST_DELEGATE_OneParam(FOnStarhermitChatInvite, const FStarhermitChatInvite&);
 DECLARE_MULTICAST_DELEGATE_OneParam(FOnStarhermitChatGameInvite, const FStarhermitGamePendingInvite&);
+DECLARE_MULTICAST_DELEGATE_OneParam(FOnStarhermitGuildInvite, const FStarhermitGuildInvite&);
+DECLARE_MULTICAST_DELEGATE_OneParam(FOnStarhermitGuildMembership, const FStarhermitGuildMembershipEvent&);
+DECLARE_MULTICAST_DELEGATE_OneParam(FOnStarhermitGuildChanged, const FString& /* GuildId */);
+DECLARE_MULTICAST_DELEGATE_OneParam(FOnStarhermitCrewUpdated, const FString& /* CrewId */);
+DECLARE_MULTICAST_DELEGATE_OneParam(FOnStarhermitCrewBillingStopped, const FStarhermitCrewBillingStoppedEvent&);
 DECLARE_MULTICAST_DELEGATE(FOnStarhermitChatResynchronize);
 /** Type, then the whole frame ({"type":...,"payload":...}) exactly as received. */
 DECLARE_MULTICAST_DELEGATE_TwoParams(FOnStarhermitChatUnknownFrame, const FString& /* Type */, const FStarhermitJsonValue& /* Frame */);
@@ -20,7 +25,7 @@ DECLARE_MULTICAST_DELEGATE_TwoParams(FOnStarhermitChatUnknownFrame, const FStrin
  * The live chat and notification socket, ws/v1/chat (account credential, no query).
  *
  * Every server frame is {"type": <event>, "payload": <object>} with camelCase members
- * (ChatService.BroadcastEvent, InviteNotificationService). The socket is push-only: the server
+ * (ChatService.BroadcastEvent, InviteNotificationService, GuildService, CrewService). The socket is push-only: the server
  * reads nothing a client sends except the close handshake, so this class has no send methods -
  * conversations are changed through FStarhermitChatApi over REST.
  *
@@ -58,6 +63,20 @@ public:
 	FOnStarhermitChatInvite OnChatInviteResponded;
 	/** game_invite: a game-session or realtime-room invite (the same shape GET /me/game-invites lists). */
 	FOnStarhermitChatGameInvite OnGameInviteReceived;
+	/** guild_invite: someone invited the caller into a guild. */
+	FOnStarhermitGuildInvite OnGuildInviteReceived;
+	/** guild_member_joined: someone joined the caller's guild. */
+	FOnStarhermitGuildMembership OnGuildMemberJoined;
+	/** guild_member_left: someone left or was removed (that player receives it too). */
+	FOnStarhermitGuildMembership OnGuildMemberLeft;
+	/** guild_updated: the guild's name, tag, logo, a role or its owner changed; refetch it. */
+	FOnStarhermitGuildChanged OnGuildUpdated;
+	/** guild_deleted: the caller's guild is gone. */
+	FOnStarhermitGuildChanged OnGuildDeleted;
+	/** crew_updated: one of the caller's AI Crew members changed, possibly on another device; refetch it. */
+	FOnStarhermitCrewUpdated OnCrewUpdated;
+	/** crew_billing_stopped: a hosted crew member stopped because the caller ran out of Plucks. */
+	FOnStarhermitCrewBillingStopped OnCrewBillingStopped;
 	/** Raised after a reconnect: pushes sent while the socket was down are lost, so refetch over REST. */
 	FOnStarhermitChatResynchronize OnResynchronize;
 	/** Any frame type this SDK version does not know, preserved so a newer deployment's events are not lost. */

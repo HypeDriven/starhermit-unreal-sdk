@@ -225,3 +225,22 @@ TEST(Client, ConnectionFactoriesUseTheConfiguredGame)
 	CHECK(H.Sockets->Last().Url.Contains(TEXT("roomId=r-1")));
 	CHECK_EQ(H.Client->GetDiagnostics().Connections.Num(), 2);
 }
+
+TEST(Client, PublicGameReadsWorkSignedOutAndKeepTheLaunchToken)
+{
+	FClientHarness H;
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("[]")));
+	bool bOk = false;
+	H.Client->Game(TEXT("chess")).GetLeaderboards([&](const auto& Result) { bOk = Result.IsOk(); });
+	CHECK(bOk);
+	REQUIRE(H.Transport->Sent.Num() == 1);
+	CHECK(H.Transport->Header(0, TEXT("Authorization")).IsEmpty());
+
+	FStarhermitScopedToken Launch;
+	Launch.Token = TEXT("launch-xyz");
+	H.Client->GetCredentials().SetLaunchToken(TEXT("chess"), Launch);
+	H.Transport->Enqueue(FFakeReply::Json(200, TEXT("[]")));
+	H.Client->Game(TEXT("chess")).WithLaunchToken().GetLeaderboards([](const auto&) {});
+	REQUIRE(H.Transport->Sent.Num() == 2);
+	CHECK_EQ(H.Transport->Header(1, TEXT("Authorization")), TEXT("Bearer launch-xyz"));
+}

@@ -1,7 +1,7 @@
 # Starhermit Unreal Engine SDK
 
 Typed, asynchronous Unreal Engine 5 plugin for the Starhermit platform: authentication, profile,
-friends, chat, voice (protocol v2), catalog, entitlements, cloud saves, achievements, leaderboards,
+friends, guilds, chat, voice (protocol v2), AI Crew, Plucks, catalog, entitlements, cloud saves, achievements, leaderboards,
 authoritative games, realtime rooms, peer relay, moderation, reports, analytics and publishing.
 
 Every client-facing operation of REST API v1 - player, game-owner and publisher alike - is mapped to a
@@ -10,14 +10,14 @@ backend's controllers by `tools/generate_coverage.py`, not by hand:
 
 | | |
 | --- | --- |
-| API operations | 336 |
-| Mapped to typed SDK methods | 273 |
+| API operations | 417 |
+| Mapped to typed SDK methods | 340 |
 | WebSocket routes, each served by a connection class | 6 |
-| Classified (browser pages, server-to-server hooks, routes not built on the backend) | 57 |
+| Classified (browser pages, server-to-server and staff routes, engine tooling, routes not built on the backend) | 71 |
 | Unmapped | 0 |
 
-The classification of not-for-client routes is the Unity SDK's (`../starhermit-unity-sdk`), so the
-two SDKs agree on what "covered" means; see [`Docs/api-coverage.md`](Docs/api-coverage.md).
+The classification of not-for-client routes is the Unity SDK's (`../starhermit-unity-sdk`) plus the
+routes added since its 2026-10-26 baseline; see [`Docs/api-coverage.md`](Docs/api-coverage.md).
 
 ## Install
 
@@ -32,12 +32,10 @@ Configure the endpoint and your game's slug in **Project Settings > Plugins > St
 
 TSharedPtr<FStarhermitClient> Client = UStarhermitSubsystem::Get(this)->GetClient();
 
-FStarhermitLeaderboardScoreSubmission Submission;
-Submission.Score = 1250;
-Client->Leaderboards().SubmitScore(LeaderboardId, Submission,
-	[](const TStarhermitResult<FStarhermitLeaderboardEntry>& Result)
+Client->Leaderboards().GetEntries(LeaderboardId,
+	[](const TStarhermitResult<FStarhermitLeaderboardEntryPage>& Result)
 	{
-		if (Result.IsOk()) UE_LOG(LogTemp, Log, TEXT("Rank %d"), Result.GetValue().Rank);
+		if (Result.IsOk()) UE_LOG(LogTemp, Log, TEXT("%d entries"), Result.GetValue().Items.Num());
 		else UE_LOG(LogTemp, Warning, TEXT("%s"), *Result.GetError().ToString());
 	});
 
@@ -52,7 +50,7 @@ Voice->SubmitCapturedFrame(Samples);
 ```
 
 Blueprints get `UStarhermitSubsystem` (sign-in state, OAuth URL and redirect completion, sign-out,
-session events) and latent nodes for the common calls - profile, game info, launch token, scores,
+session events) and latent nodes for the common calls - profile, game info, launch token,
 leaderboard pages, achievements, friends, cloud saves, clock sync. Every model is a
 `USTRUCT(BlueprintType)`.
 
@@ -84,7 +82,7 @@ leaderboard pages, achievements, friends, cloud saves, clock sync. Every model i
 ```
 
 No Unreal Engine is needed: the engine-independent code (everything but `Integration/`) is compiled
-with g++ as C++17 and C++20 against small UE type stubs in `tests/stubs` and runs 677 unit tests; the
+with g++ as C++17 and C++20 against small UE type stubs in `tests/stubs` and runs 826 unit tests; the
 integration code gets a syntax-only check against stubbed engine APIs; and the coverage gate checks
 every backend operation. What that cannot prove is listed in [spec.md](spec.md#17-verification).
 

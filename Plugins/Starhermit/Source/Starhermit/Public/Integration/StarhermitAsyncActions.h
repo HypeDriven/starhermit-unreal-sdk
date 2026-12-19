@@ -111,8 +111,8 @@ public:
 	UPROPERTY(BlueprintAssignable)
 	FOnStarhermitLeaderboardEntry OnSuccess;
 
-	/** Submits a score where the leaderboard's definition permits client submissions. */
-	UFUNCTION(BlueprintCallable, Category = "Starhermit|Leaderboards", meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"))
+	/** Retired by the platform: always fails with 410. Scores are written only by a game's server logic. */
+	UFUNCTION(BlueprintCallable, Category = "Starhermit|Leaderboards", meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject", DeprecatedFunction, DeprecationMessage = "The platform no longer accepts scores from clients; submit them from the game's server logic."))
 	static UStarhermitSubmitScoreAction* SubmitLeaderboardScore(UObject* WorldContextObject, const FString& LeaderboardId, double Score);
 
 protected:

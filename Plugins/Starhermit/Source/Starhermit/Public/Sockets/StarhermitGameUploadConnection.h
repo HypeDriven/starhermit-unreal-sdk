@@ -53,7 +53,7 @@ struct STARHERMIT_API FStarhermitGameUploadProgress
 /** The "result" frame: the HTTP route's success body plus its status. */
 struct STARHERMIT_API FStarhermitGameUploadResult
 {
-	/** 200 for a push, 201 for a create. (wire: `status`) */
+	/** 200 for a push, 202 for one held until its WebAssembly is compiled (Bundle.bStaged), 201 for a create. (wire: `status`) */
 	int32 Status = 0;
 	/** True when the upload created a game (Created is filled); false for a push (Bundle is filled). */
 	bool bCreated = false;

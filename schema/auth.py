@@ -48,6 +48,7 @@ request("PublicKeyRegistrationRequest", "Starts attaching a public key to the ac
     field("keyType", STR, "Key algorithm, e.g. ed25519."),
     field("keyData", STR, "Base64 public key material."),
     field("userId", GUID, "The account expected to own the address, when the caller knows it.", opt=True),
+    field("clientLabel", STR, "Name of the app asking, shown in the email; honoured only from trusted relays.", opt=True),
 ])
 
 model("PublicKeyRegistrationReceipt", "A registration accepted and waiting for its emailed link to be opened.", [
@@ -182,3 +183,105 @@ op("auth.confirmIdentityLink", "POST", "auth/oauth/link/confirm", client="Auth",
 op("auth.issueConnectionTicket", "POST", "realtime/connection-tickets", client="Auth", fn="IssueConnectionTicket",
    doc="Exchanges the caller's bearer token for a one-time, seconds-lived ticket that opens a realtime socket (?ticket=). The ticket carries the caller's own claims.",
    returns="RealtimeConnectionTicket")
+
+op("auth.getRegistrationStatus", "GET", "auth/public-key/register/{registrationId}", client="Auth", fn="GetRegistrationStatus", cred="none",
+   doc="Reads where a registration stands while the emailed link is waited for: pending, expired, or unknown (confirmed or never existed: try signing in once).",
+   path_docs={"registrationId": ("RegistrationId", "The id BeginPublicKeyRegistration returned.")},
+   returns="PublicKeyRegistrationStatus")
+
+op("auth.getGameSignInAvailability", "GET", "auth/games/{gameId}/sign-in/availability", client="Auth", fn="GetGameSignInAvailability", cred="none",
+   doc="Checks whether a game offers StarHermit sign-in. Refused with the chooser's own 404 when not, with code game_not_verified when its owner is not verified.",
+   path_docs={"gameId": ("GameId", "The game's id.")},
+   returns="GameSignInAvailability")
+
+
+# ---------------------------------------------------------------------------------------------
+# QR sign-in (QrSignInController)
+# ---------------------------------------------------------------------------------------------
+
+model("PublicKeyRegistrationStatus", "Where a registration stands.", [
+    field("status", STR, "pending, expired or unknown."),
+])
+
+model("GameSignInAvailability", "Whether a game offers StarHermit sign-in.", [
+    field("available", BOOL, "Always true on success; a game that does not is refused."),
+])
+
+request("QrSignInStartRequest", "A new device asking to be signed in by one that already is.", [
+    field("keyType", STR, "Key algorithm; the server's default when unset.", opt=True),
+    field("publicKey", STR, "The device's base64 public key; approval registers it."),
+    field("deviceName", STR, "Shown to the approver, at most 64 characters.", opt=True),
+    field("platform", STR, "windows-x86_64, linux-x86_64, macos, android or web."),
+    field("clientVersion", STR, "Shown to the approver, at most 32 characters.", opt=True),
+])
+
+model("QrSignInStart", "An open QR sign-in request.", [
+    field("requestId", STR, "Put this in the QR code. Whoever holds it can claim the request."),
+    field("pollSecret", STR, "Keep this on the device: GetQrSignInStatus needs it. Never put it in the QR code."),
+    field("matchNumber", INT, "Show this; the approver types it."),
+    field("expiresAt", TIME, "When the request expires."),
+    field("pollIntervalSeconds", INT, "How often to poll."),
+])
+
+request("QrSignInStatusRequest", "Asks where a request stands.", [
+    field("requestId", STR, "The request."),
+    field("pollSecret", STR, "The secret StartQrSignIn returned."),
+])
+
+model("QrSignInAccount", "The account that approved.", [
+    field("username", STR, "Username."),
+    field("displayName", STR, "The name to show."),
+])
+
+model("QrSignInStatus", "Where a request stands.", [
+    field("state", STR, "pending, scanned, approved, denied or expired."),
+    field("reason", STR, "Why it was denied: denied, wrong_number, key_limit or key_already_registered.", opt=True),
+    field("expiresAt", TIME, "When it expires."),
+    field("account", "QrSignInAccount", "The approving account, once approved.", opt=True),
+])
+
+request("QrSignInRequestReference", "Names a scanned request.", [
+    field("requestId", STR, "The id read from the QR code."),
+])
+
+request("QrSignInApproval", "Approves a scanned request.", [
+    field("requestId", STR, "The id read from the QR code."),
+    field("matchNumber", INT, "The number the new device shows. A wrong one ends the request."),
+])
+
+model("QrSignInScan", "The device asking, for the approver to check.", [
+    field("state", STR, "scanned."),
+    field("platform", STR, "The device's platform."),
+    field("deviceName", STR, "The name it gave."),
+    field("clientVersion", STR, "The client version it gave.", opt=True),
+    field("requestedAt", TIME, "When it asked."),
+    field("expiresAt", TIME, "When the request expires."),
+    field("ip", STR, "Its address.", opt=True),
+    field("location", STR, "Roughly where it is.", opt=True),
+    field("userAgent", STR, "Its user agent.", opt=True),
+    field("sameNetwork", BOOL, "Whether it is on the approver's network."),
+])
+
+model("QrSignInDenial", "A request turned down.", [
+    field("state", STR, "denied."),
+])
+
+op("auth.startQrSignIn", "POST", "auth/qr/start", client="Auth", fn="StartQrSignIn", cred="none",
+   doc="New device: opens a QR sign-in request for its public key (201). Show the request id as a QR code with the match number, poll GetQrSignInStatus, and once approved call SignInWithPublicKey. 409 key_already_registered: just sign in; 429 too_many_pending.",
+   body="QrSignInStartRequest", returns="QrSignInStart")
+
+op("auth.getQrSignInStatus", "POST", "auth/qr/status", client="Auth", fn="GetQrSignInStatus", cred="none", idempotent=True,
+   doc="New device: reads where its request stands. Poll no faster than pollIntervalSeconds.",
+   body="QrSignInStatusRequest", returns="QrSignInStatus")
+
+op("auth.scanQrSignIn", "POST", "auth/qr/scan", client="Auth", fn="ScanQrSignIn",
+   doc="Signed-in device: claims a scanned request and describes the device asking. 404 when it is unknown, expired or claimed by someone else, 410 once it is decided.",
+   body="QrSignInRequestReference", returns="QrSignInScan")
+
+op("auth.approveQrSignIn", "POST", "auth/qr/approve", client="Auth", fn="ApproveQrSignIn",
+   doc="Signed-in device: approves with the number the new device shows, attaching its key to the caller's account. 422 wrong_number ends the request; 409 key_limit or key_already_registered.",
+   body="QrSignInApproval", returns="AccountPublicKey", unwrap="publicKey")
+
+op("auth.denyQrSignIn", "POST", "auth/qr/deny", client="Auth", fn="DenyQrSignIn",
+   doc="Signed-in device: turns a scanned request down.",
+   body="QrSignInRequestReference", returns="QrSignInDenial")

@@ -1,7 +1,7 @@
 {
 	"FileVersion": 3,
-	"Version": 1,
-	"VersionName": "0.1.0",
+	"Version": 2,
+	"VersionName": "0.2.0",
 	"FriendlyName": "Starhermit",
 	"Description": "Typed, asynchronous access to the Starhermit REST v1 and WebSocket v1 APIs: sign-in, profiles, social, chat, voice (protocol v2), catalog, cloud saves, achievements, leaderboards, authoritative games, realtime rooms, relays and publishing.",
 	"Category": "Online Platform",

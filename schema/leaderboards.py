@@ -1,4 +1,4 @@
-"""Leaderboard definitions, ranked entries and score submission (LeaderboardsController,
+"""Leaderboard definitions, ranked entries and the retired client score submission (LeaderboardsController,
 spec/achievements.html). Publisher-side definition management is in publishing.py."""
 from dsl import *
 
@@ -28,7 +28,8 @@ model("LeaderboardDefinition", "A leaderboard's definition.", [
 model("LeaderboardEntry", "One ranked entry; the rank is assigned by the server.", [
     field("id", GUID, "The entry's id."),
     field("userId", GUID, "The player."),
-    field("username", STR, "The player's display name."),
+    field("username", STR, "The player's username; show displayName instead."),
+    field("displayName", STR, "The name to show: nickname, else username."),
     field("score", DOUBLE, "The score."),
     field("rank", INT, "Server-assigned rank."),
     field("region", STR, "Region.", opt=True),
@@ -61,5 +62,5 @@ op("leaderboards.getEntries", "GET", "leaderboards/{id}/entries", client="Leader
    returns=PAGE("LeaderboardEntry"))
 
 op("leaderboards.submitScore", "POST", "leaderboards/{id}/submit", client="Leaderboards", fn="SubmitScore",
-   doc="Submits a score and returns the caller's ranked entry. 400 when the board is inactive or game-owned (only the game's server writes those) or the score is out of range.",
+   doc="Retired by the platform: always fails with 410 client_scores_retired. Scores are written only by a game's server logic. Kept so existing code compiles.",
    path_docs=LEADERBOARD_ID, body="LeaderboardScoreSubmission", returns="LeaderboardEntry")

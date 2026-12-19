@@ -119,8 +119,13 @@ SOCKETS = [
 
 RAW = "Reachable through FStarhermitClient::SendRaw."
 
-# Operations the SDK deliberately does not type, with the reason. Same set as the Unity SDK's.
+# Operations the SDK deliberately does not type, with the reason. The Unity SDK's set, plus routes added since its
+# 2026-10-26 baseline.
 CLASSIFIED = {
+    ("POST", "/api/v1/engine/releases/wiki-published"):
+        "Server-to-server: a signed GitHub webhook that starts an engine archive pass.",
+    ("POST", "/api/v1/plucks/grants"):
+        "Operators only: mints Plucks (superadmin and an OAuth session). " + RAW,
     ("POST", "/api/v1/webhooks/email/resend"):
         "Server-to-server: the deployment's email provider posts delivery events here. A game client has no part in it.",
     ("GET", "/api/v1/game-host/{}/fallback/{}"):
@@ -148,9 +153,15 @@ CLASSIFIED = {
 }
 
 CLASSIFIED_PATTERNS = [
+    (r"^/api/v1/engine/store(/|$)",
+     "Engine release publishing: carries an engine store upload token, never a user's session. Not a game client's."),
+    (r"^/api/v1/engine/aot(/|$)",
+     "Read by the StarHermit engine runtime and its release tooling to load ahead-of-time WebAssembly artefacts, not by a game client."),
+    (r"^/api/v1/moderation/(links|link-hosts)(/|$)",
+     "Platform staff only (moderation permission and an OAuth session). Owners read their links' status with BrowserGames().GetLinks. " + RAW),
     (r"^/api/v1/(games/\{\}/generation|me/github-games/\{\}/generation|me/generation|generation|webhooks/generation)(/|$)",
      "Not built: every generation route answers 503 overloaded until providers and payments are chosen (GenerationController). " + RAW),
-    (r"^/api/v1/me/github-games/\{\}/analytics/(sales|monetization|refunds|wishlists|traffic|regions|platforms|performance|benchmarks|events|funnels|export)(/|$)",
+    (r"^/api/v1/me/github-games/\{\}/analytics/(refunds|wishlists|traffic|regions|platforms|benchmarks|events|funnels|export)(/|$)",
      "Not built: the owner check, then 501 not_implemented (GameAnalyticsController). BrowserGames().GetAnalyticsCatalog reports when it ships. " + RAW),
     (r"^/api/v1/games/\{\}/analytics/events$",
      "Not built: custom event ingestion answers 501 not_implemented until the events, funnels and export reports exist. " + RAW),
